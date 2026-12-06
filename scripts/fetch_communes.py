@@ -33,7 +33,7 @@ def get(url, tries=15):
 os.makedirs(f'{W}/aires', exist_ok=True)
 os.makedirs(f'{W}/com', exist_ok=True)
 
-rows = list(csv.DictReader(io.StringIO(get(INAO_CSV).decode('latin-1')), delimiter=';'))
+rows = list(csv.DictReader(io.StringIO(get(INAO_CSV).decode('cp1252')  # cp1252: latin-1 gjør œ til kontrolltegn), delimiter=';'))
 ch = [r for r in rows if r['Aire géographique'] == 'Champagne']
 communes = [{'insee': r['CI'], 'dep': r['Département'],
              'nom': ((r['Art'].strip('()') + ' ') if r['Art'] else '') + r['Commune']} for r in ch]

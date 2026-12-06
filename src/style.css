@@ -1,0 +1,96 @@
+/* Samme uttrykk som den gamle appen: kritthvit bunn, flaskegrønt blekk, rosé aksent. */
+:root{color-scheme:light dark;
+--bg:light-dark(#f5f5f1,#111513);--paper:light-dark(#ffffff,#181d1a);--ink:light-dark(#14231c,#e9ece6);--mute:light-dark(#5b6a62,#9aa79f);
+--line:light-dark(#dfe2da,#2a322d);--green:light-dark(#1d3b2f,#9fc7a8);--rose:light-dark(#c2364f,#ef7d90);--rosebg:light-dark(#fbe9ec,#3a1d23);
+--gold:#c9a227;--silver:#a9b4bb;--panel:400px}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;display:flex;flex-direction:column;height:100dvh;background:var(--bg);color:var(--ink);font:15px/1.5 Manrope,system-ui,sans-serif;overflow:hidden}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:650;line-height:1.1;margin:0;text-wrap:balance}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* Topp */
+.top{display:flex;gap:14px;align-items:center;padding:8px max(2vw,12px);padding-top:max(8px,env(safe-area-inset-top));border-bottom:1px solid var(--line);background:var(--paper);position:relative;z-index:20}
+.brand{color:inherit;text-decoration:none;flex:none}
+.brand h1{font-size:22px}.brand small{display:block;color:var(--mute);font-size:12px;margin-top:1px}
+.search{flex:1;position:relative;max-width:560px}
+.search input{width:100%;height:42px;border:1px solid var(--line);border-radius:21px;padding:0 14px 0 38px;background:var(--bg);font-size:16px}
+.search svg{position:absolute;left:13px;top:12px;width:18px;height:18px;stroke:var(--mute)}
+.results{position:absolute;top:48px;left:0;right:0;background:var(--paper);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 32px rgb(0 0 0/.18);max-height:min(60vh,520px);overflow:auto;display:none}
+.results.on{display:block}
+.results button{display:flex;width:100%;text-align:left;gap:10px;align-items:baseline;padding:9px 14px;border:0;background:none;border-bottom:1px solid var(--line)}
+.results button:last-child{border-bottom:0}
+.results button:hover,.results button.act{background:var(--rosebg)}
+.results b{font-weight:600}
+.results span{color:var(--mute);font-size:13px;margin-left:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:55%}
+.results .none{padding:12px 14px;color:var(--mute)}
+
+/* Kart og panel */
+.app{display:grid;grid-template-columns:minmax(0,1fr) var(--panel);flex:1;min-height:0}
+.mapwrap{position:relative;min-height:0}
+#map{position:absolute;inset:0;background:#2b2f2a}
+.btn{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border-radius:18px;border:1px solid var(--line);background:var(--paper);font-weight:600;font-size:13px;white-space:nowrap}
+.btn svg{width:16px;height:16px;stroke:currentColor}
+.layersbtn{position:absolute;left:10px;top:10px;z-index:5;box-shadow:0 2px 8px rgb(0 0 0/.2)}
+.layers{position:absolute;left:10px;top:52px;z-index:5;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:6px 14px 10px;box-shadow:0 8px 24px rgb(0 0 0/.22);width:250px;font-size:14px}
+.layers fieldset{border:0;padding:0;margin:8px 0 0}
+.layers legend{font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mute);padding:0}
+.layers label{display:flex;gap:8px;align-items:center;padding:3px 0}
+.layers label.sub{padding-left:24px;font-size:13px;color:var(--mute)}
+.zoomband{position:absolute;left:50%;transform:translateX(-50%);top:10px;z-index:4;background:rgb(20 35 28/.78);color:#fff;font-size:12px;font-weight:600;padding:5px 12px;border-radius:14px;pointer-events:none;white-space:nowrap}
+.zoomband b{color:#f3c9d1}
+
+.panel{background:var(--paper);border-left:1px solid var(--line);overflow:auto;position:relative;overscroll-behavior:contain}
+#view{padding:18px 20px 28px}
+.grip{display:none}
+.kick{font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--mute);margin:0 0 4px}
+.panel h2{font-size:28px;margin-bottom:6px}
+.panel h3{font-size:17px;margin:20px 0 6px}
+.panel p{margin:6px 0}
+.lead{color:var(--mute)}
+.back{border:0;background:none;padding:0;color:var(--rose);font-weight:600;font-size:14px;margin-bottom:10px}
+.badge{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:10px;vertical-align:middle;margin-left:4px}
+.badge.gc{background:var(--gold);color:#1d1600}.badge.pc{background:var(--silver);color:#11181c}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:8px;margin:14px 0}
+.facts div{background:var(--bg);border-radius:10px;padding:8px 10px}
+.facts b{display:block;font-size:18px;font-family:Fraunces,Georgia,serif}
+.facts small{color:var(--mute);font-size:12px}
+.list{display:flex;flex-direction:column;margin:0;padding:0;list-style:none}
+.list button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;padding:9px 2px}
+.list button:hover{background:var(--rosebg)}
+.list small{margin-left:auto;color:var(--mute);font-size:12px;white-space:nowrap}
+.sw{width:14px;height:14px;border-radius:4px;flex:none;border:1px solid rgb(0 0 0/.15)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chips button{border:1px solid var(--line);background:var(--bg);border-radius:14px;padding:3px 10px;font-size:13px}
+.chips button:hover{border-color:var(--rose)}
+.muted{color:var(--mute);font-size:13px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;margin:8px 0}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{display:inline-block;width:18px;height:0;border-top:3px solid}
+.credits{margin-top:26px;font-size:12px;color:var(--mute)}
+.credits a{color:inherit}
+
+.maplibregl-popup-content{font:13px/1.4 Manrope,system-ui,sans-serif;color:#14231c;padding:8px 12px;border-radius:10px}
+.maplibregl-ctrl-attrib{font-size:11px}
+
+/* Mobil: kartet øverst, panelet som et ark nederst */
+@media (max-width:760px){
+  .brand small{display:none}
+  .brand h1{font-size:19px}
+  .app{grid-template-columns:1fr;grid-template-rows:1fr auto;position:relative}
+  .panel{position:absolute;left:0;right:0;bottom:0;max-height:46dvh;border-left:0;border-top:1px solid var(--line);border-radius:16px 16px 0 0;box-shadow:0 -6px 24px rgb(0 0 0/.2);z-index:6;transition:max-height .25s}
+  .panel.min{max-height:64px;overflow:hidden}
+  .panel.max{max-height:85dvh}
+  .grip{display:block;position:sticky;top:0;width:100%;height:22px;border:0;background:var(--paper);z-index:1}
+  .grip::before{content:"";display:block;width:42px;height:5px;border-radius:3px;background:var(--line);margin:8px auto 0}
+  #view{padding:4px 16px calc(20px + env(safe-area-inset-bottom))}
+  .panel h2{font-size:24px}
+  .zoomband{left:10px;transform:none;top:52px}
+  .layers{top:52px}
+  .layers:not([hidden])~.zoomband{display:none}
+  .layers{max-height:calc(100% - 70px);overflow:auto}
+}

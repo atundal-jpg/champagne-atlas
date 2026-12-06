@@ -13,7 +13,7 @@ Planen ligger som Claude Doc: https://claude.ai/artifact/3G39dXt9aBZRbhodYg9Tx1 
 ## Status
 - [x] Steg 1 datasjekk (`docs/rapport-steg1-datasjekk.md`)
 - [x] Lieux-dits og vinmarker for hele Champagne → `data/champagne.pmtiles` (`docs/rapport-steg2-lieux-dits-og-vinmarker.md`)
-- [ ] Kartgrunnmur: MapLibre, flyfoto, landsbyer og underregioner fra den gamle appen, søk og zoom
+- [x] Kartgrunnmur: MapLibre, flyfoto, landsbyer og underregioner fra den gamle appen, søk og zoom (`docs/rapport-kartgrunnmur.md`)
 - [ ] Supabase-tabeller, innlogging, import av gammel data og Vinify
 - [ ] Etikettlesing (edge function)
 - [ ] Kartlag: terreng (RGE ALTI), jordsmonn (BRGM), vann, druer
@@ -23,9 +23,18 @@ Planen ligger som Claude Doc: https://claude.ai/artifact/3G39dXt9aBZRbhodYg9Tx1 
 - **Kommuneliste:** INAO «Aires géographiques des AOC/AOP», aire «Champagne» = 635 kommuner. Det er hele området der champagne kan lages; produksjonssonen for druene er 319 kommuner, men den listen finnes ikke som åpne data. BD TOPO finner vin i 322 landsbyer.
 - **Vinmarker:** bruk IGN BD TOPO `BDTOPO_V3:zone_de_vegetation` med `nature='Vigne'` (33 196 ha i Champagne). RPG (`RPG.LATEST:parcelles_graphiques`, kode VRC) dekker bare 5–20 % og egner seg ikke. OpenStreetMap er ikke testet.
 - **Sammenslåtte kommuner:** Oger og Vertus → Blancs-Coteaux (51612), Ay og Mareuil-sur-Ay → Aÿ-Champagne (51030), Louvois → Val-de-Livre (51564), Bisseuil → Aÿ-Champagne, m.fl. (19 totalt, se `data/merged.json`). Matrikkelen bruker dagens koder; bruk `village`/`village_insee` i `lieux_dits` for historisk landsby. Cramant er 51196 (ikke 51200), Avize 51029.
+- **Tegnsett:** INAO-CSV-en er cp1252, ikke latin-1 (ellers blir «œ» kontrolltegn: Œuilly, Villers-aux-Nœuds). `champagne.pmtiles` har fortsatt feilen til neste bygg; `fiks()` i `src/tekst.js` retter visningen.
 - **Lieux-dits:** Etalab-matrikkelen, `cadastre.data.gouv.fr/bundler/cadastre-etalab/communes/{insee}/geojson/lieux_dits`. Navn står i store bokstaver, ofte uten aksenter; `nom` i fila er et finere visningsnavn. Lieux-dits dekker hele kommunen, også skog og bebyggelse; bruk `vigne=1` for de med vin.
 - **IGN-flyfoto:** WMTS `https://data.geopf.fr/wmts`, lag `ORTHOIMAGERY.ORTHOPHOTOS`, style `normal`, `TILEMATRIXSET=PM_0_19`, JPEG. Ingen nøkkel; krediter «© IGN – BD ORTHO». Vilkår: https://cartes.gouv.fr/cgu
 - **WFS (data.geopf.fr/wfs/ows):** i CQL `BBOX(geom|geometrie, minLon, minLat, maxLon, maxLat, 'EPSG:4326')` er rekkefølgen lon/lat; i `BBOX=`-parameteren med `urn:ogc:def:crs:EPSG::4326` er den lat/lon. RPG bruker `geom`, BD TOPO `geometrie`.
+
+## Appen
+- Ingen byggesteg: `index.html` + ES-moduler i `src/` (`kart.js` stil/lag, `sok.js`, `tekst.js`, `app.js` panel/valg). MapLibre og pmtiles ligger i `vendor/` (unpkg er blokkert i miljøet).
+- Zoomnivåer: Region < 9,5, Landsby 9,5–13, Nært ≥ 13 (`ZOOM` i `src/kart.js`).
+- Glyphs til kartetiketter: `https://data.geopf.fr/annexes/ressources/vectorTiles/fonts/{fontstack}/{range}.pbf` (Source Sans Pro Regular/Semibold/Bold/Italic). demotiles.maplibre.org er blokkert.
+- Landsbyer og underregioner: rediger `data/kilde/landsbyer.json`, kjør `scripts/build_landsbyer.py work`. Bare 119 av ~322 vinlandsbyer har underregion ennå.
+- Test: `node scripts/test_kart.js UTMAPPE` (Playwright, page.route med byte-range, skjermbilder).
+- MapLibre: bare én zoom-`interpolate` per uttrykk, og den må ligge ytterst; `feature-state` må inn i hvert stopp.
 
 ## Bygging av kartdata
 Se README («Bygge dataene på nytt»). Viktig:
@@ -35,7 +44,7 @@ Se README («Bygge dataene på nytt»). Viktig:
 
 ## Miljø og nettverk
 - Cloud-miljøet «champagne-atlas» åpner www/static/object.files.data.gouv.fr, cadastre.data.gouv.fr, data.geopf.fr og geo.api.gouv.fr. Oppstartsskriptet installerer tippecanoe, gdal-bin og Python-pakkene.
-- Proxyen bryter av og til forbindelser til data.gouv.fr («ws_closed_mid_exchange»): prøv på nytt raskt med korte pauser, og hent maks 3 parallelt.
+- Proxyen bryter av og til forbindelser til data.gouv.fr og geo.api.gouv.fr («ws_closed_mid_exchange», ofte flere ganger på rad): prøv på nytt raskt med korte pauser, og hent maks 3 parallelt.
 - Ikke åpnet: `cadastre.s3.rbx.io.cloud.ovh.net` (matrikkelens samlefiler per departement, som `latest/` omdirigerer til) og `overpass-api.de` (OSM).
 - Headless Chromium-test: bruk `page.route` for lokale filer (proxyen avviser http til localhost med 405) og `--use-angle=swiftshader` for WebGL.
 

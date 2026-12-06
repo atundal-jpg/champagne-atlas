@@ -2,110 +2,56 @@
 <html lang="no">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Champagne – lieux-dits</title>
-<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.css">
-<style>
-  html,body,#map{margin:0;height:100%;font:14px/1.4 system-ui,sans-serif}
-  #panel{position:absolute;top:10px;left:10px;z-index:2;background:#fff;border-radius:8px;padding:10px;width:280px;box-shadow:0 2px 8px #0003}
-  #q{width:100%;box-sizing:border-box;font-size:16px;padding:6px}
-  #hits{max-height:40vh;overflow:auto;margin-top:6px}
-  #hits div{padding:4px 2px;cursor:pointer;border-bottom:1px solid #eee}
-  #hits small{color:#666}
-  label{display:block;margin-top:6px}
-</style>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1d3b2f">
+<title>Champagne-atlas</title>
+<link rel="stylesheet" href="vendor/maplibre-gl.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Manrope:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="src/style.css">
 </head>
 <body>
-<div id="panel">
-  <input id="q" placeholder="Søk lieu-dit, f.eks. Les Bionnes" autocomplete="off">
-  <div id="hits"></div>
-  <label><input type="checkbox" id="onlyVine" checked> Bare lieux-dits med vinmark</label>
-  <label><input type="checkbox" id="showVines" checked> Vis vinmarker (BD TOPO)</label>
-</div>
-<div id="map"></div>
-<script src="https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.js"></script>
-<script src="https://unpkg.com/pmtiles@4.5.0/dist/pmtiles.js"></script>
-<script>
-{
-const protocol = new pmtiles.Protocol();
-maplibregl.addProtocol('pmtiles', protocol.tile);
-const IGN = 'https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0' +
-  '&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&FORMAT=image/jpeg' +
-  '&TILEMATRIXSET=PM_0_19&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}';
-const P = new URLSearchParams(location.search);
-const map = new maplibregl.Map({
-  container: 'map',
-  center: [+(P.get('lon') || 4.0), +(P.get('lat') || 48.96)],
-  zoom: +(P.get('z') || 14),
-  style: {
-    version: 8,
-    glyphs: 'https://demotiles.maplibre.org/font/{fontstack}/{range}.pbf',
-    sources: {
-      ign: {type: 'raster', tiles: [IGN], tileSize: 256, maxzoom: 19, attribution: '© IGN – BD ORTHO'},
-      ch: {type: 'vector', url: 'pmtiles://data/champagne.pmtiles',
-           attribution: 'Lieux-dits: cadastre Etalab · Vinmarker: IGN BD TOPO'}
-    },
-    layers: [
-      {id: 'ign', type: 'raster', source: 'ign'},
-      {id: 'vignes', type: 'fill', source: 'ch', 'source-layer': 'vignes', minzoom: 9,
-       paint: {'fill-color': '#7bd148', 'fill-opacity': 0.28}},
-      {id: 'communes', type: 'line', source: 'ch', 'source-layer': 'communes',
-       paint: {'line-color': '#fff', 'line-width': 1.5, 'line-dasharray': [3, 2]}},
-      {id: 'ld', type: 'line', source: 'ch', 'source-layer': 'lieux_dits', minzoom: 11,
-       filter: ['==', ['get', 'vigne'], 1],
-       paint: {'line-color': '#ffd24a', 'line-width': ['interpolate', ['linear'], ['zoom'], 11, 0.5, 16, 2]}},
-      {id: 'ld-hit', type: 'fill', source: 'ch', 'source-layer': 'lieux_dits', minzoom: 11,
-       paint: {'fill-color': '#000', 'fill-opacity': 0}},
-      {id: 'ld-sel', type: 'line', source: 'ch', 'source-layer': 'lieux_dits',
-       filter: ['==', ['get', 'nom'], ''], paint: {'line-color': '#ff3b30', 'line-width': 3}},
-      {id: 'ld-label', type: 'symbol', source: 'ch', 'source-layer': 'lieux_dits', minzoom: 14,
-       filter: ['==', ['get', 'vigne'], 1],
-       layout: {'text-field': ['get', 'nom'], 'text-font': ['Open Sans Semibold'], 'text-size': 12},
-       paint: {'text-color': '#fff', 'text-halo-color': '#000', 'text-halo-width': 1.2}}
-    ]
-  }
-});
-map.addControl(new maplibregl.NavigationControl());
-map.on('idle', () => { window.mapIdle = true; });
-window.map = map;
+<header class="top">
+  <a class="brand" href="#" id="home" title="Til oversikten"><h1>Champagne</h1><small>vinatlas</small></a>
+  <div class="search" role="combobox" aria-expanded="false" aria-owns="res" aria-haspopup="listbox">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+    <input id="q" type="search" placeholder="Søk landsby, underregion, lieu-dit …" autocomplete="off" spellcheck="false" aria-label="Søk" aria-autocomplete="list" aria-controls="res">
+    <div class="results" id="res" role="listbox"></div>
+  </div>
+</header>
 
-const ldFilter = () => document.getElementById('onlyVine').checked ? ['==', ['get', 'vigne'], 1] : null;
-document.getElementById('onlyVine').onchange = () => { map.setFilter('ld', ldFilter()); map.setFilter('ld-label', ldFilter()); };
-document.getElementById('showVines').onchange = e => map.setLayoutProperty('vignes', 'visibility', e.target.checked ? 'visible' : 'none');
+<main class="app">
+  <div class="mapwrap">
+    <div id="map"></div>
+    <button class="btn layersbtn" id="layersBtn" aria-expanded="false" aria-controls="layers">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/></svg>Kartlag
+    </button>
+    <form class="layers" id="layers" hidden>
+      <fieldset><legend>Bakgrunn</legend>
+        <label><input type="radio" name="bg" value="ortho" checked> Flyfoto</label>
+        <label><input type="radio" name="bg" value="plan"> Kart</label>
+      </fieldset>
+      <fieldset><legend>Farge på landsbyene</legend>
+        <label><input type="radio" name="farge" value="region" checked> Underregion</label>
+        <label><input type="radio" name="farge" value="cru"> Grand Cru / Premier Cru</label>
+      </fieldset>
+      <fieldset><legend>Lag</legend>
+        <label><input type="checkbox" name="vignes" checked> Vinmarker</label>
+        <label><input type="checkbox" name="ld" checked> Lieux-dits</label>
+        <label class="sub"><input type="checkbox" name="ldAlle"> også uten vinmark</label>
+        <label><input type="checkbox" name="kommuner" checked> Kommunegrenser</label>
+      </fieldset>
+    </form>
+    <div class="zoomband" id="band" aria-live="polite"></div>
+  </div>
+  <aside class="panel" id="panel" aria-label="Detaljer">
+    <button class="grip" id="grip" aria-label="Vis eller skjul panelet"></button>
+    <div id="view"></div>
+  </aside>
+</main>
 
-map.on('click', 'ld-hit', e => {
-  const p = e.features[0].properties;
-  const div = document.createElement('div');
-  const b = document.createElement('b'); b.textContent = p.nom; div.append(b);
-  div.append(document.createElement('br'), `${p.village} · ${p.ha} ha`, document.createElement('br'),
-    `Vinmark: ${p.vigne_ha} ha (${p.vigne_pct} %)`);
-  new maplibregl.Popup().setLngLat(e.lngLat).setDOMContent(div).addTo(map);
-  map.setFilter('ld-sel', ['all', ['==', ['get', 'nom'], p.nom], ['==', ['get', 'village_insee'], p.village_insee]]);
-});
-
-// Søk: [nom, nom_norm, village, village_insee, vigne, lon, lat]
-let idx = [];
-fetch('data/sok_lieux_dits.json').then(r => r.json()).then(d => { idx = d; });
-const norm = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/['’-]/g, ' ').replace(/\s+/g, ' ').trim();
-const hits = document.getElementById('hits');
-document.getElementById('q').oninput = e => {
-  const q = norm(e.target.value);
-  hits.textContent = '';
-  if (q.length < 3) return;
-  const res = idx.filter(r => norm(r[1]).includes(q) || norm(r[2]).includes(q))
-                 .sort((a, b) => b[4] - a[4]).slice(0, 40);
-  for (const r of res) {
-    const d = document.createElement('div');
-    d.textContent = r[0] + ' ';
-    const s = document.createElement('small'); s.textContent = r[2] + (r[4] ? '' : ' · uten vinmark'); d.append(s);
-    d.onclick = () => {
-      map.flyTo({center: [r[5], r[6]], zoom: 16});
-      map.setFilter('ld-sel', ['all', ['==', ['get', 'nom'], r[0]], ['==', ['get', 'village_insee'], r[3]]]);
-    };
-    hits.append(d);
-  }
-};
-}
-</script>
+<script src="vendor/maplibre-gl.js"></script>
+<script src="vendor/pmtiles.js"></script>
+<script type="module" src="src/app.js"></script>
 </body>
 </html>

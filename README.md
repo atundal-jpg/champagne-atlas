@@ -1,22 +1,23 @@
 # Champagne-atlas
 
-Personlig vinatlas for Champagne: lieux-dits og vinmarker over IGN-flyfoto, med kjeller- og smakslogg (kommer).
+Personlig vinatlas for Champagne: underregioner, landsbyer, lieux-dits og vinmarker over IGN-flyfoto, med kjeller- og smakslogg (kommer).
 
-![Lieux-dits og vinmarker rundt Oger](docs/bilder/oger-lieux-dits.png)
+![Kartet på regionnivå](docs/bilder/kart-region.png)
 
 ## Status
 
 | Del | Status |
 | --- | --- |
 | Kartdata: lieux-dits og vinmarker for hele Champagne | Ferdig, se `data/champagne.pmtiles` |
-| Visningsside med flyfoto og søk | Enkel testside, se `index.html` |
-| Kart-app (landsbyer, underregioner, produsenter, kartlag) | Ikke startet |
+| Kartgrunnmur: flyfoto, underregioner, 119 landsbyer, zoomnivåer, søk | Ferdig, se `index.html` |
+| Produsenter og flere kartlag (terreng, jordsmonn, vann, druer) | Ikke startet |
 | Kjeller- og drikkelogg med bilder (Supabase) | Ikke startet |
 | Etikettlesing med Claude | Ikke startet |
 
 Funn og vurderinger står i `docs/`:
 - [Steg 1: datasjekk](docs/rapport-steg1-datasjekk.md). INAOs parselldata mangler Champagne, matrikkelens lieux-dits fungerer, og IGN-flyfoto virker uten nøkkel.
 - [Steg 2: lieux-dits og vinmarker](docs/rapport-steg2-lieux-dits-og-vinmarker.md). Steget dekker alle 635 kommunene, viser at BD TOPO er riktig kilde for vinmarker, og setter opp ukentlig INAO-sjekk.
+- [Kartgrunnmuren](docs/rapport-kartgrunnmur.md). Gjelder appen: zoomnivåene, kartlagene, søket og landsbyene fra den gamle appen.
 
 ## Innhold
 
@@ -25,10 +26,15 @@ Funn og vurderinger står i `docs/`:
 | `data/champagne.pmtiles` | Vektorfliser med lagene `communes` (z6–14), `vignes` (z9–15) og `lieux_dits` (z11–15) |
 | `data/sok_lieux_dits.json` | Søkeindeks: `[navn, søkenavn, landsby, landsby_insee, har_vin, lon, lat]` per lieu-dit |
 | `data/sammendrag.json` | Antall lieux-dits og vinmarkareal per landsby |
+| `data/landsbyer.geojson` | De 119 landsbyene fra den gamle appen, med grense, underregion, cru og terroir |
+| `data/regioner.geojson` | De 10 underregionene med druer, jordsmonn og stil |
+| `data/kommuner.json` | Søkeindeks: `[navn, insee, lon, lat, vinmark_ha, landsby_id]` for alle 635 kommuner |
+| `data/kilde/landsbyer.json` | Kilden til landsbyer og underregioner; rediger her og bygg på nytt |
 | `data/champagne_communes.json` | INAOs 635 kommuner i appellasjonsområdet |
 | `data/merged.json`, `data/chef_old_names.json` | Sammenslåtte kommuner, for eksempel Oger → Blancs-Coteaux |
-| `index.html` | Testside: MapLibre, IGN-flyfoto, lagene over og søk |
-| `scripts/` | Skriptene som laget dataene |
+| `index.html`, `src/` | Kart-appen: MapLibre, IGN-flyfoto, lagene over, panel og søk. Ingen byggesteg. |
+| `vendor/` | MapLibre GL og pmtiles (se `vendor/README.md`) |
+| `scripts/` | Skriptene som laget dataene, og `test_kart.js` (røyktest med skjermbilder) |
 
 **Felter i `lieux_dits`:**
 - `nom`: visningsnavn
@@ -46,7 +52,13 @@ PMTiles trenger en server som støtter byte-range-forespørsler:
 npx http-server .
 ```
 
-Åpne deretter http://localhost:8080. Pythons `http.server` støtter ikke byte-range. Siden henter MapLibre og pmtiles fra unpkg, og flyfoto fra `data.geopf.fr`.
+Åpne deretter http://localhost:8080. Pythons `http.server` støtter ikke byte-range. Flyfoto, Plan IGN og skrifter til kartetikettene hentes fra `data.geopf.fr`.
+
+Røyktest i headless Chromium (trenger Playwright, ingen server):
+
+```
+node scripts/test_kart.js /tmp/skjermbilder
+```
 
 ## Bygge dataene på nytt
 
@@ -59,6 +71,7 @@ python3 -I scripts/fetch_ld.py work            # lieux-dits per kommune fra cada
 scripts/fetch_bdtopo.sh work                   # BD TOPO-vinmarker fra IGNs WFS
 python3 -I scripts/build.py work work/out      # GeoJSON-lag, historisk landsby, vinmarkandel
 scripts/build_tiles.sh work/out                # PMTiles og søkeindeks
+python3 -I scripts/build_landsbyer.py work      # landsbyer, underregioner og kommunesøk (skriver rett til data/)
 cp work/out/champagne.pmtiles work/out/sok_lieux_dits.json work/out/sammendrag.json data/
 ```
 
@@ -75,6 +88,8 @@ Alle kartdata er åpne data under Licence Ouverte 2.0 (Etalab):
 - Vinmarker: [IGN BD TOPO](https://data.geopf.fr/wfs/ows), `zone_de_vegetation` med nature «Vigne»
 - Kommuneliste: [INAO, Aires géographiques des AOC/AOP](https://www.data.gouv.fr/fr/datasets/53698ecca3a729239d203579/)
 - Kommunegrenser: [geo.api.gouv.fr](https://geo.api.gouv.fr/)
+- Bakgrunnskart: IGN Plan IGN v2 (WMTS `GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2`)
+- Underregioner, cru og terroirtekster: egne notater fra den gamle appen «Champagne-kartet»
 - Flyfoto: IGN BD ORTHO via Géoplateforme (WMTS `ORTHOIMAGERY.ORTHOPHOTOS`). Krediter «© IGN – BD ORTHO».
 
 INAOs [parselldata for AOC-viner](https://www.data.gouv.fr/fr/datasets/5aaf6b7ec751df67b0d7a87f/) omfatter ikke Champagne per 30.11.2026. En ukentlig planlagt oppgave sjekker om det endrer seg.
