@@ -47,25 +47,30 @@ export class Skjema {
   bildeFelt(etikett) {
     return `<label class="bildevalg">${etikett}<input type="file" name="bilder" accept="image/*" multiple></label><div class="forhånd"></div>`;
   }
-  hendelseFelt(type, kildeStandard = 'ute') {
+  // h: eksisterende hendelse ved redigering (feltene fylles ut), ellers tom
+  hendelseFelt(type, kildeStandard = 'ute', h = null) {
+    const v = n => esc(h && h[n] != null ? String(h[n]) : '');
+    const dag = h ? v('dato') : idag();
     if (type === 'kjopt') {
       return `<div class="rad2">
-        <label>Antall flasker<input name="antall" type="number" min="1" step="1" value="1" inputmode="numeric"></label>
-        <label>Dato<input name="dato" type="date" value="${idag()}"></label></div>
-      <div class="rad2"><label>Pris per flaske (kr)<input name="pris" inputmode="decimal"></label>
-        <label>Kjøpt hvor<input name="sted" placeholder="Butikk, importør …"></label></div>`;
+        <label>Antall flasker<input name="antall" type="number" min="1" step="1" value="${h ? v('antall') : 1}" inputmode="numeric"></label>
+        <label>Dato<input name="dato" type="date" value="${dag}"></label></div>
+      <div class="rad2"><label>Pris per flaske (kr)<input name="pris" inputmode="decimal" value="${v('pris')}"></label>
+        <label>Kjøpt hvor<input name="sted" placeholder="Butikk, importør …" value="${v('sted')}"></label></div>
+      ${h ? this.bildeFelt('Flere bilder') : ''}`;
     }
+    const kilde = h ? h.kilde : kildeStandard;
     return `<fieldset class="seg"><legend>Hvor kom flasken fra?</legend>
-        <label><input type="radio" name="kilde" value="kjeller"${kildeStandard === 'kjeller' ? ' checked' : ''}><span>Fra kjelleren</span></label>
-        <label><input type="radio" name="kilde" value="ute"${kildeStandard === 'ute' ? ' checked' : ''}><span>Drukket ute</span></label>
-        <label><input type="radio" name="kilde" value="annet"${kildeStandard === 'annet' ? ' checked' : ''}><span>Annet</span></label></fieldset>
-      <div class="rad2"><label>Dato<input name="dato" type="date" value="${idag()}"></label>
-        <label>Hvor<input name="sted" placeholder="Hjemme, restaurant …"></label></div>
-      <label>Delt med<input name="personer"></label>
-      <label>Poeng (50–100)<input name="karakter" type="number" min="50" max="100" step="1" inputmode="numeric" placeholder="F.eks. 92"></label>
-      <label>Smaksnotater<textarea name="notater" rows="3"></textarea></label>
-      <label>Pris (kr)<input name="pris" inputmode="decimal" placeholder="Hvis drukket ute"></label>
-      ${this.bildeFelt('Bilder av flaske og glass')}`;
+        <label><input type="radio" name="kilde" value="kjeller"${kilde === 'kjeller' ? ' checked' : ''}><span>Fra kjelleren</span></label>
+        <label><input type="radio" name="kilde" value="ute"${kilde === 'ute' ? ' checked' : ''}><span>Drukket ute</span></label>
+        <label><input type="radio" name="kilde" value="annet"${kilde === 'annet' ? ' checked' : ''}><span>Annet</span></label></fieldset>
+      <div class="rad2"><label>Dato<input name="dato" type="date" value="${dag}"></label>
+        <label>Hvor<input name="sted" placeholder="Hjemme, restaurant …" value="${v('sted')}"></label></div>
+      <label>Delt med<input name="personer" value="${v('personer')}"></label>
+      <label>Poeng (50–100)<input name="karakter" type="number" min="50" max="100" step="1" inputmode="numeric" placeholder="F.eks. 92" value="${v('karakter')}"></label>
+      <label>Smaksnotater<textarea name="notater" rows="3">${v('notater')}</textarea></label>
+      <label>Pris (kr)<input name="pris" inputmode="decimal" placeholder="Hvis drukket ute" value="${v('pris')}"></label>
+      ${this.bildeFelt(h ? 'Flere bilder' : 'Bilder av flaske og glass')}`;
   }
   knapper(tekstLagre = 'Lagre') {
     return `<p class="feil" role="alert"></p><div class="handlinger"><button type="button" class="btn" data-avbryt>Avbryt</button><button type="submit" class="btn pri">${tekstLagre}</button></div>`;
@@ -148,13 +153,15 @@ export class Skjema {
   }
 
   // ---------- Hendelse (drukket / kjøpt flere) ----------
-  hendelseSkjema(vinId, type) {
+  hendelseSkjema(vinId, type, hendelseId = null) {
     const v = this.l.V(vinId);
     if (!v) return '<p class="muted">Fant ikke vinen.</p>';
-    return `<p class="kick">${esc(v.produsent)}</p><h2>${type === 'kjopt' ? 'Kjøpt flere' : 'Drukket'}</h2>
+    const h = hendelseId ? this.l.d.hendelser.find(x => x.id === hendelseId) : null;
+    const tittel = h ? (type === 'kjopt' ? 'Rediger kjøp' : 'Rediger drukket') : (type === 'kjopt' ? 'Kjøpt flere' : 'Drukket');
+    return `<p class="kick">${esc(v.produsent)}</p><h2>${tittel}</h2>
     <p class="muted">${esc([v.cuvee, v.aargang].filter(Boolean).join(' '))}${v.kjeller ? ` · ${v.kjeller} i kjelleren` : ''}</p>
-    <form id="hendelseSkjema" class="skjema" data-vin="${esc(vinId)}" data-type="${type}">
-      ${this.hendelseFelt(type, v.kjeller > 0 ? 'kjeller' : 'ute')}
+    <form id="hendelseSkjema" class="skjema" data-vin="${esc(vinId)}" data-type="${type}"${h ? ` data-id="${esc(h.id)}"` : ''}>
+      ${this.hendelseFelt(type, v.kjeller > 0 ? 'kjeller' : 'ute', h)}
       ${this.knapper()}
     </form>`;
   }
@@ -254,8 +261,11 @@ export class Skjema {
             notater: felt('notater'), karakter: felt('karakter'), querySelector: s => d.querySelector(s)};
   }
   async lagreHendelse(f) {
-    const vinId = f.dataset.vin, type = f.dataset.type;
-    const h = this.sjekk(await this.l.db.from('hendelser').insert({...this.lesHendelse(f, type), vin_id: vinId}).select().single());
+    const vinId = f.dataset.vin, type = f.dataset.type, id = f.dataset.id;
+    const rad = this.lesHendelse(f, type);
+    const h = id
+      ? this.sjekk(await this.l.db.from('hendelser').update(rad).eq('id', id).select().single())
+      : this.sjekk(await this.l.db.from('hendelser').insert({...rad, vin_id: vinId}).select().single());
     const inp = f.querySelector('[name=bilder]');
     if (inp) await this.lastOpp(inp.files, {vin_id: vinId, hendelse_id: h.id, type: 'glass'});
     await this.l.last();
@@ -368,6 +378,8 @@ export class Skjema {
     if (d.redigerVin) { this.ui.vis(this.vinSkjema, d.redigerVin); return true; }
     if (d.drukket) { this.ui.vis(this.hendelseSkjema, d.drukket, 'drukket'); return true; }
     if (d.kjopt) { this.ui.vis(this.hendelseSkjema, d.kjopt, 'kjopt'); return true; }
+    if (d.redigerHendelse) { const h = this.l.d.hendelser.find(x => x.id === d.redigerHendelse);
+      if (h) this.ui.vis(this.hendelseSkjema, h.vin_id, h.type, h.id); return true; }
     if ('nyProdusent' in d) { this.ui.vis(this.produsentSkjema, null); return true; }
     if (d.redigerProdusent) { this.ui.vis(this.produsentSkjema, d.redigerProdusent); return true; }
     if ('avbryt' in d) { this.ui.tilbake(); return true; }

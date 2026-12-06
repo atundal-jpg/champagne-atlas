@@ -258,7 +258,7 @@ export class Logg {
     return `<li><div><b>${hva}</b> <span class="muted">${dato(h.dato)}</span> ${poeng(h.karakter)}</div>
       ${detaljer ? `<div class="muted">${detaljer}</div>` : ''}${h.notater ? `<p>${esc(h.notater)}</p>` : ''}
       ${this.skjema.galleri(this.d.bilder.filter(b => b.hendelse_id === h.id))}
-      <button class="back slett liten" data-slett-hendelse="${h.id}">Slett</button></li>`;
+      <div class="handlinger venstre"><button class="back liten" data-rediger-hendelse="${h.id}">Rediger</button><button class="back slett liten" data-slett-hendelse="${h.id}">Slett</button></div></li>`;
   }
 
   landsbyLenke(insee) {

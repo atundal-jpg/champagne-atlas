@@ -205,6 +205,14 @@ async function falskSupabase(page) {
     await idle(page);
     console.log('zoom etter vinsøk:', await page.evaluate(() => map.getZoom().toFixed(1)));
     await bilde(page, '10b-logg-vin-lieu-dit');
+    // Rediger en drukket-hendelse: feltene er fylt ut, endringen lagres
+    await page.click('[data-rediger-hendelse="h2"]');
+    console.log('rediger utfylt:', await page.$eval('#hendelseSkjema', f => [f.dato.value, f.personer.value, f.karakter.value, f.querySelector('[name=kilde]:checked').value].join(' | ')));
+    await page.fill('#hendelseSkjema [name=karakter]', '93');
+    await page.fill('#hendelseSkjema [name=sted]', 'Testbar');
+    await page.click('#hendelseSkjema button[type=submit]');
+    await vent(page, () => !document.querySelector('#hendelseSkjema') && /Historikk/.test(document.getElementById('view').innerText), 15000);
+    console.log('etter redigering:', (await page.innerText('#view')).split('Historikk')[1].replace(/\n+/g, ' | ').slice(0, 120));
     await page.click('[data-landsby-insee="51196"]');
     await idle(page);
     console.log('landsby:', (await page.innerText('#view')).split('Produsenter')[1]?.replace(/\n+/g, ' | ').slice(0, 160));
