@@ -85,7 +85,7 @@ export class Skjema {
       <div class="rad2"><label>Årgang<input name="aargang" value="${esc(v.aargang || '')}" placeholder="2019 eller NV"></label>
         <label>Basisår<input name="basisaar" value="${esc(v.basisaar || '')}"></label></div>
       <div class="rad2">${this.landsbyFelt('landsby', v.landsby_insee)}
-        <label>Lieu-dit<input name="lieu_dit" list="dl-ld" value="${esc(v.lieu_dit || '')}" autocomplete="off"></label></div>
+        <label title="Flere lieux-dits skilles med semikolon">Lieu-dit (flere: skill med ;)<input name="lieu_dit" list="dl-ld" value="${esc(v.lieu_dit || '')}" autocomplete="off"></label></div>
       ${this.landsbyListe()}<datalist id="dl-ld">${this.ldValg(v.landsby_insee)}</datalist>
       <div class="rad2"><label>Stil<select name="stil">${valg(STILER, v.stil)}</select></label>
         <label>Druer<input name="druer" value="${esc(v.druer || '')}"></label></div>

@@ -41,7 +41,7 @@ Planen ligger som Claude Doc: https://claude.ai/artifact/3G39dXt9aBZRbhodYg9Tx1 
 - Tabeller: `produsenter`, `cuveer`, `viner`, `hendelser` (type `kjopt`/`drukket`), `bilder`. Alle har `eier` (default `auth.uid()`) og RLS-policyen «egne rader». Kun `authenticated` har grants; `anon` har ingen.
 - `hendelser.karakter` er poeng på 100-skala (50–100), ikke stjerner.
 - `viner.kjeller` oppdateres av trigger på `hendelser` (kjøpt +antall, drukket med `kilde='kjeller'` −antall).
-- `viner.lieu_dit`/`cuveer.lieu_dit` må være lieu-ditens navn nøyaktig som `nom` i kartfila (sammen med landsby_insee = `village_insee`); da fylles den i kartlaget `logg-ld` og markeres når vinen åpnes.
+- `viner.lieu_dit`/`cuveer.lieu_dit` (flere skilles med «;») må være lieu-ditens navn nøyaktig som `nom` i kartfila (sammen med landsby_insee = `village_insee`); da fylles den i kartlaget `logg-ld` og markeres når vinen åpnes.
 - Landsbyer lagres som historisk INSEE-kode (`landsby_insee`), samme nøkkel som `village_insee` i kartfila. Lieu-dit = `landsby_insee` + navn.
 - Bilder: privat bøtte `bilder`, sti `<eier-uuid>/…` (håndheves av storage-policyer og check på `bilder.sti`).
 - Prosjektinnstillinger: «Enable RLS on new tables automatically» på, «Grant API access automatically» av. Én bruker (eieren), opprettet i dashbordet; nye registreringer skal være slått av.

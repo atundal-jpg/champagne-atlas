@@ -45,7 +45,7 @@ const TESTDATA = {
     areal: '5 ha', dyrking: 'Økologisk', om: 'Oppdiktet produsent for testing.', kilder: [], vis_i_kartet: true}],
   cuveer: [{id: 'c1', produsent_id: 'p1', navn: 'Cuvée Test', stil: 'Blanc de Blancs', druer: 'Chardonnay', landsby_insee: '51196', lieu_dit: 'Les Bionnes'}],
   viner: [{id: 'v1', produsent_id: 'p1', produsent: 'Testprodusent', cuvee: 'Cuvée Test', aargang: '2018', landsby_insee: '51196',
-    lieu_dit: 'Les Bionnes', stil: 'Blanc de Blancs', druer: 'Chardonnay', dosage: 2, dosagekategori: 'Extra Brut', kjeller: 2}],
+    lieu_dit: 'Les Bionnes; Les Buzons', stil: 'Blanc de Blancs', druer: 'Chardonnay', dosage: 2, dosagekategori: 'Extra Brut', kjeller: 2}],
   hendelser: [{id: 'h1', vin_id: 'v1', type: 'kjopt', dato: '2026-01-10', antall: 3, pris: 450, valuta: 'NOK', sted: 'Testbutikk'},
     {id: 'h2', vin_id: 'v1', type: 'drukket', dato: '2026-05-17', antall: 1, kilde: 'kjeller', personer: 'Testperson', karakter: 91, notater: 'Oppdiktet notat.'}]
 };
