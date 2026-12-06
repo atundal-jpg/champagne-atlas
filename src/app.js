@@ -314,11 +314,20 @@ const landsbyValg = () => {
   for (const r of kommuner) if (r[4] > 0 && !har.has(r[1])) ut.push({navn: fiks(r[0]), insee: r[1]});
   return ut.sort((a, b) => a.navn.localeCompare(b.navn, 'fr'));
 };
+// Plassering av en lieu-dit (fra søkeindeksen) og markering i kartet uten å bytte visning
+const ldRad = (insee, navn) => { const n = norm(navn); return ldIndeks.find(x => x[3] === insee && norm(x[0]) === n); };
+const ldSted = (insee, navn) => { const r = ldRad(insee, navn); return r ? [r[5], r[6]] : null; };
+function markerLieuDit(ld) {
+  velgUt();
+  if (!ld) return;
+  const r = ldRad(ld.insee, ld.navn);
+  map.setFilter('ld-valgt', ['all', ['==', ['get', 'nom'], r ? r[0] : ld.navn], ['==', ['get', 'village_insee'], ld.insee]]);
+}
 const lieuxDits = insee => [...new Set((ldPerLandsby[insee] || []).filter(r => r[4]).map(r => r[0]))];
 // Bytt ut øverste visning (etter lagring) uten å legge en ny på stabelen
 const erstatt = (fn, ...args) => { stabel.pop(); vis(fn, ...args); };
 const tilbake = () => { if (stabel.length < 2) return; stabel.pop(); const [fn, args] = stabel[stabel.length - 1]; stabel.pop(); gjenta(fn, args); };
-const logg = new Logg({map, vis, tegn, erstatt, tilbake, sok, sted, landsbyNavn, finnLieuDit, padding, velgKommune, landsbyValg, lieuxDits,
+const logg = new Logg({map, vis, tegn, erstatt, tilbake, sok, sted, landsbyNavn, finnLieuDit, ldSted, markerLieuDit, padding, velgKommune, landsbyValg, lieuxDits,
   toppVisning: () => stabel.length ? stabel[stabel.length - 1][0] : null});
 
 vis(hjemVisning);

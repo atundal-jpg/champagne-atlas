@@ -197,6 +197,14 @@ async function falskSupabase(page) {
     await page.waitForTimeout(300);
     console.log('vin:', (await page.innerText('#view')).replace(/\n+/g, ' | ').slice(0, 300));
     await bilde(page, '10-logg-vin');
+    console.log('markert lieu-dit:', JSON.stringify(await page.evaluate(() => [map.getFilter('ld-valgt'), map.getFilter('logg-ld')])));
+    // Fra søket flyr kartet til lieu-diten vinen kommer fra
+    await page.fill('#q', 'cuvée test');
+    await page.waitForTimeout(300);
+    await page.click('#res button');
+    await idle(page);
+    console.log('zoom etter vinsøk:', await page.evaluate(() => map.getZoom().toFixed(1)));
+    await bilde(page, '10b-logg-vin-lieu-dit');
     await page.click('[data-landsby-insee="51196"]');
     await idle(page);
     console.log('landsby:', (await page.innerText('#view')).split('Produsenter')[1]?.replace(/\n+/g, ' | ').slice(0, 160));

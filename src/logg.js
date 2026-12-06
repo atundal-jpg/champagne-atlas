@@ -59,6 +59,13 @@ export class Logg {
   }
   // Landsbyen en vin hører til: vinens egen, ellers produsentens hjemlandsby
   vinLandsby(v) { return v.landsby_insee || (this.P(v.produsent_id) || {}).landsby_insee || null; }
+  // Lieu-dit en vin kommer fra: vinens eget, ellers cuvéens. Gir {insee, navn} eller null.
+  vinLieuDit(v) {
+    const c = v.cuvee_id && this.d.cuveer.find(x => x.id === v.cuvee_id);
+    const navn = v.lieu_dit || (c && c.lieu_dit);
+    if (!navn) return null;
+    return {navn, insee: v.lieu_dit ? this.vinLandsby(v) : (c.landsby_insee || this.vinLandsby(v))};
+  }
 
   oppdater() {
     const i = this.d.viner.reduce((s, v) => s + v.kjeller, 0);
@@ -82,8 +89,13 @@ export class Logg {
   }
   velgFraSok(p) {
     if (p.type === 'produsent') { this.flyTil(this.P(p.data)?.landsby_insee); this.ui.vis(this.produsentVisning, p.data); return true; }
-    if (p.type === 'vin') { this.flyTil(this.vinLandsby(this.V(p.data))); this.ui.vis(this.vinVisning, p.data); return true; }
+    if (p.type === 'vin') { this.flyTilVin(this.V(p.data)); this.ui.vis(this.vinVisning, p.data); return true; }
     return false;
+  }
+  flyTilVin(v) {
+    const ld = this.vinLieuDit(v), s = ld && this.ui.ldSted(ld.insee, ld.navn);
+    if (s) this.ui.map.flyTo({center: s, zoom: Math.max(this.ui.map.getZoom(), 14.5), padding: this.ui.padding()});
+    else this.flyTil(this.vinLandsby(v));
   }
   flyTil(insee) {
     const s = insee && this.ui.sted(insee);
@@ -108,6 +120,10 @@ export class Logg {
         geometry: {type: 'Point', coordinates: [s[0] + r * Math.cos(v) * 1.5, s[1] + 0.0025 + r * Math.sin(v)]}});
     }
     map.getSource('logg-produsenter').setData({type: 'FeatureCollection', features: nåler});
+    // Lieux-dits du har viner fra
+    const ld = [...new Set(this.d.viner.map(v => this.vinLieuDit(v)).filter(x => x && x.insee).map(x => `${x.insee}|${x.navn}`))];
+    const f = ['in', ['concat', ['get', 'village_insee'], '|', ['get', 'nom']], ['literal', ld]];
+    ['logg-ld', 'logg-ld-linje'].forEach(id => map.setFilter(id, f));
     const drukket = {};
     for (const h of this.d.hendelser) {
       if (h.type !== 'drukket') continue;
@@ -123,6 +139,11 @@ export class Logg {
     const map = this.ui.map, tom = {type: 'FeatureCollection', features: []};
     map.addSource('logg-produsenter', {type: 'geojson', data: tom, promoteId: 'id'});
     map.addSource('logg-drukket', {type: 'geojson', data: tom});
+    const ingen = ['in', ['get', 'nom'], ['literal', []]];
+    map.addLayer({id: 'logg-ld', type: 'fill', source: 'ch', 'source-layer': 'lieux_dits', minzoom: 10.5, filter: ingen,
+      paint: {'fill-color': '#ff4d6d', 'fill-opacity': ['interpolate', ['linear'], ['zoom'], 10.5, 0.45, 15, 0.22]}}, 'ld-valgt');
+    map.addLayer({id: 'logg-ld-linje', type: 'line', source: 'ch', 'source-layer': 'lieux_dits', minzoom: 10.5, filter: ingen,
+      paint: {'line-color': '#ffd0d9', 'line-width': ['interpolate', ['linear'], ['zoom'], 10.5, 0.8, 16, 2]}}, 'ld-valgt');
     map.addLayer({id: 'logg-drukket', type: 'circle', source: 'logg-drukket', maxzoom: 13,
       paint: {'circle-color': '#ff4d6d', 'circle-stroke-color': '#fff', 'circle-stroke-width': 1.5,
               'circle-radius': ['interpolate', ['linear'], ['zoom'], 6, ['min', 7, ['+', 3, ['get', 'antall']]], 12, ['min', 11, ['+', 5, ['get', 'antall']]]],
@@ -146,6 +167,7 @@ export class Logg {
 
   // ---------- Panel ----------
   kontoVisning() {
+    this.ui.markerLieuDit(null);
     if (!this.bruker) {
       return `<p class="kick">Kjeller og logg</p><h2>Logg inn</h2>
       <p class="lead">Kjellerlogg, smaksnotater og bilder er private og vises bare når du er logget inn.</p>
@@ -178,6 +200,7 @@ export class Logg {
   }
 
   produsentVisning(id) {
+    this.ui.markerLieuDit(null);
     const p = this.P(id);
     if (!p) return '<p class="muted">Fant ikke produsenten.</p>';
     const cuv = this.d.cuveer.filter(c => c.produsent_id === id).sort((a, b) => a.navn.localeCompare(b.navn, 'fr'));
@@ -206,12 +229,14 @@ export class Logg {
     if (!v) return '<p class="muted">Fant ikke vinen.</p>';
     const p = this.P(v.produsent_id);
     const lb = this.vinLandsby(v);
+    const ld = this.vinLieuDit(v);
+    this.ui.markerLieuDit(ld);   // lieu-diten lyser opp i kartet mens vinen er åpen
     const hs = this.hendelserFor(id);
     const tek = [['Druer', v.druer], ['Basisår', v.basisaar], ['Dosage', v.dosage != null ? `${tall(+v.dosage)} g/l` : ''],
       ['Dosagekategori', v.dosagekategori], ['Degorgert', v.degorgert], ['Vinifisering', v.vinifisering], ['Reservevin', v.reservevin]].filter(r => r[1]);
     return `<p class="kick">${p ? `<button class="back" style="margin:0;font-size:12px;text-transform:uppercase;letter-spacing:.05em" data-produsent="${p.id}">${esc(p.navn)}</button>` : esc(v.produsent)}</p>
     <h2>${esc(vinTittel(v))}</h2>
-    <p>${[lb && this.landsbyLenke(lb), v.lieu_dit && `<button class="back" style="margin:0" data-lieu-dit="${esc(v.lieu_dit)}" data-insee="${esc(lb || '')}">${esc(v.lieu_dit)} ›</button>`, v.stil && esc(v.stil)].filter(Boolean).join(' · ')}</p>
+    <p>${[lb && this.landsbyLenke(lb), ld && `<button class="back" style="margin:0" data-lieu-dit="${esc(ld.navn)}" data-insee="${esc(ld.insee || '')}">${esc(ld.navn)} ›</button>`, v.stil && esc(v.stil)].filter(Boolean).join(' · ')}</p>
     <div class="handlinger venstre"><button class="btn pri" data-drukket="${v.id}">Drukket en</button><button class="btn" data-kjopt="${v.id}">Kjøpt flere</button><button class="btn" data-rediger-vin="${v.id}">Rediger</button></div>
     ${this.fakta([[String(v.kjeller), 'i kjelleren'], [String(hs.filter(h => h.type === 'drukket').reduce((s, h) => s + h.antall, 0)), 'drukket']])}
     ${this.skjema.galleri(this.d.bilder.filter(b => b.vin_id === id && !b.hendelse_id))}
