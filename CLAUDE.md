@@ -14,7 +14,7 @@ Planen ligger som Claude Doc: https://claude.ai/artifact/3G39dXt9aBZRbhodYg9Tx1 
 - [x] Steg 1 datasjekk (`docs/rapport-steg1-datasjekk.md`)
 - [x] Lieux-dits og vinmarker for hele Champagne → `data/champagne.pmtiles` (`docs/rapport-steg2-lieux-dits-og-vinmarker.md`)
 - [x] Kartgrunnmur: MapLibre, flyfoto, landsbyer og underregioner fra den gamle appen, søk og zoom (`docs/rapport-kartgrunnmur.md`)
-- [ ] Supabase: tabeller, RLS, bildebøtte, innlogging, import av den gamle loggen og skjemaer (ny flaske, kjøpt/drukket, produsent, bilder) er ferdig; mangler: Vinify-import (venter på brukerens utvalg), bildeimport fra den gamle appen (2 bilder)
+- [ ] Supabase: tabeller, RLS, bildebøtte, innlogging, import av den gamle loggen og skjemaer (ny flaske, kjøpt/drukket, produsent, bilder) er ferdig; Vinify-kjelleren er importert (27 viner, gammel_id `vinify-<id>`, årstallet i Vinify er degorgeringsår → `degorgert`, `aargang`='NV' unntatt Dom Pérignon); mangler: tidligere drukne champagner (venter på brukerens utvalg), bildeimport fra den gamle appen (2 bilder)
 - [ ] Etikettlesing (edge function)
 - [ ] Kartlag: terreng (RGE ALTI), jordsmonn (BRGM), vann, druer
 
