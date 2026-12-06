@@ -1,7 +1,8 @@
 // Champagne-atlas: kartgrunnmuren. Kart, underregioner, landsbyer, søk og detaljpanel.
 import {lagStil, punkter, ZOOM, REGIONFARGE, CRUFARGE, regionFarge, cruFarge} from './kart.js';
 import {Sok, kobleSokefelt} from './sok.js';
-import {esc, fiks, tall} from './tekst.js';
+import {esc, fiks, tall, norm} from './tekst.js';
+import {Logg} from './logg.js';
 
 const BASE = new URL('.', location.href).href;
 const $ = s => document.querySelector(s);
@@ -111,8 +112,8 @@ function landsbyVisning(id) {
   <h2>${esc(p.navn)} ${badge(p.cru)}</h2>${del}
   ${fakta([[tall(p.vinmark_ha), 'ha vinmark'], [p.med_vin, 'lieux-dits med vin'], p.eksposisjon && [esc(p.eksposisjon), 'eksposisjon']])}
   ${p.notat ? `<p>${esc(p.notat)}</p>` : ''}
-  <h3>Lieux-dits med vinmark</h3>${ldListe(p.insee)}
-  <p class="muted" style="margin-top:16px">Produsenter og egne flasker kommer når loggen flyttes inn.</p>`;
+  ${logg.landsbyHtml(p.insee)}
+  <h3>Lieux-dits med vinmark</h3>${ldListe(p.insee)}`;
 }
 const norm2 = s => fiks(s).toLowerCase().replace(/[^a-zà-ÿœ]/g, '');
 
@@ -122,7 +123,8 @@ function kommuneVisning(insee) {
   return `<p class="kick">Kommune i appellasjonsområdet</p><h2>${esc(k[0])}</h2>
   ${fakta([[tall(k[4]), 'ha vinmark'], [new Set((ldPerLandsby[insee] || []).filter(r => r[4]).map(r => r[0])).size || '–', 'navn på lieux-dits med vin']])}
   <p class="muted">Ikke blant de ${landsbyerFc.features.length} landsbyene med underregion og terroirnotater ennå.</p>
-  <h3>Lieux-dits med vinmark</h3>${ldListe(insee)}`;
+  <h3>Lieux-dits med vinmark</h3>${ldListe(insee)}
+  ${logg.landsbyHtml(insee)}`;
 }
 
 function ldVisning(d) {
@@ -199,13 +201,15 @@ view.addEventListener('click', e => {
   else if (b.dataset.landsby) velgLandsby(b.dataset.landsby);
   else if (b.dataset.kommune) velgKommune(b.dataset.kommune);
   else if (b.dataset.ld) velgLieuDit(ldFraIndeks(ldIndeks[+b.dataset.ld]));
+  else logg.klikk(b);
 });
 function gjenta(fn, args) {
   if (fn === regionVisning) velgRegion(args[0]);
   else if (fn === landsbyVisning) velgLandsby(args[0]);
   else if (fn === kommuneVisning) velgKommune(args[0]);
   else if (fn === ldVisning) velgLieuDit(args[0]);
-  else hjem();
+  else if (fn === hjemVisning) hjem();
+  else vis(fn, ...args);
 }
 $('#home').addEventListener('click', e => { e.preventDefault(); hjem(); map.fitBounds(CHAMPAGNE, {padding: padding()}); });
 
@@ -214,13 +218,14 @@ map.on('click', e => {
   const z = map.getZoom();
   const q = layers => map.queryRenderedFeatures(e.point, {layers: layers.filter(l => map.getLayer(l) && map.getLayoutProperty(l, 'visibility') !== 'none')})[0];
   let f;
+  if (logg.kartKlikk(e)) return;
   if (z >= ZOOM.naert && (f = q(['ld-hit']))) return velgLieuDit({...f.properties, lon: e.lngLat.lng, lat: e.lngLat.lat}, false);
   if ((f = q(['landsby-fyll']))) return velgLandsby(f.properties.id, z < ZOOM.landsby);
   if (z >= 9 && (f = q(['kommune-hit']))) return velgKommune(f.properties.insee, false);
 });
 let hover = null;
 map.on('mousemove', e => {
-  const f = map.queryRenderedFeatures(e.point, {layers: ['landsby-fyll', 'ld-hit', 'kommune-hit']})[0];
+  const f = map.queryRenderedFeatures(e.point, {layers: ['landsby-fyll', 'ld-hit', 'kommune-hit', ...logg.kartLag()].filter(l => map.getLayer(l))})[0];
   map.getCanvas().style.cursor = f ? 'pointer' : '';
   const id = f && f.layer.id === 'landsby-fyll' ? f.properties.id : null;
   if (id !== hover) {
@@ -273,6 +278,7 @@ sok.legg(landsbyerFc.features.filter(f => !lbNavn.has(f.properties.kommune)).map
 sok.legg(kommuner.filter(r => !r[5] && !lbNavn.has(r[0])).map(r => ({type: 'kommune', navn: r[0],
   under: r[4] ? `Kommune · ${tall(r[4])} ha vin` : 'Kommune · uten vinmark', data: r[1]})));
 const vinSok = (p) => {
+  if (logg.velgFraSok(p)) return;
   if (p.type === 'region') velgRegion(p.data);
   else if (p.type === 'landsby') velgLandsby(p.data);
   else if (p.type === 'kommune') velgKommune(p.data);
@@ -290,5 +296,18 @@ hent('data/sok_lieux_dits.json').then(d => {
   if (top && (top[0] === landsbyVisning || top[0] === kommuneVisning)) tegn();
   window.sokKlart = true;
 });
+
+// ---------- Logg (Supabase) ----------
+// Historisk INSEE -> [lon, lat] og navn, for produsenter og viner
+const sted = insee => { const id = LB_INSEE[insee]; if (id) { const p = LB[id].properties; return [p.lon, p.lat]; }
+  const k = KOM[insee]; return k ? [k[2], k[3]] : null; };
+const landsbyNavn = insee => { if (!insee) return ''; const id = LB_INSEE[insee]; return id ? LB[id].properties.navn : KOM[insee] ? fiks(KOM[insee][0]) : ''; };
+function finnLieuDit(insee, navn) {
+  const n = norm(navn);
+  const r = ldIndeks.find(x => (!insee || x[3] === insee) && norm(x[0]) === n) || ldIndeks.find(x => norm(x[0]) === n);
+  if (r) velgLieuDit(ldFraIndeks(r)); else { $('#q').value = navn; $('#q').focus(); $('#q').dispatchEvent(new Event('input')); }
+}
+const logg = new Logg({map, vis, tegn, sok, sted, landsbyNavn, finnLieuDit, padding, velgKommune,
+  toppVisning: () => stabel.length ? stabel[stabel.length - 1][0] : null});
 
 vis(hjemVisning);

@@ -1,0 +1,259 @@
+// Kjeller- og drikkelogg fra Supabase: innlogging, produsenter, viner og hendelser,
+// og hvordan de vises i panelet, i søket og på kartet.
+// Nøkkelen under er den publiserbare (offentlige) nøkkelen; dataene beskyttes av RLS i databasen.
+import {esc, tall} from './tekst.js';
+
+const SUPABASE_URL = 'https://okytaguxdopkxiezbpcm.supabase.co';
+const SUPABASE_NOKKEL = 'sb_publishable_vvDEdOvdIqfaN6Q79qHoKg_lvv6zkp0';
+const TABELLER = ['produsenter', 'cuveer', 'viner', 'hendelser'];
+const LOGGTYPER = ['produsent', 'vin'];
+
+const dato = s => { if (!s) return ''; const [y, m, d] = s.split('-'); return `${+d}.${+m}.${y}`; };
+const stjerner = n => n ? `<span class="stars" aria-label="${n} av 5">${'★'.repeat(n)}${'☆'.repeat(5 - n)}</span>` : '';
+const kr = (p, v) => p == null ? '' : `${tall(+p)} ${v === 'NOK' || !v ? 'kr' : esc(v)}`;
+export const vinTittel = v => [v.cuvee || v.produsent, v.aargang].filter(Boolean).join(' ');
+
+export class Logg {
+  // ui: {map, vis, tegn, toppVisning, velgLandsby, velgKommune, finnLieuDit, sted, landsbyNavn, sok}
+  constructor(ui) {
+    this.ui = ui;
+    this.db = supabase.createClient(SUPABASE_URL, SUPABASE_NOKKEL, {auth: {persistSession: true, autoRefreshToken: true}});
+    this.bruker = null;
+    this.d = {produsenter: [], cuveer: [], viner: [], hendelser: []};
+    // Visningene sendes til ui.vis og må derfor være faste funksjoner
+    this.kontoVisning = this.kontoVisning.bind(this);
+    this.vinVisning = this.vinVisning.bind(this);
+    this.produsentVisning = this.produsentVisning.bind(this);
+    this.visninger = new Set([this.kontoVisning, this.vinVisning, this.produsentVisning]);
+
+    this.knapp = document.getElementById('kontoBtn');
+    this.knapp.addEventListener('click', () => this.ui.vis(this.kontoVisning));
+    document.getElementById('view').addEventListener('submit', e => this.send(e));
+    this.db.auth.onAuthStateChange((_hendelse, okt) => {
+      const b = okt ? okt.user : null;
+      if ((b && b.id) === (this.bruker && this.bruker.id)) return;
+      this.bruker = b;
+      // Supabase anbefaler å ikke vente på andre kall inne i denne tilbakekallingen
+      setTimeout(() => (b ? this.last() : this.tom()), 0);
+    });
+  }
+
+  // ---------- Data ----------
+  async last() {
+    const svar = await Promise.all(TABELLER.map(t => this.db.from(t).select('*')));
+    const feil = svar.find(r => r.error);
+    if (feil) { console.error(feil.error); this.melding = 'Kunne ikke hente loggen: ' + feil.error.message; }
+    TABELLER.forEach((t, i) => { this.d[t] = svar[i].data || []; });
+    this.oppdater();
+  }
+  tom() {
+    TABELLER.forEach(t => { this.d[t] = []; });
+    this.oppdater();
+  }
+  P(id) { return this.d.produsenter.find(p => p.id === id); }
+  V(id) { return this.d.viner.find(v => v.id === id); }
+  hendelserFor(vinId) {
+    return this.d.hendelser.filter(h => h.vin_id === vinId).sort((a, b) => (b.dato || '').localeCompare(a.dato || ''));
+  }
+  // Landsbyen en vin hører til: vinens egen, ellers produsentens hjemlandsby
+  vinLandsby(v) { return v.landsby_insee || (this.P(v.produsent_id) || {}).landsby_insee || null; }
+
+  oppdater() {
+    const i = this.d.viner.reduce((s, v) => s + v.kjeller, 0);
+    this.knapp.textContent = this.bruker ? `Min kjeller${i ? ` (${i})` : ''}` : 'Logg inn';
+    this.tegnKart();
+    this.oppdaterSok();
+    const top = this.ui.toppVisning();
+    if (top && (this.visninger.has(top) || top.name === 'landsbyVisning' || top.name === 'kommuneVisning')) this.ui.tegn();
+  }
+
+  // ---------- Søk ----------
+  oppdaterSok() {
+    const s = this.ui.sok;
+    s.fjern(p => LOGGTYPER.includes(p.type));
+    s.legg(this.d.produsenter.map(p => ({type: 'produsent', navn: p.navn,
+      under: ['Produsent', this.ui.landsbyNavn(p.landsby_insee)].filter(Boolean).join(' · '), data: p.id})));
+    s.legg(this.d.viner.map(v => ({type: 'vin', navn: `${v.produsent} ${vinTittel(v)}`,
+      under: v.kjeller ? `I kjelleren: ${v.kjeller}` : 'Egen vin', data: v.id})));
+  }
+  velgFraSok(p) {
+    if (p.type === 'produsent') { this.flyTil(this.P(p.data)?.landsby_insee); this.ui.vis(this.produsentVisning, p.data); return true; }
+    if (p.type === 'vin') { this.flyTil(this.vinLandsby(this.V(p.data))); this.ui.vis(this.vinVisning, p.data); return true; }
+    return false;
+  }
+  flyTil(insee) {
+    const s = insee && this.ui.sted(insee);
+    if (s) this.ui.map.flyTo({center: s, zoom: Math.max(this.ui.map.getZoom(), 11.5), padding: this.ui.padding()});
+  }
+
+  // ---------- Kart: produsentnåler og landsbyer du har drukket fra ----------
+  tegnKart() {
+    const map = this.ui.map;
+    if (!map.isStyleLoaded()) { map.once('idle', () => this.tegnKart()); return; }
+    if (!map.getSource('logg-produsenter')) this.lagKartlag();
+    // Flere produsenter i samme landsby legges i en liten ring rundt landsbypunktet
+    const perLandsby = {};
+    const nåler = [];
+    for (const p of this.d.produsenter) {
+      if (!p.vis_i_kartet || !p.landsby_insee) continue;
+      const s = this.ui.sted(p.landsby_insee);
+      if (!s) continue;
+      const i = (perLandsby[p.landsby_insee] = (perLandsby[p.landsby_insee] || 0) + 1) - 1;
+      const v = i * 2.4, r = i ? 0.0035 : 0;
+      nåler.push({type: 'Feature', properties: {id: p.id, navn: p.navn},
+        geometry: {type: 'Point', coordinates: [s[0] + r * Math.cos(v) * 1.5, s[1] + 0.0025 + r * Math.sin(v)]}});
+    }
+    map.getSource('logg-produsenter').setData({type: 'FeatureCollection', features: nåler});
+    const drukket = {};
+    for (const h of this.d.hendelser) {
+      if (h.type !== 'drukket') continue;
+      const insee = this.vinLandsby(this.V(h.vin_id) || {});
+      if (insee) drukket[insee] = (drukket[insee] || 0) + h.antall;
+    }
+    map.getSource('logg-drukket').setData({type: 'FeatureCollection', features: Object.entries(drukket).map(([insee, n]) => {
+      const s = this.ui.sted(insee);
+      return s && {type: 'Feature', properties: {insee, antall: n}, geometry: {type: 'Point', coordinates: s}};
+    }).filter(Boolean)});
+  }
+  lagKartlag() {
+    const map = this.ui.map, tom = {type: 'FeatureCollection', features: []};
+    map.addSource('logg-produsenter', {type: 'geojson', data: tom, promoteId: 'id'});
+    map.addSource('logg-drukket', {type: 'geojson', data: tom});
+    map.addLayer({id: 'logg-drukket', type: 'circle', source: 'logg-drukket', maxzoom: 13,
+      paint: {'circle-color': '#ff4d6d', 'circle-stroke-color': '#fff', 'circle-stroke-width': 1.5,
+              'circle-radius': ['interpolate', ['linear'], ['zoom'], 6, ['min', 7, ['+', 3, ['get', 'antall']]], 12, ['min', 11, ['+', 5, ['get', 'antall']]]],
+              'circle-translate': [0, -10], 'circle-opacity': 0.95}});
+    map.addLayer({id: 'logg-produsent', type: 'circle', source: 'logg-produsenter', minzoom: 9,
+      paint: {'circle-color': '#1d3b2f', 'circle-stroke-color': '#f3c9d1', 'circle-stroke-width': 2,
+              'circle-radius': ['interpolate', ['linear'], ['zoom'], 9, 4, 14, 8]}});
+    map.addLayer({id: 'logg-produsent-navn', type: 'symbol', source: 'logg-produsenter', minzoom: 10.5,
+      layout: {'text-field': ['get', 'navn'], 'text-font': ['Source Sans Pro Bold'], 'text-size': 12.5,
+               'text-anchor': 'left', 'text-offset': [0.9, 0], 'text-optional': true},
+      paint: {'text-color': '#f3c9d1', 'text-halo-color': 'rgba(10,18,14,.95)', 'text-halo-width': 1.6}});
+  }
+  // Kalles fra kartets klikk-håndterer før landsby og lieu-dit
+  kartKlikk(e) {
+    const f = this.ui.map.queryRenderedFeatures(e.point, {layers: ['logg-produsent', 'logg-produsent-navn'].filter(l => this.ui.map.getLayer(l))})[0];
+    if (!f) return false;
+    this.ui.vis(this.produsentVisning, f.properties.id);
+    return true;
+  }
+  kartLag() { return ['logg-produsent', 'logg-produsent-navn']; }
+
+  // ---------- Panel ----------
+  kontoVisning() {
+    if (!this.bruker) {
+      return `<p class="kick">Kjeller og logg</p><h2>Logg inn</h2>
+      <p class="lead">Kjellerlogg, smaksnotater og bilder er private og vises bare når du er logget inn.</p>
+      <form id="loggInn" class="skjema">
+        <label>E-post<input name="epost" type="email" autocomplete="username" required></label>
+        <label>Passord<input name="passord" type="password" autocomplete="current-password" required></label>
+        <button class="btn pri" type="submit">Logg inn</button>
+        <p class="muted" id="loggInnSvar" role="status">${esc(this.melding || '')}</p>
+      </form>`;
+    }
+    const v = this.d.viner, h = this.d.hendelser;
+    const iKjeller = v.filter(x => x.kjeller > 0).sort((a, b) => a.produsent.localeCompare(b.produsent, 'fr'));
+    const drukket = h.filter(x => x.type === 'drukket').sort((a, b) => (b.dato || '').localeCompare(a.dato || ''));
+    const prod = this.d.produsenter.slice().sort((a, b) => a.navn.localeCompare(b.navn, 'fr'));
+    return `<p class="kick">Kjeller og logg</p><h2>Min kjeller</h2>
+    ${this.melding ? `<p class="muted">${esc(this.melding)}</p>` : ''}
+    <div class="facts"><div><b>${iKjeller.reduce((s, x) => s + x.kjeller, 0)}</b><small>flasker i kjelleren</small></div>
+      <div><b>${drukket.reduce((s, x) => s + x.antall, 0)}</b><small>drukket</small></div>
+      <div><b>${prod.length}</b><small>produsenter</small></div></div>
+    <h3>I kjelleren</h3>${iKjeller.length ? `<ul class="list">${iKjeller.map(x => this.vinRad(x, `${x.kjeller} fl.`)).join('')}</ul>` : '<p class="muted">Ingen flasker i kjelleren.</p>'}
+    <h3>Sist drukket</h3>${drukket.length ? `<ul class="list">${drukket.slice(0, 15).map(e => {
+      const x = this.V(e.vin_id); return x ? this.vinRad(x, dato(e.dato) + (e.karakter ? ' ' + '★'.repeat(e.karakter) : '')) : '';
+    }).join('')}</ul>` : '<p class="muted">Ingenting registrert ennå.</p>'}
+    <h3>Produsenter</h3><ul class="list">${prod.map(p => `<li><button data-produsent="${p.id}">${esc(p.navn)}<small>${esc(this.ui.landsbyNavn(p.landsby_insee) || '')}</small></button></li>`).join('')}</ul>
+    <p class="credits">Logget inn som ${esc(this.bruker.email)}. <button class="back" style="margin:0;font-size:12px" data-loggut>Logg ut</button></p>`;
+  }
+  vinRad(v, høyre) {
+    return `<li><button data-vin="${v.id}"><span><b style="font-weight:600">${esc(v.produsent)}</b> ${esc(vinTittel(v))}</span><small>${esc(høyre)}</small></button></li>`;
+  }
+
+  produsentVisning(id) {
+    const p = this.P(id);
+    if (!p) return '<p class="muted">Fant ikke produsenten.</p>';
+    const cuv = this.d.cuveer.filter(c => c.produsent_id === id).sort((a, b) => a.navn.localeCompare(b.navn, 'fr'));
+    const viner = this.d.viner.filter(v => v.produsent_id === id);
+    const lb = [...new Set([p.landsby_insee, ...p.landsbyer_insee].filter(Boolean))];
+    return `<p class="kick">Produsent</p><h2>${esc(p.navn)}</h2>
+    ${p.landsby_insee ? `<p>${this.landsbyLenke(p.landsby_insee)}</p>` : ''}
+    ${this.fakta([[p.etablert, 'etablert'], [p.areal, 'areal'], [p.dyrking, 'dyrking']])}
+    ${p.om ? `<p>${esc(p.om)}</p>` : ''}
+    ${lb.length > 1 ? `<h3>Vinmarker i</h3><div class="chips">${lb.map(i => `<button data-landsby-insee="${i}">${esc(this.ui.landsbyNavn(i) || i)}</button>`).join('')}</div>` : ''}
+    ${viner.length ? `<h3>Dine viner</h3><ul class="list">${viner.map(v => this.vinRad(v, v.kjeller ? `${v.kjeller} fl.` : '')).join('')}</ul>` : ''}
+    ${cuv.length ? `<h3>Cuvéer</h3><ul class="list cuveer">${cuv.map(c => `<li><div><b>${esc(c.navn)}</b><small>${esc([c.stil, c.druer, c.lieu_dit, this.ui.landsbyNavn(c.landsby_insee), c.dosage && `dosage ${c.dosage}`].filter(Boolean).join(' · '))}</small>${c.notater ? `<p class="muted">${esc(c.notater)}</p>` : ''}</div></li>`).join('')}</ul>` : ''}
+    ${this.kilder(p.kilder)}`;
+  }
+  kilder(k) {
+    if (!Array.isArray(k) || !k.length) return '';
+    const lenker = k.map(x => typeof x === 'string' ? x : x && (x.url || x.href)).filter(u => /^https?:\/\//.test(u || ''));
+    return lenker.length ? `<p class="credits">Kilder: ${lenker.map(u => `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(new URL(u).hostname)}</a>`).join(', ')}</p>` : '';
+  }
+
+  vinVisning(id) {
+    const v = this.V(id);
+    if (!v) return '<p class="muted">Fant ikke vinen.</p>';
+    const p = this.P(v.produsent_id);
+    const lb = this.vinLandsby(v);
+    const hs = this.hendelserFor(id);
+    const tek = [['Druer', v.druer], ['Basisår', v.basisaar], ['Dosage', v.dosage != null ? `${tall(+v.dosage)} g/l` : ''],
+      ['Dosagekategori', v.dosagekategori], ['Degorgert', v.degorgert], ['Vinifisering', v.vinifisering], ['Reservevin', v.reservevin]].filter(r => r[1]);
+    return `<p class="kick">${p ? `<button class="back" style="margin:0;font-size:12px;text-transform:uppercase;letter-spacing:.05em" data-produsent="${p.id}">${esc(p.navn)}</button>` : esc(v.produsent)}</p>
+    <h2>${esc(vinTittel(v))}</h2>
+    <p>${[lb && this.landsbyLenke(lb), v.lieu_dit && `<button class="back" style="margin:0" data-lieu-dit="${esc(v.lieu_dit)}" data-insee="${esc(lb || '')}">${esc(v.lieu_dit)} ›</button>`, v.stil && esc(v.stil)].filter(Boolean).join(' · ')}</p>
+    ${this.fakta([[String(v.kjeller), 'i kjelleren'], [String(hs.filter(h => h.type === 'drukket').reduce((s, h) => s + h.antall, 0)), 'drukket']])}
+    ${tek.length ? `<dl class="tek">${tek.map(([k, x]) => `<dt>${k}</dt><dd>${esc(x)}</dd>`).join('')}</dl>` : ''}
+    ${v.notater ? `<p>${esc(v.notater)}</p>` : ''}
+    <h3>Historikk</h3>${hs.length ? `<ul class="hist">${hs.map(h => this.hendelseRad(h)).join('')}</ul>` : '<p class="muted">Ingen hendelser.</p>'}`;
+  }
+  hendelseRad(h) {
+    const hva = h.type === 'kjopt' ? `Kjøpt ${h.antall} fl.` : `Drukket${h.kilde === 'kjeller' ? ' fra kjelleren' : h.kilde === 'ute' ? ' ute' : ''}`;
+    const detaljer = [h.sted, h.personer && `med ${h.personer}`, kr(h.pris, h.valuta)].filter(Boolean).map(esc).join(' · ');
+    return `<li><div><b>${hva}</b> <span class="muted">${dato(h.dato)}</span> ${stjerner(h.karakter)}</div>
+      ${detaljer ? `<div class="muted">${detaljer}</div>` : ''}${h.notater ? `<p>${esc(h.notater)}</p>` : ''}</li>`;
+  }
+
+  landsbyLenke(insee) {
+    return `<button class="back" style="margin:0" data-landsby-insee="${esc(insee)}">${esc(this.ui.landsbyNavn(insee) || insee)} ›</button>`;
+  }
+  fakta(rader) {
+    const r = rader.filter(x => x[0]);
+    return r.length ? `<div class="facts">${r.map(([v, l]) => `<div><b class="liten">${esc(v)}</b><small>${l}</small></div>`).join('')}</div>` : '';
+  }
+
+  // Tillegg nederst i landsby- og kommunepanelet
+  landsbyHtml(insee) {
+    if (!this.bruker) return '';
+    const prod = this.d.produsenter.filter(p => p.landsby_insee === insee || (p.landsbyer_insee || []).includes(insee));
+    const viner = this.d.viner.filter(v => this.vinLandsby(v) === insee);
+    return (prod.length ? `<h3>Produsenter</h3><ul class="list">${prod.map(p => `<li><button data-produsent="${p.id}">${esc(p.navn)}<small>${p.landsby_insee === insee ? 'hjemlandsby' : 'vinmarker her'}</small></button></li>`).join('')}</ul>` : '') +
+      (viner.length ? `<h3>Dine viner herfra</h3><ul class="list">${viner.map(v => this.vinRad(v, v.kjeller ? `${v.kjeller} fl.` : '')).join('')}</ul>` : '') +
+      '';
+  }
+
+  // ---------- Hendelser i panelet ----------
+  klikk(b) {
+    const d = b.dataset;
+    if (d.produsent) { this.flyTil(this.P(d.produsent)?.landsby_insee); this.ui.vis(this.produsentVisning, d.produsent); return true; }
+    if (d.vin) { this.flyTil(this.vinLandsby(this.V(d.vin) || {})); this.ui.vis(this.vinVisning, d.vin); return true; }
+    if (d.landsbyInsee) { this.ui.velgKommune(d.landsbyInsee); return true; }
+    if (d.lieuDit) { this.ui.finnLieuDit(d.insee, d.lieuDit); return true; }
+    if ('loggut' in d) { this.db.auth.signOut(); this.melding = ''; this.ui.vis(this.kontoVisning); return true; }
+    return false;
+  }
+  async send(e) {
+    if (e.target.id !== 'loggInn') return;
+    e.preventDefault();
+    const f = e.target, svar = f.querySelector('#loggInnSvar'), knapp = f.querySelector('button');
+    knapp.disabled = true; svar.textContent = 'Logger inn …';
+    const {error} = await this.db.auth.signInWithPassword({email: f.epost.value.trim(), password: f.passord.value});
+    knapp.disabled = false;
+    if (error) { svar.textContent = error.message === 'Invalid login credentials' ? 'Feil e-post eller passord.' : error.message; return; }
+    this.melding = '';
+    // onAuthStateChange laster loggen; vis kjelleren når den er lastet
+    const vent = setInterval(() => { if (this.bruker) { clearInterval(vent); this.ui.vis(this.kontoVisning); } }, 100);
+  }
+}

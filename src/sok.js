@@ -5,7 +5,7 @@ import {norm, esc, avstand} from './tekst.js';
 
 const STOPP = new Set(['champagne', 'domaine', 'maison']);
 // Rangering av typer når treffene ellers er like gode
-const TYPEVEKT = {region: 0, landsby: 1, kommune: 2, ld: 3, ldx: 4};
+const TYPEVEKT = {region: 0, landsby: 1, produsent: 1, vin: 1, kommune: 2, ld: 3, ldx: 4};
 
 export class Sok {
   constructor() { this.poster = []; }
@@ -18,6 +18,8 @@ export class Sok {
       this.poster.push(p);
     }
   }
+
+  fjern(hvis) { this.poster = this.poster.filter(p => !hvis(p)); }
 
   finn(q, maks = 30) {
     let ord = norm(q).split(' ').filter(Boolean);

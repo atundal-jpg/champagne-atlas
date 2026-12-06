@@ -14,7 +14,7 @@ Planen ligger som Claude Doc: https://claude.ai/artifact/3G39dXt9aBZRbhodYg9Tx1 
 - [x] Steg 1 datasjekk (`docs/rapport-steg1-datasjekk.md`)
 - [x] Lieux-dits og vinmarker for hele Champagne → `data/champagne.pmtiles` (`docs/rapport-steg2-lieux-dits-og-vinmarker.md`)
 - [x] Kartgrunnmur: MapLibre, flyfoto, landsbyer og underregioner fra den gamle appen, søk og zoom (`docs/rapport-kartgrunnmur.md`)
-- [ ] Supabase-tabeller, innlogging, import av gammel data og Vinify
+- [ ] Supabase: tabeller, RLS, bildebøtte og innlogging i appen er ferdig; mangler: import av gammel data (venter på brukerkonto), skjemaer for å registrere, bildeimport, Vinify
 - [ ] Etikettlesing (edge function)
 - [ ] Kartlag: terreng (RGE ALTI), jordsmonn (BRGM), vann, druer
 
@@ -29,12 +29,23 @@ Planen ligger som Claude Doc: https://claude.ai/artifact/3G39dXt9aBZRbhodYg9Tx1 
 - **WFS (data.geopf.fr/wfs/ows):** i CQL `BBOX(geom|geometrie, minLon, minLat, maxLon, maxLat, 'EPSG:4326')` er rekkefølgen lon/lat; i `BBOX=`-parameteren med `urn:ogc:def:crs:EPSG::4326` er den lat/lon. RPG bruker `geom`, BD TOPO `geometrie`.
 
 ## Appen
-- Ingen byggesteg: `index.html` + ES-moduler i `src/` (`kart.js` stil/lag, `sok.js`, `tekst.js`, `app.js` panel/valg). MapLibre og pmtiles ligger i `vendor/` (unpkg er blokkert i miljøet).
+- Ingen byggesteg: `index.html` + ES-moduler i `src/` (`kart.js` stil/lag, `sok.js`, `tekst.js`, `app.js` panel/valg, `logg.js` Supabase-loggen). MapLibre og pmtiles ligger i `vendor/` (unpkg er blokkert i miljøet).
 - Zoomnivåer: Region < 9,5, Landsby 9,5–13, Nært ≥ 13 (`ZOOM` i `src/kart.js`).
 - Glyphs til kartetiketter: `https://data.geopf.fr/annexes/ressources/vectorTiles/fonts/{fontstack}/{range}.pbf` (Source Sans Pro Regular/Semibold/Bold/Italic). demotiles.maplibre.org er blokkert.
 - Landsbyer og underregioner: rediger `data/kilde/landsbyer.json`, kjør `scripts/build_landsbyer.py work`. Bare 119 av ~322 vinlandsbyer har underregion ennå.
 - Test: `node scripts/test_kart.js UTMAPPE` (Playwright, page.route med byte-range, skjermbilder).
 - MapLibre: bare én zoom-`interpolate` per uttrykk, og den må ligge ytterst; `feature-state` må inn i hvert stopp.
+
+## Supabase
+- Eget prosjekt «Champagne-Atlas», ref `okytaguxdopkxiezbpcm`, eu-central-1 (Frankfurt). Ikke koblet til GitHub: migreringer legges inn med Supabase-MCP (`apply_migration`) **og** lagres som filer i `supabase/migrations/`.
+- Tabeller: `produsenter`, `cuveer`, `viner`, `hendelser` (type `kjopt`/`drukket`), `bilder`. Alle har `eier` (default `auth.uid()`) og RLS-policyen «egne rader». Kun `authenticated` har grants; `anon` har ingen.
+- `viner.kjeller` oppdateres av trigger på `hendelser` (kjøpt +antall, drukket med `kilde='kjeller'` −antall).
+- Landsbyer lagres som historisk INSEE-kode (`landsby_insee`), samme nøkkel som `village_insee` i kartfila. Lieu-dit = `landsby_insee` + navn.
+- Bilder: privat bøtte `bilder`, sti `<eier-uuid>/…` (håndheves av storage-policyer og check på `bilder.sti`).
+- Prosjektinnstillinger: «Enable RLS on new tables automatically» på, «Grant API access automatically» av.
+- Appen bruker den publiserbare nøkkelen (`src/logg.js`); den er offentlig med vilje. Service-nøkler skal aldri i repoet.
+- `*.supabase.co` er blokkert i cloud-miljøet: test appen med falske svar (`falskSupabase` i `scripts/test_kart.js`), og bruk MCP for databasen.
+- Den gamle appens logg leses med `mcp__claude-artifacts__db_list` (slug `83ab8ee2-fd1a-48cf-8415-8dcc29098051`, samlingene producers/wines/events/inbox). Dataene skal ikke i repoet.
 
 ## Bygging av kartdata
 Se README («Bygge dataene på nytt»). Viktig:

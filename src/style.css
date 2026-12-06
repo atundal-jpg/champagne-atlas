@@ -77,10 +77,31 @@ button{cursor:pointer}
 .maplibregl-popup-content{font:13px/1.4 Manrope,system-ui,sans-serif;color:#14231c;padding:8px 12px;border-radius:10px}
 .maplibregl-ctrl-attrib{font-size:11px}
 
+/* Logg */
+.btn.konto{height:42px;padding:0 16px;border-radius:21px;background:var(--green);color:var(--paper);border-color:var(--green);font-size:14px}
+.btn.pri{background:var(--green);color:var(--paper);border-color:var(--green);height:42px;padding:0 18px;font-size:14px}
+.skjema{display:flex;flex-direction:column;gap:12px;margin-top:14px}
+.skjema label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600;color:var(--mute)}
+.skjema input{height:44px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--bg);font-size:16px;color:var(--ink);font-weight:400}
+.skjema button{align-self:flex-start}
+.facts b.liten{font-size:14px;font-family:inherit;font-weight:700}
+.tek{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:12px 0;font-size:14px}
+.tek dt{color:var(--mute)}.tek dd{margin:0}
+.hist{list-style:none;padding:0;margin:0}
+.hist li{border-bottom:1px solid var(--line);padding:9px 0}
+.hist p{margin:4px 0 0}
+.stars{color:var(--gold);letter-spacing:1px}
+.list.cuveer li{border-bottom:1px solid var(--line);padding:8px 2px}
+.list.cuveer small{display:block;margin:2px 0 0;color:var(--mute);font-size:12px}
+.list.cuveer p{margin:4px 0 0}
+
 /* Mobil: kartet øverst, panelet som et ark nederst */
 @media (max-width:760px){
   .brand small{display:none}
   .brand h1{font-size:19px}
+  .top{flex-wrap:wrap}
+  .search{order:3;flex-basis:100%;max-width:none}
+  .btn.konto{margin-left:auto;height:36px}
   .app{grid-template-columns:1fr;grid-template-rows:1fr auto;position:relative}
   .panel{position:absolute;left:0;right:0;bottom:0;max-height:46dvh;border-left:0;border-top:1px solid var(--line);border-radius:16px 16px 0 0;box-shadow:0 -6px 24px rgb(0 0 0/.2);z-index:6;transition:max-height .25s}
   .panel.min{max-height:64px;overflow:hidden}

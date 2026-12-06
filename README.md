@@ -11,7 +11,7 @@ Personlig vinatlas for Champagne: underregioner, landsbyer, lieux-dits og vinmar
 | Kartdata: lieux-dits og vinmarker for hele Champagne | Ferdig, se `data/champagne.pmtiles` |
 | Kartgrunnmur: flyfoto, underregioner, 119 landsbyer, zoomnivåer, søk | Ferdig, se `index.html` |
 | Produsenter og flere kartlag (terreng, jordsmonn, vann, druer) | Ikke startet |
-| Kjeller- og drikkelogg med bilder (Supabase) | Ikke startet |
+| Kjeller- og drikkelogg med bilder (Supabase) | Påbegynt: tabeller, innlogging, visning i panel, kart og søk. Skjemaer for å registrere kommer. |
 | Etikettlesing med Claude | Ikke startet |
 
 Funn og vurderinger står i `docs/`:
@@ -33,7 +33,8 @@ Funn og vurderinger står i `docs/`:
 | `data/champagne_communes.json` | INAOs 635 kommuner i appellasjonsområdet |
 | `data/merged.json`, `data/chef_old_names.json` | Sammenslåtte kommuner, for eksempel Oger → Blancs-Coteaux |
 | `index.html`, `src/` | Kart-appen: MapLibre, IGN-flyfoto, lagene over, panel og søk. Ingen byggesteg. |
-| `vendor/` | MapLibre GL og pmtiles (se `vendor/README.md`) |
+| `vendor/` | MapLibre GL, pmtiles og supabase-js (se `vendor/README.md`) |
+| `supabase/migrations/` | Databaseoppsettet: tabeller, tilgangsregler (RLS) og bildebøtte |
 | `scripts/` | Skriptene som laget dataene, og `test_kart.js` (røyktest med skjermbilder) |
 
 **Felter i `lieux_dits`:**
