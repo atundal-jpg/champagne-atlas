@@ -14,7 +14,7 @@ Planen ligger som Claude Doc: https://claude.ai/artifact/3G39dXt9aBZRbhodYg9Tx1 
 - [x] Steg 1 datasjekk (`docs/rapport-steg1-datasjekk.md`)
 - [x] Lieux-dits og vinmarker for hele Champagne → `data/champagne.pmtiles` (`docs/rapport-steg2-lieux-dits-og-vinmarker.md`)
 - [x] Kartgrunnmur: MapLibre, flyfoto, landsbyer og underregioner fra den gamle appen, søk og zoom (`docs/rapport-kartgrunnmur.md`)
-- [ ] Supabase: tabeller, RLS, bildebøtte, innlogging og import av den gamle loggen (6 produsenter, 23 cuvéer, 1 vin, 1 hendelse) er ferdig; mangler: skjemaer for å registrere, bildeimport (2 bilder i den gamle appen), Vinify
+- [ ] Supabase: tabeller, RLS, bildebøtte, innlogging, import av den gamle loggen og skjemaer (ny flaske, kjøpt/drukket, produsent, bilder) er ferdig; mangler: Vinify-import (venter på brukerens utvalg), bildeimport fra den gamle appen (2 bilder)
 - [ ] Etikettlesing (edge function)
 - [ ] Kartlag: terreng (RGE ALTI), jordsmonn (BRGM), vann, druer
 
@@ -29,7 +29,7 @@ Planen ligger som Claude Doc: https://claude.ai/artifact/3G39dXt9aBZRbhodYg9Tx1 
 - **WFS (data.geopf.fr/wfs/ows):** i CQL `BBOX(geom|geometrie, minLon, minLat, maxLon, maxLat, 'EPSG:4326')` er rekkefølgen lon/lat; i `BBOX=`-parameteren med `urn:ogc:def:crs:EPSG::4326` er den lat/lon. RPG bruker `geom`, BD TOPO `geometrie`.
 
 ## Appen
-- Ingen byggesteg: `index.html` + ES-moduler i `src/` (`kart.js` stil/lag, `sok.js`, `tekst.js`, `app.js` panel/valg, `logg.js` Supabase-loggen). MapLibre og pmtiles ligger i `vendor/` (unpkg er blokkert i miljøet).
+- Ingen byggesteg: `index.html` + ES-moduler i `src/` (`kart.js` stil/lag, `sok.js`, `tekst.js`, `app.js` panel/valg, `logg.js` Supabase-loggen, `skjema.js` skjemaer og bildeopplasting). MapLibre og pmtiles ligger i `vendor/` (unpkg er blokkert i miljøet).
 - Zoomnivåer: Region < 9,5, Landsby 9,5–13, Nært ≥ 13 (`ZOOM` i `src/kart.js`).
 - Glyphs til kartetiketter: `https://data.geopf.fr/annexes/ressources/vectorTiles/fonts/{fontstack}/{range}.pbf` (Source Sans Pro Regular/Semibold/Bold/Italic). demotiles.maplibre.org er blokkert.
 - Landsbyer og underregioner: rediger `data/kilde/landsbyer.json`, kjør `scripts/build_landsbyer.py work`. Bare 119 av ~322 vinlandsbyer har underregion ennå.
@@ -45,6 +45,8 @@ Planen ligger som Claude Doc: https://claude.ai/artifact/3G39dXt9aBZRbhodYg9Tx1 
 - Prosjektinnstillinger: «Enable RLS on new tables automatically» på, «Grant API access automatically» av. Én bruker (eieren), opprettet i dashbordet; nye registreringer skal være slått av.
 - Appen bruker den publiserbare nøkkelen (`src/logg.js`); den er offentlig med vilje. Service-nøkler skal aldri i repoet.
 - `*.supabase.co` er blokkert i cloud-miljøet: test appen med falske svar (`falskSupabase` i `scripts/test_kart.js`), og bruk MCP for databasen.
+- Vinify-eksporten (Cellar.xlsx) er en kjellerliste uten drikkehistorikk: `wineListManufacturerName`, `wineListWineName`, `vintageNo` (0 = NV), `quantity`, `purchasePriceWvat`, `subRegionName`, `Location`, `createdAt`. 27 champagnerader / 54 flasker. Fila skal ikke i repoet.
+- Bilder krympes i nettleseren (2000 px, JPEG) før opplasting; visning via `createSignedUrls` (1 t). `crypto.randomUUID` finnes bare på https, derfor reserve i `skjema.js`.
 - Den gamle appens logg leses med `mcp__claude-artifacts__db_list` (slug `83ab8ee2-fd1a-48cf-8415-8dcc29098051`, samlingene producers/wines/events/inbox). Dataene skal ikke i repoet.
 
 ## Bygging av kartdata

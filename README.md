@@ -11,7 +11,7 @@ Personlig vinatlas for Champagne: underregioner, landsbyer, lieux-dits og vinmar
 | Kartdata: lieux-dits og vinmarker for hele Champagne | Ferdig, se `data/champagne.pmtiles` |
 | Kartgrunnmur: flyfoto, underregioner, 119 landsbyer, zoomnivåer, søk | Ferdig, se `index.html` |
 | Produsenter og flere kartlag (terreng, jordsmonn, vann, druer) | Ikke startet |
-| Kjeller- og drikkelogg med bilder (Supabase) | Påbegynt: tabeller, innlogging, visning i panel, kart og søk. Skjemaer for å registrere kommer. |
+| Kjeller- og drikkelogg med bilder (Supabase) | Fungerer: innlogging, ny flaske, kjøpt/drukket, produsenter, bilder, visning i panel, kart og søk. Vinify-import kommer. |
 | Etikettlesing med Claude | Ikke startet |
 
 Funn og vurderinger står i `docs/`:

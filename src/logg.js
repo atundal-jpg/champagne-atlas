@@ -2,15 +2,16 @@
 // og hvordan de vises i panelet, i søket og på kartet.
 // Nøkkelen under er den publiserbare (offentlige) nøkkelen; dataene beskyttes av RLS i databasen.
 import {esc, tall} from './tekst.js';
+import {Skjema} from './skjema.js';
 
 const SUPABASE_URL = 'https://okytaguxdopkxiezbpcm.supabase.co';
 const SUPABASE_NOKKEL = 'sb_publishable_vvDEdOvdIqfaN6Q79qHoKg_lvv6zkp0';
-const TABELLER = ['produsenter', 'cuveer', 'viner', 'hendelser'];
+const TABELLER = ['produsenter', 'cuveer', 'viner', 'hendelser', 'bilder'];
 const LOGGTYPER = ['produsent', 'vin'];
 
 const dato = s => { if (!s) return ''; const [y, m, d] = s.split('-'); return `${+d}.${+m}.${y}`; };
 const stjerner = n => n ? `<span class="stars" aria-label="${n} av 5">${'★'.repeat(n)}${'☆'.repeat(5 - n)}</span>` : '';
-const kr = (p, v) => p == null ? '' : `${tall(+p)} ${v === 'NOK' || !v ? 'kr' : esc(v)}`;
+const kr = (p, v) => p == null ? '' : `${Number.isInteger(+p) ? tall(+p) : (+p).toLocaleString('nb-NO', {minimumFractionDigits: 2, maximumFractionDigits: 2})} ${v === 'NOK' || !v ? 'kr' : esc(v)}`;
 export const vinTittel = v => [v.cuvee || v.produsent, v.aargang].filter(Boolean).join(' ');
 
 export class Logg {
@@ -19,12 +20,13 @@ export class Logg {
     this.ui = ui;
     this.db = supabase.createClient(SUPABASE_URL, SUPABASE_NOKKEL, {auth: {persistSession: true, autoRefreshToken: true}});
     this.bruker = null;
-    this.d = {produsenter: [], cuveer: [], viner: [], hendelser: []};
+    this.d = {produsenter: [], cuveer: [], viner: [], hendelser: [], bilder: []};
     // Visningene sendes til ui.vis og må derfor være faste funksjoner
     this.kontoVisning = this.kontoVisning.bind(this);
     this.vinVisning = this.vinVisning.bind(this);
     this.produsentVisning = this.produsentVisning.bind(this);
     this.visninger = new Set([this.kontoVisning, this.vinVisning, this.produsentVisning]);
+    this.skjema = new Skjema(this);
 
     this.knapp = document.getElementById('kontoBtn');
     this.knapp.addEventListener('click', () => this.ui.vis(this.kontoVisning));
@@ -64,7 +66,9 @@ export class Logg {
     this.tegnKart();
     this.oppdaterSok();
     const top = this.ui.toppVisning();
-    if (top && (this.visninger.has(top) || top.name === 'landsbyVisning' || top.name === 'kommuneVisning')) this.ui.tegn();
+    // Skjemaer tegnes ikke på nytt, så det du har skrevet blir stående
+    const skjema = [this.skjema.vinSkjema, this.skjema.hendelseSkjema, this.skjema.produsentSkjema].includes(top);
+    if (top && !skjema && (this.visninger.has(top) || top.name === 'landsbyVisning' || top.name === 'kommuneVisning')) this.ui.tegn();
   }
 
   // ---------- Søk ----------
@@ -158,6 +162,7 @@ export class Logg {
     const prod = this.d.produsenter.slice().sort((a, b) => a.navn.localeCompare(b.navn, 'fr'));
     return `<p class="kick">Kjeller og logg</p><h2>Min kjeller</h2>
     ${this.melding ? `<p class="muted">${esc(this.melding)}</p>` : ''}
+    <div class="handlinger venstre"><button class="btn pri" data-ny-vin>+ Flaske</button><button class="btn" data-ny-produsent>+ Produsent</button></div>
     <div class="facts"><div><b>${iKjeller.reduce((s, x) => s + x.kjeller, 0)}</b><small>flasker i kjelleren</small></div>
       <div><b>${drukket.reduce((s, x) => s + x.antall, 0)}</b><small>drukket</small></div>
       <div><b>${prod.length}</b><small>produsenter</small></div></div>
@@ -180,12 +185,14 @@ export class Logg {
     const lb = [...new Set([p.landsby_insee, ...p.landsbyer_insee].filter(Boolean))];
     return `<p class="kick">Produsent</p><h2>${esc(p.navn)}</h2>
     ${p.landsby_insee ? `<p>${this.landsbyLenke(p.landsby_insee)}</p>` : ''}
+    <div class="handlinger venstre"><button class="btn pri" data-ny-vin="${p.id}">+ Flaske</button><button class="btn" data-rediger-produsent="${p.id}">Rediger</button></div>
     ${this.fakta([[p.etablert, 'etablert'], [p.areal, 'areal'], [p.dyrking, 'dyrking']])}
     ${p.om ? `<p>${esc(p.om)}</p>` : ''}
     ${lb.length > 1 ? `<h3>Vinmarker i</h3><div class="chips">${lb.map(i => `<button data-landsby-insee="${i}">${esc(this.ui.landsbyNavn(i) || i)}</button>`).join('')}</div>` : ''}
     ${viner.length ? `<h3>Dine viner</h3><ul class="list">${viner.map(v => this.vinRad(v, v.kjeller ? `${v.kjeller} fl.` : '')).join('')}</ul>` : ''}
     ${cuv.length ? `<h3>Cuvéer</h3><ul class="list cuveer">${cuv.map(c => `<li><div><b>${esc(c.navn)}</b><small>${esc([c.stil, c.druer, c.lieu_dit, this.ui.landsbyNavn(c.landsby_insee), c.dosage && `dosage ${c.dosage}`].filter(Boolean).join(' · '))}</small>${c.notater ? `<p class="muted">${esc(c.notater)}</p>` : ''}</div></li>`).join('')}</ul>` : ''}
-    ${this.kilder(p.kilder)}`;
+    ${this.kilder(p.kilder)}
+    <p><button class="back slett" data-slett-produsent="${p.id}">Slett produsent</button></p>`;
   }
   kilder(k) {
     if (!Array.isArray(k) || !k.length) return '';
@@ -194,6 +201,7 @@ export class Logg {
   }
 
   vinVisning(id) {
+    setTimeout(() => this.skjema.fyllBilder(), 0);   // bildene får midlertidige lenker etter tegning
     const v = this.V(id);
     if (!v) return '<p class="muted">Fant ikke vinen.</p>';
     const p = this.P(v.produsent_id);
@@ -204,16 +212,21 @@ export class Logg {
     return `<p class="kick">${p ? `<button class="back" style="margin:0;font-size:12px;text-transform:uppercase;letter-spacing:.05em" data-produsent="${p.id}">${esc(p.navn)}</button>` : esc(v.produsent)}</p>
     <h2>${esc(vinTittel(v))}</h2>
     <p>${[lb && this.landsbyLenke(lb), v.lieu_dit && `<button class="back" style="margin:0" data-lieu-dit="${esc(v.lieu_dit)}" data-insee="${esc(lb || '')}">${esc(v.lieu_dit)} ›</button>`, v.stil && esc(v.stil)].filter(Boolean).join(' · ')}</p>
+    <div class="handlinger venstre"><button class="btn pri" data-drukket="${v.id}">Drukket en</button><button class="btn" data-kjopt="${v.id}">Kjøpt flere</button><button class="btn" data-rediger-vin="${v.id}">Rediger</button></div>
     ${this.fakta([[String(v.kjeller), 'i kjelleren'], [String(hs.filter(h => h.type === 'drukket').reduce((s, h) => s + h.antall, 0)), 'drukket']])}
+    ${this.skjema.galleri(this.d.bilder.filter(b => b.vin_id === id && !b.hendelse_id))}
     ${tek.length ? `<dl class="tek">${tek.map(([k, x]) => `<dt>${k}</dt><dd>${esc(x)}</dd>`).join('')}</dl>` : ''}
     ${v.notater ? `<p>${esc(v.notater)}</p>` : ''}
-    <h3>Historikk</h3>${hs.length ? `<ul class="hist">${hs.map(h => this.hendelseRad(h)).join('')}</ul>` : '<p class="muted">Ingen hendelser.</p>'}`;
+    <h3>Historikk</h3>${hs.length ? `<ul class="hist">${hs.map(h => this.hendelseRad(h)).join('')}</ul>` : '<p class="muted">Ingen hendelser.</p>'}
+    <p><button class="back slett" data-slett-vin="${v.id}">Slett vinen</button></p>`;
   }
   hendelseRad(h) {
     const hva = h.type === 'kjopt' ? `Kjøpt ${h.antall} fl.` : `Drukket${h.kilde === 'kjeller' ? ' fra kjelleren' : h.kilde === 'ute' ? ' ute' : ''}`;
     const detaljer = [h.sted, h.personer && `med ${h.personer}`, kr(h.pris, h.valuta)].filter(Boolean).map(esc).join(' · ');
     return `<li><div><b>${hva}</b> <span class="muted">${dato(h.dato)}</span> ${stjerner(h.karakter)}</div>
-      ${detaljer ? `<div class="muted">${detaljer}</div>` : ''}${h.notater ? `<p>${esc(h.notater)}</p>` : ''}</li>`;
+      ${detaljer ? `<div class="muted">${detaljer}</div>` : ''}${h.notater ? `<p>${esc(h.notater)}</p>` : ''}
+      ${this.skjema.galleri(this.d.bilder.filter(b => b.hendelse_id === h.id))}
+      <button class="back slett liten" data-slett-hendelse="${h.id}">Slett</button></li>`;
   }
 
   landsbyLenke(insee) {
@@ -236,6 +249,7 @@ export class Logg {
 
   // ---------- Hendelser i panelet ----------
   klikk(b) {
+    if (this.skjema.klikk(b)) return true;
     const d = b.dataset;
     if (d.produsent) { this.flyTil(this.P(d.produsent)?.landsby_insee); this.ui.vis(this.produsentVisning, d.produsent); return true; }
     if (d.vin) { this.flyTil(this.vinLandsby(this.V(d.vin) || {})); this.ui.vis(this.vinVisning, d.vin); return true; }
@@ -245,6 +259,7 @@ export class Logg {
     return false;
   }
   async send(e) {
+    if (await this.skjema.send(e)) return;
     if (e.target.id !== 'loggInn') return;
     e.preventDefault();
     const f = e.target, svar = f.querySelector('#loggInnSvar'), knapp = f.querySelector('button');

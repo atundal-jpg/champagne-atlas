@@ -49,21 +49,67 @@ const TESTDATA = {
   hendelser: [{id: 'h1', vin_id: 'v1', type: 'kjopt', dato: '2026-01-10', antall: 3, pris: 450, valuta: 'NOK', sted: 'Testbutikk'},
     {id: 'h2', vin_id: 'v1', type: 'drukket', dato: '2026-05-17', antall: 1, kilde: 'kjeller', personer: 'Testperson', karakter: 4, notater: 'Oppdiktet notat.'}]
 };
+const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==', 'base64');
 async function falskSupabase(page) {
-  await page.route('https://okytaguxdopkxiezbpcm.supabase.co/**', route => {
-    const u = new URL(route.request().url());
-    const json = (body, status = 200) => route.fulfill({status, body: JSON.stringify(body),
+  const db = JSON.parse(JSON.stringify(TESTDATA));
+  db.bilder = [];
+  let nr = 0;
+  // Samme regel som triggeren i databasen
+  const kjeller = (h, fortegn) => {
+    const v = db.viner.find(x => x.id === h.vin_id); if (!v) return;
+    const d = h.type === 'kjopt' ? h.antall : h.type === 'drukket' && h.kilde === 'kjeller' ? -h.antall : 0;
+    v.kjeller = Math.max(0, (v.kjeller || 0) + fortegn * d);
+  };
+  const filter = (rader, u) => rader.filter(r => [...u.searchParams].every(([k, v]) => {
+    if (k === 'select' || k === 'columns') return true;
+    if (v.startsWith('eq.')) return String(r[k]) === v.slice(3);
+    if (v.startsWith('in.(')) return v.slice(4, -1).split(',').map(x => x.replace(/"/g, '')).includes(String(r[k]));
+    return true;
+  }));
+  await page.route('https://okytaguxdopkxiezbpcm.supabase.co/**', async route => {
+    const req = route.request(), u = new URL(req.url()), m = req.method();
+    const en = /vnd\.pgrst\.object/.test(req.headers()['accept'] || '');
+    const json = (body, status = 200) => route.fulfill({status, body: JSON.stringify(en && Array.isArray(body) ? body[0] : body),
       headers: {'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': '*', 'Access-Control-Allow-Methods': '*'}});
-    if (route.request().method() === 'OPTIONS') return json({});
+    if (m === 'OPTIONS') return json({});
     if (u.pathname === '/auth/v1/token') {
       const exp = Math.floor(Date.now() / 1000) + 3600;
       const token = `${b64({alg: 'HS256', typ: 'JWT'})}.${b64({sub: TESTBRUKER.id, exp, role: 'authenticated', email: TESTBRUKER.email})}.sig`;
       return json({access_token: token, token_type: 'bearer', expires_in: 3600, expires_at: exp, refresh_token: 'r', user: TESTBRUKER});
     }
     if (u.pathname === '/auth/v1/user') return json(TESTBRUKER);
+    if (u.pathname.startsWith('/storage/v1/object/sign/bilder') && m === 'POST') {
+      const {paths} = JSON.parse(req.postData());
+      return json(paths.map(p => ({path: p, signedURL: `/object/sign/bilder/${p}?token=t`, error: null})));
+    }
+    if (u.pathname.startsWith('/storage/v1/object/sign/')) return route.fulfill({status: 200, body: PNG, headers: {'Content-Type': 'image/png', 'Access-Control-Allow-Origin': '*'}});
+    if (u.pathname.startsWith('/storage/v1/object/bilder')) {
+      if (m === 'DELETE') return json([]);
+      return json({Key: u.pathname.replace('/storage/v1/object/', ''), Id: 'x'});
+    }
     const t = u.pathname.replace('/rest/v1/', '');
-    if (TESTDATA[t]) return json(TESTDATA[t]);
-    return json({message: 'ukjent ' + u.pathname}, 404);
+    if (!db[t]) return json({message: 'ukjent ' + u.pathname}, 404);
+    if (m === 'GET') return json(filter(db[t], u));
+    if (m === 'POST') {
+      const inn = [].concat(JSON.parse(req.postData()));
+      const ut = inn.map(r => ({id: `ny${++nr}`, kjeller: t === 'viner' ? 0 : undefined, landsbyer_insee: t === 'produsenter' ? [] : undefined, ...r}));
+      db[t].push(...ut);
+      if (t === 'hendelser') ut.forEach(h => kjeller(h, 1));
+      return json(ut, 201);
+    }
+    if (m === 'PATCH') {
+      const endring = JSON.parse(req.postData()), ut = filter(db[t], u);
+      ut.forEach(r => Object.assign(r, endring));
+      return json(ut);
+    }
+    if (m === 'DELETE') {
+      const ut = filter(db[t], u);
+      if (t === 'hendelser') ut.forEach(h => kjeller(h, -1));
+      db[t] = db[t].filter(r => !ut.includes(r));
+      if (t === 'viner') db.hendelser = db.hendelser.filter(h => !ut.some(v => v.id === h.vin_id));
+      return json(ut);
+    }
+    return json({}, 405);
   });
 }
 
@@ -158,6 +204,67 @@ async function falskSupabase(page) {
     await page.fill('#q', 'testprod');
     await page.waitForTimeout(300);
     console.log('søk «testprod»:', await page.$$eval('#res button', b => b.slice(0, 3).map(x => x.innerText.replace(/\n/g, ' | '))));
+    await page.keyboard.press('Escape');
+
+    // Ny flaske: kjent produsent og cuvée fyller inn feltene; drukket med karakter og bilde
+    await page.click('#kontoBtn');
+    await page.click('[data-ny-vin]');
+    await page.fill('#vinSkjema [name=produsent]', 'Testprodusent');
+    await page.fill('#vinSkjema [name=cuvee]', 'Cuvée Test');
+    await page.dispatchEvent('#vinSkjema [name=cuvee]', 'change');
+    console.log('utfylt fra cuvée:', await page.$eval('#vinSkjema', f => [f.stil.value, f.druer.value, f.landsby.value, f.lieu_dit.value].join(' | ')));
+    await page.fill('#vinSkjema [name=aargang]', '2020');
+    await page.check('#vinSkjema [name=type][value=drukket]', {force: true});
+    await page.check('[data-for=drukket] [name=karakter][value="5"]', {force: true});
+    await page.fill('[data-for=drukket] [name=personer]', 'Testvenn');
+    await page.setInputFiles('[data-for=drukket] [name=bilder]', {name: 'glass.png', mimeType: 'image/png', buffer: PNG});
+    await bilde(page, '12-skjema-ny-flaske');
+    await page.click('#vinSkjema button[type=submit]');
+    await vent(page, () => !document.querySelector('#vinSkjema') && /Historikk/.test(document.getElementById('view').innerText), 15000);
+    await page.waitForTimeout(500);
+    console.log('lagret vin:', (await page.innerText('#view')).replace(/\n+/g, ' | ').slice(0, 260));
+    console.log('bilder i panelet:', await page.$$eval('#view .galleri img', i => i.map(x => x.complete && x.naturalWidth > 0)));
+    // Kjøpt flere
+    await page.click('[data-kjopt]');
+    await page.fill('#hendelseSkjema [name=antall]', '6');
+    await page.fill('#hendelseSkjema [name=pris]', '389,50');
+    await page.click('#hendelseSkjema button[type=submit]');
+    await vent(page, () => !document.querySelector('#hendelseSkjema'), 15000);
+    console.log('etter kjøp:', (await page.innerText('#view .facts')).replace(/\n+/g, ' '));
+    await bilde(page, '13-vin-etter-kjop');
+    // Feil i skjema vises
+    await page.click('[data-rediger-vin]');
+    await page.fill('#vinSkjema [name=landsby]', 'Finnesikke');
+    await page.click('#vinSkjema button[type=submit]');
+    await page.waitForTimeout(300);
+    console.log('feilmelding:', await page.innerText('#vinSkjema .feil'));
+    await page.click('[data-avbryt]');
+    // Slett hendelse (to trykk)
+    await page.click('[data-slett-hendelse]');
+    await page.click('[data-slett-hendelse]');
+    await page.waitForTimeout(800);
+    console.log('etter sletting:', (await page.innerText('#view .facts')).replace(/\n+/g, ' '));
+    // Ny produsent med cuvée
+    await page.click('#kontoBtn');
+    await page.click('[data-ny-produsent]');
+    await page.fill('#produsentSkjema [name=navn]', 'Ny Testprodusent');
+    await page.fill('#produsentSkjema [name=landsby]', 'Avize');
+    await page.fill('#produsentSkjema [name=c_navn]', 'Testcuvée');
+    await page.click('#produsentSkjema button[type=submit]');
+    await vent(page, () => !document.querySelector('#produsentSkjema'), 15000);
+    console.log('ny produsent:', (await page.innerText('#view')).replace(/\n+/g, ' | ').slice(0, 200));
+  }, falskSupabase);
+  await kjor('mobil-skjema', {width: 390, height: 844}, async page => {
+    await page.click('#kontoBtn');
+    await page.fill('input[name=epost]', 'test@example.invalid');
+    await page.fill('input[name=passord]', 'hemmelig');
+    await page.click('#loggInn button');
+    await vent(page, () => /Min kjeller/.test(document.getElementById('kontoBtn').textContent), 15000);
+    await page.click('[data-ny-vin]');
+    await page.check('#vinSkjema [name=type][value=drukket]', {force: true});
+    await page.check('[data-for=drukket] [name=karakter][value="4"]', {force: true});
+    await page.waitForTimeout(300);
+    await bilde(page, '14-mobil-skjema');
   }, falskSupabase);
 
   await browser.close();

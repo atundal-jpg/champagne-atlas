@@ -307,7 +307,18 @@ function finnLieuDit(insee, navn) {
   const r = ldIndeks.find(x => (!insee || x[3] === insee) && norm(x[0]) === n) || ldIndeks.find(x => norm(x[0]) === n);
   if (r) velgLieuDit(ldFraIndeks(r)); else { $('#q').value = navn; $('#q').focus(); $('#q').dispatchEvent(new Event('input')); }
 }
-const logg = new Logg({map, vis, tegn, sok, sted, landsbyNavn, finnLieuDit, padding, velgKommune,
+// Valg i skjemaene: de 119 landsbyene og alle andre kommuner med vinmark
+const landsbyValg = () => {
+  const ut = landsbyerFc.features.map(f => ({navn: f.properties.navn, insee: f.properties.insee}));
+  const har = new Set(ut.map(x => x.insee));
+  for (const r of kommuner) if (r[4] > 0 && !har.has(r[1])) ut.push({navn: fiks(r[0]), insee: r[1]});
+  return ut.sort((a, b) => a.navn.localeCompare(b.navn, 'fr'));
+};
+const lieuxDits = insee => [...new Set((ldPerLandsby[insee] || []).filter(r => r[4]).map(r => r[0]))];
+// Bytt ut øverste visning (etter lagring) uten å legge en ny på stabelen
+const erstatt = (fn, ...args) => { stabel.pop(); vis(fn, ...args); };
+const tilbake = () => { if (stabel.length < 2) return; stabel.pop(); const [fn, args] = stabel[stabel.length - 1]; stabel.pop(); gjenta(fn, args); };
+const logg = new Logg({map, vis, tegn, erstatt, tilbake, sok, sted, landsbyNavn, finnLieuDit, padding, velgKommune, landsbyValg, lieuxDits,
   toppVisning: () => stabel.length ? stabel[stabel.length - 1][0] : null});
 
 vis(hjemVisning);
