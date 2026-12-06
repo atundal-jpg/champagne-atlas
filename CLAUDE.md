@@ -14,7 +14,7 @@ Planen ligger som Claude Doc: https://claude.ai/artifact/3G39dXt9aBZRbhodYg9Tx1 
 - [x] Steg 1 datasjekk (`docs/rapport-steg1-datasjekk.md`)
 - [x] Lieux-dits og vinmarker for hele Champagne → `data/champagne.pmtiles` (`docs/rapport-steg2-lieux-dits-og-vinmarker.md`)
 - [x] Kartgrunnmur: MapLibre, flyfoto, landsbyer og underregioner fra den gamle appen, søk og zoom (`docs/rapport-kartgrunnmur.md`)
-- [ ] Supabase: tabeller, RLS, bildebøtte og innlogging i appen er ferdig; mangler: import av gammel data (venter på brukerkonto), skjemaer for å registrere, bildeimport, Vinify
+- [ ] Supabase: tabeller, RLS, bildebøtte, innlogging og import av den gamle loggen (6 produsenter, 23 cuvéer, 1 vin, 1 hendelse) er ferdig; mangler: skjemaer for å registrere, bildeimport (2 bilder i den gamle appen), Vinify
 - [ ] Etikettlesing (edge function)
 - [ ] Kartlag: terreng (RGE ALTI), jordsmonn (BRGM), vann, druer
 
@@ -42,7 +42,7 @@ Planen ligger som Claude Doc: https://claude.ai/artifact/3G39dXt9aBZRbhodYg9Tx1 
 - `viner.kjeller` oppdateres av trigger på `hendelser` (kjøpt +antall, drukket med `kilde='kjeller'` −antall).
 - Landsbyer lagres som historisk INSEE-kode (`landsby_insee`), samme nøkkel som `village_insee` i kartfila. Lieu-dit = `landsby_insee` + navn.
 - Bilder: privat bøtte `bilder`, sti `<eier-uuid>/…` (håndheves av storage-policyer og check på `bilder.sti`).
-- Prosjektinnstillinger: «Enable RLS on new tables automatically» på, «Grant API access automatically» av.
+- Prosjektinnstillinger: «Enable RLS on new tables automatically» på, «Grant API access automatically» av. Én bruker (eieren), opprettet i dashbordet; nye registreringer skal være slått av.
 - Appen bruker den publiserbare nøkkelen (`src/logg.js`); den er offentlig med vilje. Service-nøkler skal aldri i repoet.
 - `*.supabase.co` er blokkert i cloud-miljøet: test appen med falske svar (`falskSupabase` i `scripts/test_kart.js`), og bruk MCP for databasen.
 - Den gamle appens logg leses med `mcp__claude-artifacts__db_list` (slug `83ab8ee2-fd1a-48cf-8415-8dcc29098051`, samlingene producers/wines/events/inbox). Dataene skal ikke i repoet.
