@@ -47,7 +47,7 @@ const TESTDATA = {
   viner: [{id: 'v1', produsent_id: 'p1', produsent: 'Testprodusent', cuvee: 'Cuvée Test', aargang: '2018', landsby_insee: '51196',
     lieu_dit: 'Les Bionnes', stil: 'Blanc de Blancs', druer: 'Chardonnay', dosage: 2, dosagekategori: 'Extra Brut', kjeller: 2}],
   hendelser: [{id: 'h1', vin_id: 'v1', type: 'kjopt', dato: '2026-01-10', antall: 3, pris: 450, valuta: 'NOK', sted: 'Testbutikk'},
-    {id: 'h2', vin_id: 'v1', type: 'drukket', dato: '2026-05-17', antall: 1, kilde: 'kjeller', personer: 'Testperson', karakter: 4, notater: 'Oppdiktet notat.'}]
+    {id: 'h2', vin_id: 'v1', type: 'drukket', dato: '2026-05-17', antall: 1, kilde: 'kjeller', personer: 'Testperson', karakter: 91, notater: 'Oppdiktet notat.'}]
 };
 const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==', 'base64');
 async function falskSupabase(page) {
@@ -215,7 +215,7 @@ async function falskSupabase(page) {
     console.log('utfylt fra cuvée:', await page.$eval('#vinSkjema', f => [f.stil.value, f.druer.value, f.landsby.value, f.lieu_dit.value].join(' | ')));
     await page.fill('#vinSkjema [name=aargang]', '2020');
     await page.check('#vinSkjema [name=type][value=drukket]', {force: true});
-    await page.check('[data-for=drukket] [name=karakter][value="5"]', {force: true});
+    await page.fill('[data-for=drukket] [name=karakter]', '94');
     await page.fill('[data-for=drukket] [name=personer]', 'Testvenn');
     await page.setInputFiles('[data-for=drukket] [name=bilder]', {name: 'glass.png', mimeType: 'image/png', buffer: PNG});
     await bilde(page, '12-skjema-ny-flaske');
@@ -262,7 +262,7 @@ async function falskSupabase(page) {
     await vent(page, () => /Min kjeller/.test(document.getElementById('kontoBtn').textContent), 15000);
     await page.click('[data-ny-vin]');
     await page.check('#vinSkjema [name=type][value=drukket]', {force: true});
-    await page.check('[data-for=drukket] [name=karakter][value="4"]', {force: true});
+    await page.fill('[data-for=drukket] [name=karakter]', '90');
     await page.waitForTimeout(300);
     await bilde(page, '14-mobil-skjema');
   }, falskSupabase);

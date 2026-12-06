@@ -10,7 +10,7 @@ const TABELLER = ['produsenter', 'cuveer', 'viner', 'hendelser', 'bilder'];
 const LOGGTYPER = ['produsent', 'vin'];
 
 const dato = s => { if (!s) return ''; const [y, m, d] = s.split('-'); return `${+d}.${+m}.${y}`; };
-const stjerner = n => n ? `<span class="stars" aria-label="${n} av 5">${'★'.repeat(n)}${'☆'.repeat(5 - n)}</span>` : '';
+const poeng = n => n ? `<span class="poeng" title="${n} av 100 poeng">${n} p</span>` : '';
 const kr = (p, v) => p == null ? '' : `${Number.isInteger(+p) ? tall(+p) : (+p).toLocaleString('nb-NO', {minimumFractionDigits: 2, maximumFractionDigits: 2})} ${v === 'NOK' || !v ? 'kr' : esc(v)}`;
 export const vinTittel = v => [v.cuvee || v.produsent, v.aargang].filter(Boolean).join(' ');
 
@@ -168,7 +168,7 @@ export class Logg {
       <div><b>${prod.length}</b><small>produsenter</small></div></div>
     <h3>I kjelleren</h3>${iKjeller.length ? `<ul class="list">${iKjeller.map(x => this.vinRad(x, `${x.kjeller} fl.`)).join('')}</ul>` : '<p class="muted">Ingen flasker i kjelleren.</p>'}
     <h3>Sist drukket</h3>${drukket.length ? `<ul class="list">${drukket.slice(0, 15).map(e => {
-      const x = this.V(e.vin_id); return x ? this.vinRad(x, dato(e.dato) + (e.karakter ? ' ' + '★'.repeat(e.karakter) : '')) : '';
+      const x = this.V(e.vin_id); return x ? this.vinRad(x, dato(e.dato) + (e.karakter ? ` · ${e.karakter} p` : '')) : '';
     }).join('')}</ul>` : '<p class="muted">Ingenting registrert ennå.</p>'}
     <h3>Produsenter</h3><ul class="list">${prod.map(p => `<li><button data-produsent="${p.id}">${esc(p.navn)}<small>${esc(this.ui.landsbyNavn(p.landsby_insee) || '')}</small></button></li>`).join('')}</ul>
     <p class="credits">Logget inn som ${esc(this.bruker.email)}. <button class="back" style="margin:0;font-size:12px" data-loggut>Logg ut</button></p>`;
@@ -223,7 +223,7 @@ export class Logg {
   hendelseRad(h) {
     const hva = h.type === 'kjopt' ? `Kjøpt ${h.antall} fl.` : `Drukket${h.kilde === 'kjeller' ? ' fra kjelleren' : h.kilde === 'ute' ? ' ute' : ''}`;
     const detaljer = [h.sted, h.personer && `med ${h.personer}`, kr(h.pris, h.valuta)].filter(Boolean).map(esc).join(' · ');
-    return `<li><div><b>${hva}</b> <span class="muted">${dato(h.dato)}</span> ${stjerner(h.karakter)}</div>
+    return `<li><div><b>${hva}</b> <span class="muted">${dato(h.dato)}</span> ${poeng(h.karakter)}</div>
       ${detaljer ? `<div class="muted">${detaljer}</div>` : ''}${h.notater ? `<p>${esc(h.notater)}</p>` : ''}
       ${this.skjema.galleri(this.d.bilder.filter(b => b.hendelse_id === h.id))}
       <button class="back slett liten" data-slett-hendelse="${h.id}">Slett</button></li>`;

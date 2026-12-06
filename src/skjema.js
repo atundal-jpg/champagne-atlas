@@ -62,8 +62,7 @@ export class Skjema {
       <div class="rad2"><label>Dato<input name="dato" type="date" value="${idag()}"></label>
         <label>Hvor<input name="sted" placeholder="Hjemme, restaurant …"></label></div>
       <label>Delt med<input name="personer"></label>
-      <fieldset class="stjernevalg"><legend>Karakter</legend>${[5, 4, 3, 2, 1].map(n =>   // omvendt rekkefølge + row-reverse gir stjerner som fylles fra venstre
-        `<label title="${n} av 5"><input type="radio" name="karakter" value="${n}"><span>★</span></label>`).join('')}</fieldset>
+      <label>Poeng (50–100)<input name="karakter" type="number" min="50" max="100" step="1" inputmode="numeric" placeholder="F.eks. 92"></label>
       <label>Smaksnotater<textarea name="notater" rows="3"></textarea></label>
       <label>Pris (kr)<input name="pris" inputmode="decimal" placeholder="Hvis drukket ute"></label>
       ${this.bildeFelt('Bilder av flaske og glass')}`;
@@ -161,7 +160,8 @@ export class Skjema {
   }
   lesHendelse(f, type) {
     const kilde = type === 'drukket' ? (f.querySelector('[name=kilde]:checked') || {}).value || null : null;
-    const karakter = type === 'drukket' ? +((f.querySelector('[name=karakter]:checked') || {}).value || 0) || null : null;
+    const karakter = type === 'drukket' && f.karakter && f.karakter.value.trim() ? Number(f.karakter.value) : null;
+    if (karakter != null && !(Number.isInteger(karakter) && karakter >= 50 && karakter <= 100)) throw new Brukerfeil('Poengene må være et helt tall mellom 50 og 100.');
     const antall = type === 'kjopt' ? Math.max(1, parseInt(f.antall.value, 10) || 1) : 1;
     const pris = tallEllerNull(f.pris.value);
     if (f.pris.value.trim() && pris == null) throw new Brukerfeil('Prisen må være et tall.');
@@ -251,7 +251,7 @@ export class Skjema {
     const d = f.querySelector(`[data-for=${type}]`);
     const felt = n => d.querySelector(`[name=${n}]`) || {value: ''};
     return {antall: felt('antall'), dato: felt('dato'), pris: felt('pris'), sted: felt('sted'), personer: felt('personer'),
-            notater: felt('notater'), querySelector: s => d.querySelector(s)};
+            notater: felt('notater'), karakter: felt('karakter'), querySelector: s => d.querySelector(s)};
   }
   async lagreHendelse(f) {
     const vinId = f.dataset.vin, type = f.dataset.type;

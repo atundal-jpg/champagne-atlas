@@ -39,6 +39,7 @@ Planen ligger som Claude Doc: https://claude.ai/artifact/3G39dXt9aBZRbhodYg9Tx1 
 ## Supabase
 - Eget prosjekt «Champagne-Atlas», ref `okytaguxdopkxiezbpcm`, eu-central-1 (Frankfurt). Ikke koblet til GitHub: migreringer legges inn med Supabase-MCP (`apply_migration`) **og** lagres som filer i `supabase/migrations/`.
 - Tabeller: `produsenter`, `cuveer`, `viner`, `hendelser` (type `kjopt`/`drukket`), `bilder`. Alle har `eier` (default `auth.uid()`) og RLS-policyen «egne rader». Kun `authenticated` har grants; `anon` har ingen.
+- `hendelser.karakter` er poeng på 100-skala (50–100), ikke stjerner.
 - `viner.kjeller` oppdateres av trigger på `hendelser` (kjøpt +antall, drukket med `kilde='kjeller'` −antall).
 - Landsbyer lagres som historisk INSEE-kode (`landsby_insee`), samme nøkkel som `village_insee` i kartfila. Lieu-dit = `landsby_insee` + navn.
 - Bilder: privat bøtte `bilder`, sti `<eier-uuid>/…` (håndheves av storage-policyer og check på `bilder.sti`).
