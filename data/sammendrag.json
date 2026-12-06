@@ -1,0 +1,3176 @@
+{
+ "villages": {
+  "Acy": {
+   "lieux_dits": 167,
+   "med_vin": 1,
+   "vigne_ha": 0.3
+  },
+  "Augy": {
+   "lieux_dits": 68,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Azy-sur-Marne": {
+   "lieux_dits": 96,
+   "med_vin": 44,
+   "vigne_ha": 85.8
+  },
+  "Barzy-sur-Marne": {
+   "lieux_dits": 113,
+   "med_vin": 37,
+   "vigne_ha": 102.3
+  },
+  "Baulne-en-Brie": {
+   "lieux_dits": 170,
+   "med_vin": 26,
+   "vigne_ha": 97.6
+  },
+  "La Chapelle-Monthodon": {
+   "lieux_dits": 125,
+   "med_vin": 21,
+   "vigne_ha": 64.7
+  },
+  "Saint-Agnan": {
+   "lieux_dits": 125,
+   "med_vin": 25,
+   "vigne_ha": 61.6
+  },
+  "Bézu-le-Guéry": {
+   "lieux_dits": 108,
+   "med_vin": 5,
+   "vigne_ha": 25.1
+  },
+  "Blanzy-lès-Fismes": {
+   "lieux_dits": 39,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Blesmes": {
+   "lieux_dits": 111,
+   "med_vin": 12,
+   "vigne_ha": 15.0
+  },
+  "Bonneil": {
+   "lieux_dits": 108,
+   "med_vin": 63,
+   "vigne_ha": 73.0
+  },
+  "Braine": {
+   "lieux_dits": 109,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Brasles": {
+   "lieux_dits": 126,
+   "med_vin": 27,
+   "vigne_ha": 79.8
+  },
+  "Brenelle": {
+   "lieux_dits": 42,
+   "med_vin": 0,
+   "vigne_ha": 0.1
+  },
+  "Bucy-le-Long": {
+   "lieux_dits": 146,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Celles-lès-Condé": {
+   "lieux_dits": 50,
+   "med_vin": 15,
+   "vigne_ha": 38.9
+  },
+  "Celles-sur-Aisne": {
+   "lieux_dits": 93,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Charly-sur-Marne": {
+   "lieux_dits": 197,
+   "med_vin": 69,
+   "vigne_ha": 350.1
+  },
+  "Chartèves": {
+   "lieux_dits": 88,
+   "med_vin": 0,
+   "vigne_ha": 0.1
+  },
+  "Chassemy": {
+   "lieux_dits": 140,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Château-Thierry": {
+   "lieux_dits": 237,
+   "med_vin": 23,
+   "vigne_ha": 40.2
+  },
+  "Chavonne": {
+   "lieux_dits": 64,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Chézy-sur-Marne": {
+   "lieux_dits": 273,
+   "med_vin": 55,
+   "vigne_ha": 155.9
+  },
+  "Chierry": {
+   "lieux_dits": 55,
+   "med_vin": 13,
+   "vigne_ha": 12.9
+  },
+  "Chivres-Val": {
+   "lieux_dits": 107,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Ciry-Salsogne": {
+   "lieux_dits": 146,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Condé-en-Brie": {
+   "lieux_dits": 53,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Condé-sur-Aisne": {
+   "lieux_dits": 93,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Connigis": {
+   "lieux_dits": 35,
+   "med_vin": 5,
+   "vigne_ha": 48.2
+  },
+  "Courboin": {
+   "lieux_dits": 140,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Courcelles-sur-Vesle": {
+   "lieux_dits": 75,
+   "med_vin": 0,
+   "vigne_ha": 0.1
+  },
+  "Courtemont-Varennes": {
+   "lieux_dits": 89,
+   "med_vin": 8,
+   "vigne_ha": 20.8
+  },
+  "Couvrelles": {
+   "lieux_dits": 61,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Crézancy": {
+   "lieux_dits": 72,
+   "med_vin": 13,
+   "vigne_ha": 51.1
+  },
+  "Crouttes-sur-Marne": {
+   "lieux_dits": 123,
+   "med_vin": 44,
+   "vigne_ha": 173.3
+  },
+  "Cys-la-Commune": {
+   "lieux_dits": 50,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Dhuizel": {
+   "lieux_dits": 52,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Domptin": {
+   "lieux_dits": 106,
+   "med_vin": 16,
+   "vigne_ha": 64.4
+  },
+  "Essômes-sur-Marne": {
+   "lieux_dits": 345,
+   "med_vin": 79,
+   "vigne_ha": 262.5
+  },
+  "Étampes-sur-Marne": {
+   "lieux_dits": 42,
+   "med_vin": 8,
+   "vigne_ha": 18.2
+  },
+  "Fossoy": {
+   "lieux_dits": 82,
+   "med_vin": 9,
+   "vigne_ha": 60.0
+  },
+  "Gland": {
+   "lieux_dits": 86,
+   "med_vin": 55,
+   "vigne_ha": 143.1
+  },
+  "Jaulgonne": {
+   "lieux_dits": 80,
+   "med_vin": 36,
+   "vigne_ha": 48.4
+  },
+  "Longueval-Barbonval": {
+   "lieux_dits": 76,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Villers-en-Prayères": {
+   "lieux_dits": 43,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Glennes": {
+   "lieux_dits": 72,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Merval": {
+   "lieux_dits": 24,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Perles": {
+   "lieux_dits": 19,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Révillon": {
+   "lieux_dits": 14,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Vauxcéré": {
+   "lieux_dits": 60,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Mézy-Moulins": {
+   "lieux_dits": 76,
+   "med_vin": 9,
+   "vigne_ha": 23.1
+  },
+  "Missy-sur-Aisne": {
+   "lieux_dits": 67,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Monthurel": {
+   "lieux_dits": 38,
+   "med_vin": 12,
+   "vigne_ha": 38.7
+  },
+  "Montigny-lès-Condé": {
+   "lieux_dits": 78,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Montlevon": {
+   "lieux_dits": 202,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Montreuil-aux-Lions": {
+   "lieux_dits": 195,
+   "med_vin": 4,
+   "vigne_ha": 17.1
+  },
+  "Mont-Saint-Père": {
+   "lieux_dits": 101,
+   "med_vin": 37,
+   "vigne_ha": 145.4
+  },
+  "Nesles-la-Montagne": {
+   "lieux_dits": 180,
+   "med_vin": 20,
+   "vigne_ha": 38.3
+  },
+  "Nogentel": {
+   "lieux_dits": 92,
+   "med_vin": 9,
+   "vigne_ha": 19.1
+  },
+  "Nogent-l'Artaud": {
+   "lieux_dits": 244,
+   "med_vin": 2,
+   "vigne_ha": 1.9
+  },
+  "Paars": {
+   "lieux_dits": 29,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Pargny-la-Dhuys": {
+   "lieux_dits": 119,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Passy-sur-Marne": {
+   "lieux_dits": 69,
+   "med_vin": 46,
+   "vigne_ha": 167.4
+  },
+  "Pavant": {
+   "lieux_dits": 86,
+   "med_vin": 12,
+   "vigne_ha": 22.5
+  },
+  "Presles-et-Boves": {
+   "lieux_dits": 77,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Reuilly-Sauvigny": {
+   "lieux_dits": 102,
+   "med_vin": 1,
+   "vigne_ha": 2.8
+  },
+  "Romeny-sur-Marne": {
+   "lieux_dits": 89,
+   "med_vin": 35,
+   "vigne_ha": 72.1
+  },
+  "Saint-Eugène": {
+   "lieux_dits": 44,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Saint-Mard": {
+   "lieux_dits": 80,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Sancy-les-Cheminots": {
+   "lieux_dits": 58,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Saulchery": {
+   "lieux_dits": 94,
+   "med_vin": 47,
+   "vigne_ha": 123.6
+  },
+  "Sermoise": {
+   "lieux_dits": 65,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Serval": {
+   "lieux_dits": 37,
+   "med_vin": 0,
+   "vigne_ha": 0.2
+  },
+  "Soupir": {
+   "lieux_dits": 79,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Trélou-sur-Marne": {
+   "lieux_dits": 275,
+   "med_vin": 128,
+   "vigne_ha": 357.4
+  },
+  "Vailly-sur-Aisne": {
+   "lieux_dits": 159,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Vasseny": {
+   "lieux_dits": 93,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Vauxtin": {
+   "lieux_dits": 17,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Verdilly": {
+   "lieux_dits": 93,
+   "med_vin": 1,
+   "vigne_ha": 0.5
+  },
+  "Viel-Arcy": {
+   "lieux_dits": 73,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Villiers-Saint-Denis": {
+   "lieux_dits": 71,
+   "med_vin": 21,
+   "vigne_ha": 98.9
+  },
+  "Ailleville": {
+   "lieux_dits": 51,
+   "med_vin": 6,
+   "vigne_ha": 45.1
+  },
+  "Arconville": {
+   "lieux_dits": 78,
+   "med_vin": 14,
+   "vigne_ha": 55.7
+  },
+  "Argançon": {
+   "lieux_dits": 84,
+   "med_vin": 17,
+   "vigne_ha": 40.4
+  },
+  "Arrentières": {
+   "lieux_dits": 145,
+   "med_vin": 41,
+   "vigne_ha": 133.2
+  },
+  "Arsonval": {
+   "lieux_dits": 95,
+   "med_vin": 15,
+   "vigne_ha": 24.7
+  },
+  "Avirey-Lingey": {
+   "lieux_dits": 188,
+   "med_vin": 19,
+   "vigne_ha": 144.9
+  },
+  "Bagneux-la-Fosse": {
+   "lieux_dits": 113,
+   "med_vin": 18,
+   "vigne_ha": 143.7
+  },
+  "Balnot-sur-Laignes": {
+   "lieux_dits": 83,
+   "med_vin": 22,
+   "vigne_ha": 141.4
+  },
+  "Baroville": {
+   "lieux_dits": 97,
+   "med_vin": 50,
+   "vigne_ha": 214.6
+  },
+  "Bar-sur-Aube": {
+   "lieux_dits": 170,
+   "med_vin": 31,
+   "vigne_ha": 91.0
+  },
+  "Bar-sur-Seine": {
+   "lieux_dits": 177,
+   "med_vin": 4,
+   "vigne_ha": 17.8
+  },
+  "Bergères": {
+   "lieux_dits": 83,
+   "med_vin": 22,
+   "vigne_ha": 93.9
+  },
+  "Bertignolles": {
+   "lieux_dits": 45,
+   "med_vin": 6,
+   "vigne_ha": 25.6
+  },
+  "Bligny": {
+   "lieux_dits": 122,
+   "med_vin": 23,
+   "vigne_ha": 159.2
+  },
+  "Bragelogne-Beauvoir": {
+   "lieux_dits": 259,
+   "med_vin": 26,
+   "vigne_ha": 139.6
+  },
+  "Brienne-le-Château": {
+   "lieux_dits": 104,
+   "med_vin": 0,
+   "vigne_ha": 0.3
+  },
+  "Buxeuil": {
+   "lieux_dits": 68,
+   "med_vin": 31,
+   "vigne_ha": 133.8
+  },
+  "Buxières-sur-Arce": {
+   "lieux_dits": 83,
+   "med_vin": 9,
+   "vigne_ha": 42.5
+  },
+  "Celles-sur-Ource": {
+   "lieux_dits": 105,
+   "med_vin": 51,
+   "vigne_ha": 300.8
+  },
+  "Chacenay": {
+   "lieux_dits": 55,
+   "med_vin": 12,
+   "vigne_ha": 66.7
+  },
+  "Champignol-lez-Mondeville": {
+   "lieux_dits": 137,
+   "med_vin": 42,
+   "vigne_ha": 137.5
+  },
+  "Channes": {
+   "lieux_dits": 120,
+   "med_vin": 9,
+   "vigne_ha": 70.4
+  },
+  "Chervey": {
+   "lieux_dits": 130,
+   "med_vin": 22,
+   "vigne_ha": 137.4
+  },
+  "Colombé-la-Fosse": {
+   "lieux_dits": 172,
+   "med_vin": 55,
+   "vigne_ha": 106.2
+  },
+  "Colombé-le-Sec": {
+   "lieux_dits": 78,
+   "med_vin": 24,
+   "vigne_ha": 144.1
+  },
+  "Courteron": {
+   "lieux_dits": 64,
+   "med_vin": 11,
+   "vigne_ha": 87.2
+  },
+  "Couvignon": {
+   "lieux_dits": 63,
+   "med_vin": 24,
+   "vigne_ha": 102.4
+  },
+  "Cunfin": {
+   "lieux_dits": 81,
+   "med_vin": 3,
+   "vigne_ha": 23.3
+  },
+  "Dolancourt": {
+   "lieux_dits": 47,
+   "med_vin": 6,
+   "vigne_ha": 27.5
+  },
+  "Éguilly-sous-Bois": {
+   "lieux_dits": 101,
+   "med_vin": 6,
+   "vigne_ha": 11.4
+  },
+  "Engente": {
+   "lieux_dits": 63,
+   "med_vin": 8,
+   "vigne_ha": 18.0
+  },
+  "Épagne": {
+   "lieux_dits": 38,
+   "med_vin": 0,
+   "vigne_ha": 0.1
+  },
+  "Essoyes": {
+   "lieux_dits": 126,
+   "med_vin": 44,
+   "vigne_ha": 487.9
+  },
+  "Fontaine": {
+   "lieux_dits": 58,
+   "med_vin": 11,
+   "vigne_ha": 47.3
+  },
+  "Fontette": {
+   "lieux_dits": 92,
+   "med_vin": 25,
+   "vigne_ha": 175.4
+  },
+  "Fravaux": {
+   "lieux_dits": 36,
+   "med_vin": 5,
+   "vigne_ha": 15.7
+  },
+  "Gyé-sur-Seine": {
+   "lieux_dits": 107,
+   "med_vin": 32,
+   "vigne_ha": 262.7
+  },
+  "Jaucourt": {
+   "lieux_dits": 84,
+   "med_vin": 4,
+   "vigne_ha": 20.9
+  },
+  "Landreville": {
+   "lieux_dits": 140,
+   "med_vin": 45,
+   "vigne_ha": 271.7
+  },
+  "Lignol-le-Château": {
+   "lieux_dits": 110,
+   "med_vin": 9,
+   "vigne_ha": 45.1
+  },
+  "Loches-sur-Ource": {
+   "lieux_dits": 97,
+   "med_vin": 46,
+   "vigne_ha": 313.7
+  },
+  "Marcilly-le-Hayer": {
+   "lieux_dits": 138,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Merrey-sur-Arce": {
+   "lieux_dits": 114,
+   "med_vin": 25,
+   "vigne_ha": 127.3
+  },
+  "Meurville": {
+   "lieux_dits": 120,
+   "med_vin": 27,
+   "vigne_ha": 160.1
+  },
+  "Montgueux": {
+   "lieux_dits": 90,
+   "med_vin": 34,
+   "vigne_ha": 204.8
+  },
+  "Montier-en-l'Isle": {
+   "lieux_dits": 120,
+   "med_vin": 24,
+   "vigne_ha": 56.8
+  },
+  "Mussy-sur-Seine": {
+   "lieux_dits": 107,
+   "med_vin": 7,
+   "vigne_ha": 46.5
+  },
+  "Neuville-sur-Seine": {
+   "lieux_dits": 111,
+   "med_vin": 37,
+   "vigne_ha": 305.6
+  },
+  "Noé-les-Mallets": {
+   "lieux_dits": 91,
+   "med_vin": 28,
+   "vigne_ha": 188.9
+  },
+  "Plaines-Saint-Lange": {
+   "lieux_dits": 71,
+   "med_vin": 3,
+   "vigne_ha": 17.8
+  },
+  "Polisot": {
+   "lieux_dits": 103,
+   "med_vin": 32,
+   "vigne_ha": 68.0
+  },
+  "Polisy": {
+   "lieux_dits": 87,
+   "med_vin": 27,
+   "vigne_ha": 157.3
+  },
+  "Précy-Saint-Martin": {
+   "lieux_dits": 56,
+   "med_vin": 0,
+   "vigne_ha": 0.3
+  },
+  "Proverville": {
+   "lieux_dits": 67,
+   "med_vin": 6,
+   "vigne_ha": 22.6
+  },
+  "Les Riceys": {
+   "lieux_dits": 452,
+   "med_vin": 131,
+   "vigne_ha": 820.4
+  },
+  "Rouvres-les-Vignes": {
+   "lieux_dits": 59,
+   "med_vin": 20,
+   "vigne_ha": 102.0
+  },
+  "Saint-Léger-sous-Brienne": {
+   "lieux_dits": 72,
+   "med_vin": 0,
+   "vigne_ha": 0.4
+  },
+  "Sainte-Savine": {
+   "lieux_dits": 24,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Saint-Usage": {
+   "lieux_dits": 57,
+   "med_vin": 3,
+   "vigne_ha": 57.2
+  },
+  "Saulcy": {
+   "lieux_dits": 72,
+   "med_vin": 6,
+   "vigne_ha": 26.5
+  },
+  "Spoy": {
+   "lieux_dits": 102,
+   "med_vin": 16,
+   "vigne_ha": 70.1
+  },
+  "Trannes": {
+   "lieux_dits": 69,
+   "med_vin": 5,
+   "vigne_ha": 7.7
+  },
+  "Urville": {
+   "lieux_dits": 148,
+   "med_vin": 54,
+   "vigne_ha": 186.2
+  },
+  "Verpillières-sur-Ource": {
+   "lieux_dits": 104,
+   "med_vin": 6,
+   "vigne_ha": 72.7
+  },
+  "Villenauxe-la-Grande": {
+   "lieux_dits": 190,
+   "med_vin": 38,
+   "vigne_ha": 97.5
+  },
+  "La Villeneuve-au-Châtelot": {
+   "lieux_dits": 44,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Ville-sur-Arce": {
+   "lieux_dits": 213,
+   "med_vin": 49,
+   "vigne_ha": 219.9
+  },
+  "Vitry-le-Croisé": {
+   "lieux_dits": 204,
+   "med_vin": 30,
+   "vigne_ha": 88.8
+  },
+  "Viviers-sur-Artaut": {
+   "lieux_dits": 63,
+   "med_vin": 24,
+   "vigne_ha": 87.7
+  },
+  "Voigny": {
+   "lieux_dits": 66,
+   "med_vin": 27,
+   "vigne_ha": 100.9
+  },
+  "Ablancourt": {
+   "lieux_dits": 35,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Saint-Martin-d'Ablois": {
+   "lieux_dits": 72,
+   "med_vin": 15,
+   "vigne_ha": 76.3
+  },
+  "Aigny": {
+   "lieux_dits": 41,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Allemanche-Launay-et-Soyer": {
+   "lieux_dits": 86,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Allemant": {
+   "lieux_dits": 101,
+   "med_vin": 18,
+   "vigne_ha": 59.6
+  },
+  "Ambonnay": {
+   "lieux_dits": 105,
+   "med_vin": 78,
+   "vigne_ha": 374.6
+  },
+  "Anglure": {
+   "lieux_dits": 52,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Angluzelles-et-Courcelles": {
+   "lieux_dits": 60,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Anthenay": {
+   "lieux_dits": 27,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Aougny": {
+   "lieux_dits": 31,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Arcis-le-Ponsart": {
+   "lieux_dits": 74,
+   "med_vin": 9,
+   "vigne_ha": 21.3
+  },
+  "Arrigny": {
+   "lieux_dits": 46,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Arzillières-Neuville": {
+   "lieux_dits": 61,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Athis": {
+   "lieux_dits": 106,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Aubérive": {
+   "lieux_dits": 44,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Aubilly": {
+   "lieux_dits": 13,
+   "med_vin": 2,
+   "vigne_ha": 4.6
+  },
+  "Aulnay-l'Aître": {
+   "lieux_dits": 19,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Aulnay-sur-Marne": {
+   "lieux_dits": 45,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Auménancourt": {
+   "lieux_dits": 59,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Avenay-Val-d'Or": {
+   "lieux_dits": 121,
+   "med_vin": 62,
+   "vigne_ha": 225.0
+  },
+  "Avize": {
+   "lieux_dits": 75,
+   "med_vin": 60,
+   "vigne_ha": 255.1
+  },
+  "Ay": {
+   "lieux_dits": 145,
+   "med_vin": 108,
+   "vigne_ha": 342.2
+  },
+  "Bisseuil": {
+   "lieux_dits": 114,
+   "med_vin": 28,
+   "vigne_ha": 123.6
+  },
+  "Mareuil-sur-Ay": {
+   "lieux_dits": 133,
+   "med_vin": 75,
+   "vigne_ha": 291.7
+  },
+  "Baconnes": {
+   "lieux_dits": 81,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Bagneux": {
+   "lieux_dits": 144,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Le Baizil": {
+   "lieux_dits": 84,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Bannay": {
+   "lieux_dits": 45,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Bannes": {
+   "lieux_dits": 66,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Barbonne-Fayel": {
+   "lieux_dits": 121,
+   "med_vin": 41,
+   "vigne_ha": 254.8
+  },
+  "Baslieux-lès-Fismes": {
+   "lieux_dits": 73,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Baslieux-sous-Châtillon": {
+   "lieux_dits": 51,
+   "med_vin": 21,
+   "vigne_ha": 76.7
+  },
+  "Bassu": {
+   "lieux_dits": 40,
+   "med_vin": 5,
+   "vigne_ha": 34.9
+  },
+  "Bassuet": {
+   "lieux_dits": 61,
+   "med_vin": 22,
+   "vigne_ha": 93.4
+  },
+  "Baudement": {
+   "lieux_dits": 38,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Baye": {
+   "lieux_dits": 100,
+   "med_vin": 19,
+   "vigne_ha": 47.2
+  },
+  "Bazancourt": {
+   "lieux_dits": 59,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Beaumont-sur-Vesle": {
+   "lieux_dits": 51,
+   "med_vin": 6,
+   "vigne_ha": 27.5
+  },
+  "Beaunay": {
+   "lieux_dits": 29,
+   "med_vin": 14,
+   "vigne_ha": 39.0
+  },
+  "Beine-Nauroy": {
+   "lieux_dits": 114,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Belval-sous-Châtillon": {
+   "lieux_dits": 93,
+   "med_vin": 36,
+   "vigne_ha": 71.1
+  },
+  "Bergères-lès-Vertus": {
+   "lieux_dits": 101,
+   "med_vin": 46,
+   "vigne_ha": 207.5
+  },
+  "Bergères-sous-Montmirail": {
+   "lieux_dits": 72,
+   "med_vin": 9,
+   "vigne_ha": 40.9
+  },
+  "Berméricourt": {
+   "lieux_dits": 31,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Berru": {
+   "lieux_dits": 91,
+   "med_vin": 13,
+   "vigne_ha": 98.4
+  },
+  "Bétheniville": {
+   "lieux_dits": 70,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Bétheny": {
+   "lieux_dits": 63,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Bethon": {
+   "lieux_dits": 75,
+   "med_vin": 42,
+   "vigne_ha": 184.8
+  },
+  "Bezannes": {
+   "lieux_dits": 49,
+   "med_vin": 1,
+   "vigne_ha": 4.0
+  },
+  "Bignicourt-sur-Marne": {
+   "lieux_dits": 16,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Billy-le-Grand": {
+   "lieux_dits": 31,
+   "med_vin": 10,
+   "vigne_ha": 59.0
+  },
+  "Blacy": {
+   "lieux_dits": 56,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Boissy-le-Repos": {
+   "lieux_dits": 72,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Bouchy-Saint-Genest": {
+   "lieux_dits": 80,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Bouilly": {
+   "lieux_dits": 29,
+   "med_vin": 8,
+   "vigne_ha": 48.8
+  },
+  "Bouleuse": {
+   "lieux_dits": 24,
+   "med_vin": 3,
+   "vigne_ha": 14.0
+  },
+  "Boult-sur-Suippe": {
+   "lieux_dits": 101,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Bourgogne": {
+   "lieux_dits": 52,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Fresne-lès-Reims": {
+   "lieux_dits": 40,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Boursault": {
+   "lieux_dits": 111,
+   "med_vin": 69,
+   "vigne_ha": 238.1
+  },
+  "Bouvancourt": {
+   "lieux_dits": 68,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Bouy": {
+   "lieux_dits": 55,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Bouzy": {
+   "lieux_dits": 102,
+   "med_vin": 90,
+   "vigne_ha": 367.8
+  },
+  "Branscourt": {
+   "lieux_dits": 26,
+   "med_vin": 5,
+   "vigne_ha": 28.0
+  },
+  "Le Breuil": {
+   "lieux_dits": 141,
+   "med_vin": 55,
+   "vigne_ha": 128.6
+  },
+  "Breuil": {
+   "lieux_dits": 62,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Breuvery-sur-Coole": {
+   "lieux_dits": 39,
+   "med_vin": 1,
+   "vigne_ha": 3.4
+  },
+  "Brimont": {
+   "lieux_dits": 71,
+   "med_vin": 14,
+   "vigne_ha": 43.1
+  },
+  "Brouillet": {
+   "lieux_dits": 39,
+   "med_vin": 6,
+   "vigne_ha": 22.9
+  },
+  "Broussy-le-Grand": {
+   "lieux_dits": 59,
+   "med_vin": 1,
+   "vigne_ha": 7.7
+  },
+  "Broussy-le-Petit": {
+   "lieux_dits": 42,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Broyes": {
+   "lieux_dits": 116,
+   "med_vin": 45,
+   "vigne_ha": 134.5
+  },
+  "Brugny-Vaudancourt": {
+   "lieux_dits": 83,
+   "med_vin": 34,
+   "vigne_ha": 76.2
+  },
+  "Bussy-le-Château": {
+   "lieux_dits": 52,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Bussy-Lettrée": {
+   "lieux_dits": 58,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "La Caure": {
+   "lieux_dits": 31,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Caurel": {
+   "lieux_dits": 31,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Cauroy-lès-Hermonville": {
+   "lieux_dits": 77,
+   "med_vin": 9,
+   "vigne_ha": 14.8
+  },
+  "La Celle-sous-Chantemerle": {
+   "lieux_dits": 77,
+   "med_vin": 29,
+   "vigne_ha": 79.3
+  },
+  "Cernay-lès-Reims": {
+   "lieux_dits": 106,
+   "med_vin": 26,
+   "vigne_ha": 77.6
+  },
+  "Cernon": {
+   "lieux_dits": 45,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Chaintrix-Bierges": {
+   "lieux_dits": 29,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Châlons-en-Champagne": {
+   "lieux_dits": 37,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Châlons-sur-Vesle": {
+   "lieux_dits": 42,
+   "med_vin": 1,
+   "vigne_ha": 1.9
+  },
+  "Chaltrait": {
+   "lieux_dits": 20,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Chambrecy": {
+   "lieux_dits": 26,
+   "med_vin": 6,
+   "vigne_ha": 57.3
+  },
+  "Chamery": {
+   "lieux_dits": 82,
+   "med_vin": 65,
+   "vigne_ha": 196.5
+  },
+  "Champaubert": {
+   "lieux_dits": 37,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Champfleury": {
+   "lieux_dits": 29,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Champguyon": {
+   "lieux_dits": 54,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Champigneul-Champagne": {
+   "lieux_dits": 64,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Champigny": {
+   "lieux_dits": 25,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Champillon": {
+   "lieux_dits": 46,
+   "med_vin": 37,
+   "vigne_ha": 68.6
+  },
+  "Champlat-et-Boujacourt": {
+   "lieux_dits": 38,
+   "med_vin": 3,
+   "vigne_ha": 3.2
+  },
+  "Champvoisy": {
+   "lieux_dits": 56,
+   "med_vin": 9,
+   "vigne_ha": 37.5
+  },
+  "Changy": {
+   "lieux_dits": 53,
+   "med_vin": 1,
+   "vigne_ha": 11.7
+  },
+  "Chantemerle": {
+   "lieux_dits": 64,
+   "med_vin": 4,
+   "vigne_ha": 32.8
+  },
+  "La Chapelle-Lasson": {
+   "lieux_dits": 51,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "La Chapelle-sous-Orbais": {
+   "lieux_dits": 75,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Charleville": {
+   "lieux_dits": 58,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Châtillon-sur-Marne": {
+   "lieux_dits": 81,
+   "med_vin": 41,
+   "vigne_ha": 209.0
+  },
+  "Châtillon-sur-Morin": {
+   "lieux_dits": 121,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Chaumuzy": {
+   "lieux_dits": 61,
+   "med_vin": 12,
+   "vigne_ha": 80.7
+  },
+  "La Chaussée-sur-Marne": {
+   "lieux_dits": 86,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Chavot-Courcourt": {
+   "lieux_dits": 78,
+   "med_vin": 62,
+   "vigne_ha": 119.1
+  },
+  "Chenay": {
+   "lieux_dits": 49,
+   "med_vin": 20,
+   "vigne_ha": 53.3
+  },
+  "Cheniers": {
+   "lieux_dits": 25,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "La Cheppe": {
+   "lieux_dits": 52,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Cheppes-la-Prairie": {
+   "lieux_dits": 65,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Chepy": {
+   "lieux_dits": 37,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Cherville": {
+   "lieux_dits": 17,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Chichey": {
+   "lieux_dits": 33,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Chigny-les-Roses": {
+   "lieux_dits": 42,
+   "med_vin": 35,
+   "vigne_ha": 136.1
+  },
+  "Chouilly": {
+   "lieux_dits": 131,
+   "med_vin": 77,
+   "vigne_ha": 523.6
+  },
+  "Clamanges": {
+   "lieux_dits": 65,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Clesles": {
+   "lieux_dits": 129,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Coizard-Joches": {
+   "lieux_dits": 57,
+   "med_vin": 10,
+   "vigne_ha": 29.1
+  },
+  "Val-des-Marais": {
+   "lieux_dits": 194,
+   "med_vin": 4,
+   "vigne_ha": 27.6
+  },
+  "Compertrix": {
+   "lieux_dits": 15,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Condé-sur-Marne": {
+   "lieux_dits": 73,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Conflans-sur-Seine": {
+   "lieux_dits": 30,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Congy": {
+   "lieux_dits": 78,
+   "med_vin": 32,
+   "vigne_ha": 74.2
+  },
+  "Connantray-Vaurefroy": {
+   "lieux_dits": 60,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Connantre": {
+   "lieux_dits": 49,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Coolus": {
+   "lieux_dits": 33,
+   "med_vin": 1,
+   "vigne_ha": 0.3
+  },
+  "Corfélix": {
+   "lieux_dits": 38,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Cormicy": {
+   "lieux_dits": 190,
+   "med_vin": 22,
+   "vigne_ha": 54.8
+  },
+  "Cormontreuil": {
+   "lieux_dits": 29,
+   "med_vin": 2,
+   "vigne_ha": 5.2
+  },
+  "Cormoyeux": {
+   "lieux_dits": 27,
+   "med_vin": 20,
+   "vigne_ha": 72.6
+  },
+  "Corribert": {
+   "lieux_dits": 50,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Corrobert": {
+   "lieux_dits": 97,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Corroy": {
+   "lieux_dits": 87,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Coulommes-la-Montagne": {
+   "lieux_dits": 19,
+   "med_vin": 13,
+   "vigne_ha": 72.2
+  },
+  "Coupetz": {
+   "lieux_dits": 27,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Coupéville": {
+   "lieux_dits": 58,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Courcelles-Sapicourt": {
+   "lieux_dits": 31,
+   "med_vin": 5,
+   "vigne_ha": 13.5
+  },
+  "Courcemain": {
+   "lieux_dits": 52,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Courcy": {
+   "lieux_dits": 58,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Courdemanges": {
+   "lieux_dits": 66,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Courgivaux": {
+   "lieux_dits": 76,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Courjeonnet": {
+   "lieux_dits": 27,
+   "med_vin": 5,
+   "vigne_ha": 18.6
+  },
+  "Courlandon": {
+   "lieux_dits": 43,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Courmas": {
+   "lieux_dits": 26,
+   "med_vin": 17,
+   "vigne_ha": 39.9
+  },
+  "Courtagnon": {
+   "lieux_dits": 35,
+   "med_vin": 6,
+   "vigne_ha": 10.3
+  },
+  "Courthiézy": {
+   "lieux_dits": 113,
+   "med_vin": 14,
+   "vigne_ha": 35.8
+  },
+  "Courtisols": {
+   "lieux_dits": 159,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Courville": {
+   "lieux_dits": 50,
+   "med_vin": 5,
+   "vigne_ha": 36.0
+  },
+  "Couvrot": {
+   "lieux_dits": 36,
+   "med_vin": 3,
+   "vigne_ha": 21.4
+  },
+  "Cramant": {
+   "lieux_dits": 93,
+   "med_vin": 81,
+   "vigne_ha": 339.9
+  },
+  "Crugny": {
+   "lieux_dits": 79,
+   "med_vin": 7,
+   "vigne_ha": 33.8
+  },
+  "Cuchery": {
+   "lieux_dits": 104,
+   "med_vin": 45,
+   "vigne_ha": 139.5
+  },
+  "Cuis": {
+   "lieux_dits": 91,
+   "med_vin": 51,
+   "vigne_ha": 169.2
+  },
+  "Cuisles": {
+   "lieux_dits": 26,
+   "med_vin": 10,
+   "vigne_ha": 30.8
+  },
+  "Cumières": {
+   "lieux_dits": 65,
+   "med_vin": 61,
+   "vigne_ha": 171.5
+  },
+  "Cuperly": {
+   "lieux_dits": 42,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Damery": {
+   "lieux_dits": 169,
+   "med_vin": 109,
+   "vigne_ha": 409.3
+  },
+  "Dampierre-sur-Moivre": {
+   "lieux_dits": 50,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Dizy": {
+   "lieux_dits": 43,
+   "med_vin": 38,
+   "vigne_ha": 173.4
+  },
+  "Dontrien": {
+   "lieux_dits": 48,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Dormans": {
+   "lieux_dits": 237,
+   "med_vin": 75,
+   "vigne_ha": 328.8
+  },
+  "Val-de-Vière": {
+   "lieux_dits": 116,
+   "med_vin": 3,
+   "vigne_ha": 29.9
+  },
+  "Drouilly": {
+   "lieux_dits": 26,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Écollemont": {
+   "lieux_dits": 11,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Écueil": {
+   "lieux_dits": 68,
+   "med_vin": 47,
+   "vigne_ha": 140.6
+  },
+  "Écury-le-Repos": {
+   "lieux_dits": 45,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Écury-sur-Coole": {
+   "lieux_dits": 56,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Épernay": {
+   "lieux_dits": 157,
+   "med_vin": 78,
+   "vigne_ha": 235.0
+  },
+  "L' Épine": {
+   "lieux_dits": 85,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Époye": {
+   "lieux_dits": 53,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Escardes": {
+   "lieux_dits": 47,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Esclavolles-Lurey": {
+   "lieux_dits": 50,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Les Essarts-lès-Sézanne": {
+   "lieux_dits": 69,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Les Essarts-le-Vicomte": {
+   "lieux_dits": 35,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Esternay": {
+   "lieux_dits": 123,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Étoges": {
+   "lieux_dits": 86,
+   "med_vin": 38,
+   "vigne_ha": 87.4
+  },
+  "Étréchy": {
+   "lieux_dits": 38,
+   "med_vin": 3,
+   "vigne_ha": 9.5
+  },
+  "Euvy": {
+   "lieux_dits": 39,
+   "med_vin": 1,
+   "vigne_ha": 4.6
+  },
+  "Fagnières": {
+   "lieux_dits": 60,
+   "med_vin": 1,
+   "vigne_ha": 4.2
+  },
+  "Faux-Fresnay": {
+   "lieux_dits": 116,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Faux-Vésigneul": {
+   "lieux_dits": 121,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Faverolles-et-Coëmy": {
+   "lieux_dits": 48,
+   "med_vin": 14,
+   "vigne_ha": 70.4
+  },
+  "Fèrebrianges": {
+   "lieux_dits": 69,
+   "med_vin": 43,
+   "vigne_ha": 111.7
+  },
+  "Fère-Champenoise": {
+   "lieux_dits": 157,
+   "med_vin": 1,
+   "vigne_ha": 4.8
+  },
+  "Festigny": {
+   "lieux_dits": 152,
+   "med_vin": 40,
+   "vigne_ha": 182.5
+  },
+  "Fismes": {
+   "lieux_dits": 171,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Flavigny": {
+   "lieux_dits": 23,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Fleury-la-Rivière": {
+   "lieux_dits": 116,
+   "med_vin": 80,
+   "vigne_ha": 217.3
+  },
+  "Fontaine-Denis-Nuisy": {
+   "lieux_dits": 82,
+   "med_vin": 41,
+   "vigne_ha": 118.3
+  },
+  "Fontaine-sur-Ay": {
+   "lieux_dits": 55,
+   "med_vin": 1,
+   "vigne_ha": 29.1
+  },
+  "La Forestière": {
+   "lieux_dits": 66,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Francheville": {
+   "lieux_dits": 25,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Le Fresne": {
+   "lieux_dits": 50,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Frignicourt": {
+   "lieux_dits": 73,
+   "med_vin": 1,
+   "vigne_ha": 21.9
+  },
+  "Fromentières": {
+   "lieux_dits": 36,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Le Gault-Soigny": {
+   "lieux_dits": 111,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Gaye": {
+   "lieux_dits": 86,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Germaine": {
+   "lieux_dits": 23,
+   "med_vin": 4,
+   "vigne_ha": 19.5
+  },
+  "Germigny": {
+   "lieux_dits": 38,
+   "med_vin": 17,
+   "vigne_ha": 30.4
+  },
+  "Germinon": {
+   "lieux_dits": 41,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Giffaumont-Champaubert": {
+   "lieux_dits": 41,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Givry-lès-Loisy": {
+   "lieux_dits": 28,
+   "med_vin": 6,
+   "vigne_ha": 24.1
+  },
+  "Glannes": {
+   "lieux_dits": 55,
+   "med_vin": 2,
+   "vigne_ha": 18.6
+  },
+  "Gourgançon": {
+   "lieux_dits": 95,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Sainte-Marie-du-Lac-Nuisement": {
+   "lieux_dits": 61,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Les Grandes-Loges": {
+   "lieux_dits": 27,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Granges-sur-Aube": {
+   "lieux_dits": 49,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Grauves": {
+   "lieux_dits": 81,
+   "med_vin": 58,
+   "vigne_ha": 197.0
+  },
+  "Gueux": {
+   "lieux_dits": 68,
+   "med_vin": 8,
+   "vigne_ha": 19.1
+  },
+  "Haussimont": {
+   "lieux_dits": 46,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Hautvillers": {
+   "lieux_dits": 115,
+   "med_vin": 88,
+   "vigne_ha": 279.4
+  },
+  "Hermonville": {
+   "lieux_dits": 142,
+   "med_vin": 30,
+   "vigne_ha": 98.0
+  },
+  "Heutrégiville": {
+   "lieux_dits": 45,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Hourges": {
+   "lieux_dits": 34,
+   "med_vin": 5,
+   "vigne_ha": 27.6
+  },
+  "Huiron": {
+   "lieux_dits": 49,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Igny-Comblizy": {
+   "lieux_dits": 191,
+   "med_vin": 3,
+   "vigne_ha": 14.2
+  },
+  "Isles-sur-Suippe": {
+   "lieux_dits": 43,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Isse": {
+   "lieux_dits": 40,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Les Istres-et-Bury": {
+   "lieux_dits": 22,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Jâlons": {
+   "lieux_dits": 37,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Janvilliers": {
+   "lieux_dits": 47,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Janvry": {
+   "lieux_dits": 44,
+   "med_vin": 23,
+   "vigne_ha": 32.8
+  },
+  "Joiselle": {
+   "lieux_dits": 59,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Jonchery-sur-Suippe": {
+   "lieux_dits": 25,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Jonchery-sur-Vesle": {
+   "lieux_dits": 37,
+   "med_vin": 2,
+   "vigne_ha": 1.8
+  },
+  "Jonquery": {
+   "lieux_dits": 42,
+   "med_vin": 15,
+   "vigne_ha": 42.2
+  },
+  "Jouy-lès-Reims": {
+   "lieux_dits": 22,
+   "med_vin": 19,
+   "vigne_ha": 91.4
+  },
+  "Juvigny": {
+   "lieux_dits": 75,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Lachy": {
+   "lieux_dits": 92,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Lagery": {
+   "lieux_dits": 60,
+   "med_vin": 4,
+   "vigne_ha": 45.3
+  },
+  "Lavannes": {
+   "lieux_dits": 46,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Lenharrée": {
+   "lieux_dits": 25,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Leuvrigny": {
+   "lieux_dits": 61,
+   "med_vin": 40,
+   "vigne_ha": 136.6
+  },
+  "Lhéry": {
+   "lieux_dits": 32,
+   "med_vin": 5,
+   "vigne_ha": 15.1
+  },
+  "Linthelles": {
+   "lieux_dits": 47,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Linthes": {
+   "lieux_dits": 36,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Lisse-en-Champagne": {
+   "lieux_dits": 26,
+   "med_vin": 4,
+   "vigne_ha": 31.1
+  },
+  "Livry-Louvercy": {
+   "lieux_dits": 54,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Loisy-en-Brie": {
+   "lieux_dits": 77,
+   "med_vin": 26,
+   "vigne_ha": 67.6
+  },
+  "Loisy-sur-Marne": {
+   "lieux_dits": 86,
+   "med_vin": 1,
+   "vigne_ha": 5.7
+  },
+  "Loivre": {
+   "lieux_dits": 44,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Ludes": {
+   "lieux_dits": 74,
+   "med_vin": 50,
+   "vigne_ha": 316.4
+  },
+  "Luxémont-et-Villotte": {
+   "lieux_dits": 68,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Magneux": {
+   "lieux_dits": 30,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Mailly-Champagne": {
+   "lieux_dits": 50,
+   "med_vin": 34,
+   "vigne_ha": 277.9
+  },
+  "Mairy-sur-Marne": {
+   "lieux_dits": 48,
+   "med_vin": 1,
+   "vigne_ha": 1.0
+  },
+  "Maisons-en-Champagne": {
+   "lieux_dits": 74,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Mancy": {
+   "lieux_dits": 71,
+   "med_vin": 56,
+   "vigne_ha": 180.6
+  },
+  "Marcilly-sur-Seine": {
+   "lieux_dits": 44,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Mardeuil": {
+   "lieux_dits": 114,
+   "med_vin": 59,
+   "vigne_ha": 186.4
+  },
+  "Mareuil-en-Brie": {
+   "lieux_dits": 46,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Mareuil-le-Port": {
+   "lieux_dits": 117,
+   "med_vin": 88,
+   "vigne_ha": 374.4
+  },
+  "Marfaux": {
+   "lieux_dits": 35,
+   "med_vin": 11,
+   "vigne_ha": 40.2
+  },
+  "Margny": {
+   "lieux_dits": 44,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Marigny": {
+   "lieux_dits": 38,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Marolles": {
+   "lieux_dits": 37,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Marsangis": {
+   "lieux_dits": 22,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Marson": {
+   "lieux_dits": 101,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Matougues": {
+   "lieux_dits": 48,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Mécringes": {
+   "lieux_dits": 72,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Le Meix-Saint-Epoing": {
+   "lieux_dits": 51,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Merfy": {
+   "lieux_dits": 65,
+   "med_vin": 17,
+   "vigne_ha": 43.2
+  },
+  "Merlaut": {
+   "lieux_dits": 38,
+   "med_vin": 1,
+   "vigne_ha": 6.2
+  },
+  "Méry-Prémecy": {
+   "lieux_dits": 32,
+   "med_vin": 9,
+   "vigne_ha": 24.8
+  },
+  "Les Mesneux": {
+   "lieux_dits": 41,
+   "med_vin": 6,
+   "vigne_ha": 45.4
+  },
+  "Le Mesnil-sur-Oger": {
+   "lieux_dits": 81,
+   "med_vin": 74,
+   "vigne_ha": 425.5
+  },
+  "Murs-Verdey": {
+   "lieux_dits": 54,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Moivre": {
+   "lieux_dits": 66,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Moncetz-Longevas": {
+   "lieux_dits": 30,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Mondement-Montgivroux": {
+   "lieux_dits": 40,
+   "med_vin": 2,
+   "vigne_ha": 6.4
+  },
+  "Montbré": {
+   "lieux_dits": 25,
+   "med_vin": 5,
+   "vigne_ha": 39.1
+  },
+  "Montgenost": {
+   "lieux_dits": 42,
+   "med_vin": 13,
+   "vigne_ha": 103.6
+  },
+  "Montépreux": {
+   "lieux_dits": 23,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Monthelon": {
+   "lieux_dits": 52,
+   "med_vin": 41,
+   "vigne_ha": 98.4
+  },
+  "Montigny-sur-Vesle": {
+   "lieux_dits": 98,
+   "med_vin": 8,
+   "vigne_ha": 21.8
+  },
+  "Montmirail": {
+   "lieux_dits": 279,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Montmort-Lucy": {
+   "lieux_dits": 124,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Mont-sur-Courville": {
+   "lieux_dits": 22,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Morangis": {
+   "lieux_dits": 51,
+   "med_vin": 11,
+   "vigne_ha": 20.8
+  },
+  "Morsains": {
+   "lieux_dits": 66,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Moslins": {
+   "lieux_dits": 60,
+   "med_vin": 2,
+   "vigne_ha": 13.5
+  },
+  "Mourmelon-le-Grand": {
+   "lieux_dits": 60,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Mourmelon-le-Petit": {
+   "lieux_dits": 39,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Moussy": {
+   "lieux_dits": 63,
+   "med_vin": 46,
+   "vigne_ha": 126.0
+  },
+  "Muizon": {
+   "lieux_dits": 35,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Mutigny": {
+   "lieux_dits": 48,
+   "med_vin": 31,
+   "vigne_ha": 99.9
+  },
+  "Nanteuil-la-Forêt": {
+   "lieux_dits": 47,
+   "med_vin": 2,
+   "vigne_ha": 6.0
+  },
+  "Nesle-la-Reposte": {
+   "lieux_dits": 53,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Nesle-le-Repons": {
+   "lieux_dits": 78,
+   "med_vin": 34,
+   "vigne_ha": 82.1
+  },
+  "La Neuville-aux-Larris": {
+   "lieux_dits": 17,
+   "med_vin": 5,
+   "vigne_ha": 6.8
+  },
+  "Neuvy": {
+   "lieux_dits": 94,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Nogent-l'Abbesse": {
+   "lieux_dits": 110,
+   "med_vin": 41,
+   "vigne_ha": 158.3
+  },
+  "La Noue": {
+   "lieux_dits": 60,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Nuisement-sur-Coole": {
+   "lieux_dits": 38,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "uilly": {
+   "lieux_dits": 93,
+   "med_vin": 43,
+   "vigne_ha": 133.2
+  },
+  "Ognes": {
+   "lieux_dits": 55,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Oiry": {
+   "lieux_dits": 70,
+   "med_vin": 15,
+   "vigne_ha": 88.5
+  },
+  "Olizy": {
+   "lieux_dits": 64,
+   "med_vin": 21,
+   "vigne_ha": 49.8
+  },
+  "Omey": {
+   "lieux_dits": 19,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Orbais-l'Abbaye": {
+   "lieux_dits": 139,
+   "med_vin": 8,
+   "vigne_ha": 40.8
+  },
+  "Ormes": {
+   "lieux_dits": 49,
+   "med_vin": 1,
+   "vigne_ha": 7.8
+  },
+  "Outrepont": {
+   "lieux_dits": 45,
+   "med_vin": 0,
+   "vigne_ha": 0.2
+  },
+  "Oyes": {
+   "lieux_dits": 66,
+   "med_vin": 3,
+   "vigne_ha": 16.2
+  },
+  "Pargny-lès-Reims": {
+   "lieux_dits": 42,
+   "med_vin": 27,
+   "vigne_ha": 70.4
+  },
+  "Passy-Grigny": {
+   "lieux_dits": 171,
+   "med_vin": 74,
+   "vigne_ha": 181.9
+  },
+  "Péas": {
+   "lieux_dits": 36,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Les Petites-Loges": {
+   "lieux_dits": 24,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Pévy": {
+   "lieux_dits": 99,
+   "med_vin": 41,
+   "vigne_ha": 88.0
+  },
+  "Pierre-Morains": {
+   "lieux_dits": 40,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Pierry": {
+   "lieux_dits": 54,
+   "med_vin": 34,
+   "vigne_ha": 106.2
+  },
+  "Pleurs": {
+   "lieux_dits": 95,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Plivot": {
+   "lieux_dits": 71,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Pocancy": {
+   "lieux_dits": 65,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Pogny": {
+   "lieux_dits": 59,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Poilly": {
+   "lieux_dits": 27,
+   "med_vin": 5,
+   "vigne_ha": 30.5
+  },
+  "Poix": {
+   "lieux_dits": 28,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Pomacle": {
+   "lieux_dits": 45,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Pontfaverger-Moronvilliers": {
+   "lieux_dits": 87,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Potangis": {
+   "lieux_dits": 51,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Pouillon": {
+   "lieux_dits": 45,
+   "med_vin": 21,
+   "vigne_ha": 51.6
+  },
+  "Pourcy": {
+   "lieux_dits": 55,
+   "med_vin": 9,
+   "vigne_ha": 19.2
+  },
+  "Pringy": {
+   "lieux_dits": 75,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Prosnes": {
+   "lieux_dits": 148,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Prouilly": {
+   "lieux_dits": 247,
+   "med_vin": 73,
+   "vigne_ha": 131.0
+  },
+  "Prunay": {
+   "lieux_dits": 81,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Puisieulx": {
+   "lieux_dits": 43,
+   "med_vin": 2,
+   "vigne_ha": 18.5
+  },
+  "Queudes": {
+   "lieux_dits": 50,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Recy": {
+   "lieux_dits": 64,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Reims": {
+   "lieux_dits": 103,
+   "med_vin": 4,
+   "vigne_ha": 31.7
+  },
+  "Reuil": {
+   "lieux_dits": 64,
+   "med_vin": 53,
+   "vigne_ha": 183.5
+  },
+  "Binson-et-Orquigny": {
+   "lieux_dits": 49,
+   "med_vin": 40,
+   "vigne_ha": 155.2
+  },
+  "Villers-sous-Châtillon": {
+   "lieux_dits": 19,
+   "med_vin": 5,
+   "vigne_ha": 19.6
+  },
+  "Reuves": {
+   "lieux_dits": 30,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Réveillon": {
+   "lieux_dits": 27,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Rieux": {
+   "lieux_dits": 62,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Rilly-la-Montagne": {
+   "lieux_dits": 90,
+   "med_vin": 69,
+   "vigne_ha": 297.7
+  },
+  "Romain": {
+   "lieux_dits": 50,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Romery": {
+   "lieux_dits": 30,
+   "med_vin": 20,
+   "vigne_ha": 67.4
+  },
+  "Romigny": {
+   "lieux_dits": 57,
+   "med_vin": 1,
+   "vigne_ha": 7.8
+  },
+  "Rosnay": {
+   "lieux_dits": 43,
+   "med_vin": 3,
+   "vigne_ha": 14.1
+  },
+  "Rouffy": {
+   "lieux_dits": 26,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Sacy": {
+   "lieux_dits": 62,
+   "med_vin": 44,
+   "vigne_ha": 144.6
+  },
+  "Saint-Amand-sur-Fion": {
+   "lieux_dits": 84,
+   "med_vin": 2,
+   "vigne_ha": 11.9
+  },
+  "Saint-Bon": {
+   "lieux_dits": 42,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Saint-Brice-Courcelles": {
+   "lieux_dits": 23,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Saint-Étienne-au-Temple": {
+   "lieux_dits": 45,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Saint-Étienne-sur-Suippe": {
+   "lieux_dits": 53,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Saint-Euphraise-et-Clairizet": {
+   "lieux_dits": 26,
+   "med_vin": 7,
+   "vigne_ha": 35.4
+  },
+  "Sainte-Gemme": {
+   "lieux_dits": 63,
+   "med_vin": 20,
+   "vigne_ha": 61.9
+  },
+  "Saint-Germain-la-Ville": {
+   "lieux_dits": 62,
+   "med_vin": 0,
+   "vigne_ha": 0.2
+  },
+  "Saint-Gibrien": {
+   "lieux_dits": 36,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Saint-Gilles": {
+   "lieux_dits": 80,
+   "med_vin": 2,
+   "vigne_ha": 2.7
+  },
+  "Saint-Hilaire-au-Temple": {
+   "lieux_dits": 32,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Dampierre-au-Temple": {
+   "lieux_dits": 30,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Saint-Hilaire-le-Grand": {
+   "lieux_dits": 88,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Saint-Hilaire-le-Petit": {
+   "lieux_dits": 78,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Saint-Imoges": {
+   "lieux_dits": 76,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Saint-Jean-sur-Moivre": {
+   "lieux_dits": 56,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Saint-Just-Sauvage": {
+   "lieux_dits": 104,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Saint-Léonard": {
+   "lieux_dits": 13,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Saint-Loup": {
+   "lieux_dits": 33,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Saint-Lumier-en-Champagne": {
+   "lieux_dits": 43,
+   "med_vin": 3,
+   "vigne_ha": 30.7
+  },
+  "Saint-Mard-lès-Rouffy": {
+   "lieux_dits": 28,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Saint-Martin-aux-Champs": {
+   "lieux_dits": 40,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Saint-Martin-l'Heureux": {
+   "lieux_dits": 35,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Saint-Martin-sur-le-Pré": {
+   "lieux_dits": 45,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Saint-Masmes": {
+   "lieux_dits": 40,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Saint-Memmie": {
+   "lieux_dits": 31,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Saint-Pierre": {
+   "lieux_dits": 23,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Saint-Quentin-les-Marais": {
+   "lieux_dits": 37,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Saint-Quentin-le-Verger": {
+   "lieux_dits": 62,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Saint-Quentin-sur-Coole": {
+   "lieux_dits": 22,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Saint-Remy-sous-Broyes": {
+   "lieux_dits": 20,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Saint-Saturnin": {
+   "lieux_dits": 53,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Saint-Souplet-sur-Py": {
+   "lieux_dits": 61,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Saint-Thierry": {
+   "lieux_dits": 42,
+   "med_vin": 17,
+   "vigne_ha": 55.4
+  },
+  "Sarcy": {
+   "lieux_dits": 29,
+   "med_vin": 12,
+   "vigne_ha": 42.0
+  },
+  "Saron-sur-Aube": {
+   "lieux_dits": 52,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Sarry": {
+   "lieux_dits": 58,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Saudoy": {
+   "lieux_dits": 64,
+   "med_vin": 13,
+   "vigne_ha": 73.0
+  },
+  "Savigny-sur-Ardres": {
+   "lieux_dits": 52,
+   "med_vin": 16,
+   "vigne_ha": 87.9
+  },
+  "Selles": {
+   "lieux_dits": 33,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Sept-Saulx": {
+   "lieux_dits": 55,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Sermiers": {
+   "lieux_dits": 120,
+   "med_vin": 67,
+   "vigne_ha": 160.3
+  },
+  "Serzy-et-Prin": {
+   "lieux_dits": 98,
+   "med_vin": 20,
+   "vigne_ha": 67.8
+  },
+  "Sézanne": {
+   "lieux_dits": 157,
+   "med_vin": 46,
+   "vigne_ha": 192.2
+  },
+  "Sillery": {
+   "lieux_dits": 64,
+   "med_vin": 15,
+   "vigne_ha": 92.6
+  },
+  "Sogny-aux-Moulins": {
+   "lieux_dits": 24,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Soizy-aux-Bois": {
+   "lieux_dits": 38,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Somme-Vesle": {
+   "lieux_dits": 73,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Songy": {
+   "lieux_dits": 67,
+   "med_vin": 0,
+   "vigne_ha": 0.2
+  },
+  "Souain-Perthes-lès-Hurlus": {
+   "lieux_dits": 46,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Soudron": {
+   "lieux_dits": 70,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Soulanges": {
+   "lieux_dits": 55,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Soulières": {
+   "lieux_dits": 49,
+   "med_vin": 10,
+   "vigne_ha": 32.1
+  },
+  "Suippes": {
+   "lieux_dits": 66,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Suizy-le-Franc": {
+   "lieux_dits": 41,
+   "med_vin": 0,
+   "vigne_ha": 0.1
+  },
+  "Taissy": {
+   "lieux_dits": 79,
+   "med_vin": 17,
+   "vigne_ha": 145.8
+  },
+  "Talus-Saint-Prix": {
+   "lieux_dits": 48,
+   "med_vin": 12,
+   "vigne_ha": 37.1
+  },
+  "Tauxières-Mutry": {
+   "lieux_dits": 76,
+   "med_vin": 23,
+   "vigne_ha": 227.2
+  },
+  "Louvois": {
+   "lieux_dits": 88,
+   "med_vin": 11,
+   "vigne_ha": 39.2
+  },
+  "Thaas": {
+   "lieux_dits": 56,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Thibie": {
+   "lieux_dits": 21,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Thil": {
+   "lieux_dits": 42,
+   "med_vin": 22,
+   "vigne_ha": 46.2
+  },
+  "Thillois": {
+   "lieux_dits": 23,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Le Thoult-Trosnay": {
+   "lieux_dits": 79,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Val-de-Vesle": {
+   "lieux_dits": 95,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Tinqueux": {
+   "lieux_dits": 22,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Togny-aux-Bufs": {
+   "lieux_dits": 35,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Tours-sur-Marne": {
+   "lieux_dits": 104,
+   "med_vin": 7,
+   "vigne_ha": 50.1
+  },
+  "Tramery": {
+   "lieux_dits": 33,
+   "med_vin": 2,
+   "vigne_ha": 9.4
+  },
+  "Trécon": {
+   "lieux_dits": 25,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Tréfols": {
+   "lieux_dits": 72,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Trépail": {
+   "lieux_dits": 95,
+   "med_vin": 65,
+   "vigne_ha": 270.9
+  },
+  "Treslon": {
+   "lieux_dits": 33,
+   "med_vin": 6,
+   "vigne_ha": 27.3
+  },
+  "Trigny": {
+   "lieux_dits": 111,
+   "med_vin": 45,
+   "vigne_ha": 183.2
+  },
+  "Trois-Puits": {
+   "lieux_dits": 23,
+   "med_vin": 9,
+   "vigne_ha": 38.4
+  },
+  "Troissy": {
+   "lieux_dits": 168,
+   "med_vin": 104,
+   "vigne_ha": 335.1
+  },
+  "Unchair": {
+   "lieux_dits": 61,
+   "med_vin": 35,
+   "vigne_ha": 39.5
+  },
+  "Vadenay": {
+   "lieux_dits": 52,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Vanault-le-Châtel": {
+   "lieux_dits": 81,
+   "med_vin": 3,
+   "vigne_ha": 33.6
+  },
+  "Vanault-les-Dames": {
+   "lieux_dits": 128,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Vandeuil": {
+   "lieux_dits": 51,
+   "med_vin": 18,
+   "vigne_ha": 33.4
+  },
+  "Vandières": {
+   "lieux_dits": 115,
+   "med_vin": 49,
+   "vigne_ha": 200.3
+  },
+  "Vassimont-et-Chapelaine": {
+   "lieux_dits": 42,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Vatry": {
+   "lieux_dits": 33,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Vauchamps": {
+   "lieux_dits": 75,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Vauciennes": {
+   "lieux_dits": 57,
+   "med_vin": 30,
+   "vigne_ha": 104.7
+  },
+  "Vaudemange": {
+   "lieux_dits": 118,
+   "med_vin": 12,
+   "vigne_ha": 62.8
+  },
+  "Vaudesincourt": {
+   "lieux_dits": 50,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Vavray-le-Grand": {
+   "lieux_dits": 46,
+   "med_vin": 7,
+   "vigne_ha": 43.4
+  },
+  "Vavray-le-Petit": {
+   "lieux_dits": 29,
+   "med_vin": 2,
+   "vigne_ha": 17.3
+  },
+  "Vélye": {
+   "lieux_dits": 34,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Ventelay": {
+   "lieux_dits": 129,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Venteuil": {
+   "lieux_dits": 123,
+   "med_vin": 103,
+   "vigne_ha": 177.7
+  },
+  "Verdon": {
+   "lieux_dits": 71,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Verneuil": {
+   "lieux_dits": 110,
+   "med_vin": 58,
+   "vigne_ha": 349.2
+  },
+  "Vert-Toulon": {
+   "lieux_dits": 115,
+   "med_vin": 34,
+   "vigne_ha": 88.9
+  },
+  "Vertus": {
+   "lieux_dits": 180,
+   "med_vin": 99,
+   "vigne_ha": 524.2
+  },
+  "Gionges": {
+   "lieux_dits": 55,
+   "med_vin": 1,
+   "vigne_ha": 3.0
+  },
+  "Oger": {
+   "lieux_dits": 135,
+   "med_vin": 97,
+   "vigne_ha": 390.1
+  },
+  "Voipreux": {
+   "lieux_dits": 24,
+   "med_vin": 7,
+   "vigne_ha": 39.1
+  },
+  "Verzenay": {
+   "lieux_dits": 80,
+   "med_vin": 54,
+   "vigne_ha": 399.4
+  },
+  "Verzy": {
+   "lieux_dits": 100,
+   "med_vin": 70,
+   "vigne_ha": 412.6
+  },
+  "Vésigneul-sur-Marne": {
+   "lieux_dits": 42,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "La Veuve": {
+   "lieux_dits": 69,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Le Vézier": {
+   "lieux_dits": 105,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Ville-Dommange": {
+   "lieux_dits": 57,
+   "med_vin": 50,
+   "vigne_ha": 186.7
+  },
+  "Ville-en-Selve": {
+   "lieux_dits": 35,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Ville-en-Tardenois": {
+   "lieux_dits": 38,
+   "med_vin": 1,
+   "vigne_ha": 5.8
+  },
+  "Villeneuve-la-Lionne": {
+   "lieux_dits": 85,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "La Villeneuve-lès-Charleville": {
+   "lieux_dits": 31,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Villeneuve-Renneville-Chevigny": {
+   "lieux_dits": 79,
+   "med_vin": 13,
+   "vigne_ha": 100.0
+  },
+  "Villeneuve-Saint-Vistre-et-Villevotte": {
+   "lieux_dits": 53,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Villers-Allerand": {
+   "lieux_dits": 81,
+   "med_vin": 46,
+   "vigne_ha": 129.8
+  },
+  "Villers-aux-Bois": {
+   "lieux_dits": 25,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Villers-aux-Nuds": {
+   "lieux_dits": 36,
+   "med_vin": 4,
+   "vigne_ha": 28.0
+  },
+  "Villers-Franqueux": {
+   "lieux_dits": 60,
+   "med_vin": 6,
+   "vigne_ha": 13.2
+  },
+  "Villers-le-Château": {
+   "lieux_dits": 38,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Villers-Marmery": {
+   "lieux_dits": 115,
+   "med_vin": 77,
+   "vigne_ha": 238.9
+  },
+  "Villeseneux": {
+   "lieux_dits": 50,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "La Ville-sous-Orbais": {
+   "lieux_dits": 84,
+   "med_vin": 1,
+   "vigne_ha": 0.5
+  },
+  "Villevenard": {
+   "lieux_dits": 102,
+   "med_vin": 45,
+   "vigne_ha": 117.3
+  },
+  "Villiers-aux-Corneilles": {
+   "lieux_dits": 35,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Vinay": {
+   "lieux_dits": 83,
+   "med_vin": 60,
+   "vigne_ha": 143.3
+  },
+  "Vincelles": {
+   "lieux_dits": 87,
+   "med_vin": 71,
+   "vigne_ha": 143.3
+  },
+  "Vindey": {
+   "lieux_dits": 55,
+   "med_vin": 12,
+   "vigne_ha": 68.7
+  },
+  "Vitry-en-Perthois": {
+   "lieux_dits": 181,
+   "med_vin": 9,
+   "vigne_ha": 58.2
+  },
+  "Vitry-la-Ville": {
+   "lieux_dits": 32,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Vitry-le-François": {
+   "lieux_dits": 36,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Vouarces": {
+   "lieux_dits": 31,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Vouzy": {
+   "lieux_dits": 36,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Vraux": {
+   "lieux_dits": 67,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Vrigny": {
+   "lieux_dits": 41,
+   "med_vin": 27,
+   "vigne_ha": 82.6
+  },
+  "Warmeriville": {
+   "lieux_dits": 127,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Witry-lès-Reims": {
+   "lieux_dits": 71,
+   "med_vin": 1,
+   "vigne_ha": 0.4
+  },
+  "Magenta": {
+   "lieux_dits": 6,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Argentolles": {
+   "lieux_dits": 23,
+   "med_vin": 4,
+   "vigne_ha": 37.6
+  },
+  "Rizaucourt-Buchey": {
+   "lieux_dits": 84,
+   "med_vin": 4,
+   "vigne_ha": 35.6
+  },
+  "Citry": {
+   "lieux_dits": 104,
+   "med_vin": 9,
+   "vigne_ha": 12.1
+  },
+  "Méry-sur-Marne": {
+   "lieux_dits": 55,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  },
+  "Nanteuil-sur-Marne": {
+   "lieux_dits": 34,
+   "med_vin": 14,
+   "vigne_ha": 41.6
+  },
+  "Saâcy-sur-Marne": {
+   "lieux_dits": 183,
+   "med_vin": 16,
+   "vigne_ha": 37.9
+  },
+  "Sainte-Aulde": {
+   "lieux_dits": 132,
+   "med_vin": 0,
+   "vigne_ha": 0.0
+  }
+ },
+ "total_lieux_dits": 46372,
+ "total_vigne_ha_bdtopo": 33196
+}
