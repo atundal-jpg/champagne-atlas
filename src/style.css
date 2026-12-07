@@ -143,3 +143,88 @@ button{cursor:pointer}
   .layers:not([hidden])~.zoomband{display:none}
   .layers{max-height:calc(100% - 70px);overflow:auto}
 }
+
+/* Kjelleren: et mørkt rom med reoler over kartet. Én flaske per vin. */
+.app{position:relative}
+.btn.kjellerbtn{height:42px;padding:0 16px;border-radius:21px;margin-left:auto}
+.kjeller{--kb:#17120e;--kp:#211a14;--kt:#f3ebe0;--kd:#b5a693;--kg:#d9b26a;--kr:#ff4d6d;--kl:#3a2e24;
+  position:absolute;inset:0;z-index:10;overflow-y:auto;overscroll-behavior:contain;background:radial-gradient(120% 60% at 50% 0,#2a2018,var(--kb) 70%);color:var(--kt);color-scheme:dark;padding-bottom:calc(40px + env(safe-area-inset-bottom))}
+.kjellertopp{max-width:1100px;margin:0 auto;padding:16px 16px 4px}
+.kjellertopp h2{font-size:26px;letter-spacing:.2px}
+.kjeller .under{color:var(--kd);font-size:13px;margin:2px 0 10px}
+.brikker{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.brikker::-webkit-scrollbar{display:none}
+.brikke{flex:none;border:1px solid var(--kl);background:none;border-radius:999px;padding:5px 12px;font-size:13px;color:var(--kd)}
+.brikke.på{border-color:var(--kg);color:var(--kg)}
+#hyller{max-width:1100px;margin:0 auto}
+.hylle{margin:20px 0 6px}
+.hylle h2{font-size:16px;color:var(--kg);margin:0 16px 6px;display:flex;align-items:center;gap:8px}
+.hylle h2 i{width:10px;height:10px;border-radius:50%;flex:none}
+.hylle h2 small{font:12px Manrope,sans-serif;color:var(--kd);margin-left:auto}
+.rad{display:flex;gap:14px;overflow-x:auto;padding:12px 16px 0;scroll-snap-type:x proximity;scrollbar-width:none;align-items:flex-end}
+.rad::-webkit-scrollbar{display:none}
+.skille{flex:none;width:10px}
+.planke{height:16px;margin:0 8px;border-radius:3px;background:linear-gradient(#7a5434,#4e341f 60%,#2c1d11);box-shadow:0 10px 18px rgb(0 0 0/.55),inset 0 1px 0 rgb(255 255 255/.15)}
+.flaske{flex:none;width:78px;scroll-snap-align:start;position:relative;border:0;background:none;padding:0;text-align:center;color:inherit}
+.flaske .ramme{width:78px;height:230px;border-radius:30px 30px 6px 6px;overflow:hidden;position:relative;box-shadow:0 6px 14px rgb(0 0 0/.5);background:#2a2119}
+.flaske .ramme.uten{background:none;box-shadow:none;overflow:visible}
+.flaske .ramme>img{width:100%;height:100%;object-fit:cover;object-position:center bottom;display:block;transition:transform .25s}
+.flaske:hover .ramme>img{transform:scale(1.04)}
+.tegnet,.tegnet svg{width:100%;height:100%;display:block;filter:drop-shadow(0 6px 8px rgb(0 0 0/.5))}
+.etikett{position:absolute;left:10px;right:10px;top:142px;height:54px;display:flex;align-items:center;justify-content:center;font:600 8.5px/1.15 Fraunces,Georgia,serif;color:#3a2a16;overflow:hidden;padding:2px;text-align:center;overflow-wrap:anywhere;hyphens:auto}
+.flaske .navn{font-size:11px;line-height:1.25;color:var(--kd);margin:6px 0 8px;height:28px;overflow:hidden}
+.merke{position:absolute;top:6px;right:-4px;background:var(--kg);color:#2a1d0f;font-weight:700;font-size:11px;border-radius:999px;padding:2px 7px;box-shadow:0 2px 6px rgb(0 0 0/.4)}
+.full{position:absolute;top:6px;left:-4px;background:#2f6b4f;color:#eafff3;font-size:10px;border-radius:999px;padding:2px 6px;white-space:nowrap}
+.kjeller .poeng{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);background:rgb(20 14 10/.82);backdrop-filter:blur(4px);border-radius:999px;font-size:11px;padding:2px 8px;color:var(--kt)}
+.annen{position:absolute;top:34px;left:50%;transform:translateX(-50%);background:rgb(20 14 10/.8);border-radius:6px;font-size:9.5px;padding:1px 5px;color:var(--kd);white-space:nowrap}
+.tomkjeller{padding:30px 16px;color:var(--kd);text-align:center}
+.tomkjeller .knapp{max-width:280px}
+/* Arket */
+.slor{position:fixed;inset:0;background:rgb(0 0 0/.6);z-index:11;opacity:0;pointer-events:none;transition:opacity .25s}
+.slor.åpen{opacity:1;pointer-events:auto}
+.ark{position:fixed;left:0;right:0;bottom:0;z-index:12;max-height:84dvh;overflow-y:auto;overscroll-behavior:contain;background:var(--kp);border-radius:20px 20px 0 0;transform:translateY(105%);transition:transform .32s cubic-bezier(.2,.8,.2,1);padding-bottom:calc(24px + env(safe-area-inset-bottom));visibility:hidden;transition:transform .32s cubic-bezier(.2,.8,.2,1),visibility 0s .32s}
+.ark.åpen{transform:none;visibility:visible;transition-delay:0s}
+@media (min-width:761px){.ark{left:50%;right:auto;width:560px;bottom:3vh;border-radius:20px;transform:translate(-50%,110%)}.ark.åpen{transform:translate(-50%,0)}}
+.håndtak{width:40px;height:5px;border-radius:3px;background:#5a4a3a;margin:8px auto}
+.lukk{position:absolute;right:10px;top:10px;border:0;background:rgb(0 0 0/.55);border-radius:50%;width:34px;height:34px;z-index:2;color:#fff}
+.karusell{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:8px;padding:0 16px;scrollbar-width:none}
+.karusell::-webkit-scrollbar{display:none}
+.foto{flex:none;width:78%;max-width:340px;aspect-ratio:3/4;border-radius:12px;overflow:hidden;scroll-snap-align:center;background:#2a2119}
+.foto:only-child{width:100%;max-width:none;aspect-ratio:4/5}
+.foto img{width:100%;height:100%;object-fit:cover;display:block}
+.foto.tegnetstor{aspect-ratio:auto;height:260px;background:none;display:flex;justify-content:center}
+.foto.tegnetstor svg{height:100%;width:auto}
+.innhold{padding:14px 18px 0}
+.innhold h3{font-size:22px;margin:0}
+.innhold .prod{color:var(--kg);font-size:14px;margin:2px 0 8px}
+.kjeller .fakta{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 14px}
+.kjeller .fakta span{font-size:12px;border:1px solid var(--kl);border-radius:999px;padding:3px 9px;color:var(--kd)}
+.kjeller .fakta span.ld{border-color:var(--kr);color:#ffb3c1}
+.kjeller h4{font-size:12px;letter-spacing:1.2px;text-transform:uppercase;color:var(--kd);margin:18px 0 8px}
+.gang{display:grid;grid-template-columns:52px 1fr auto;gap:10px;align-items:center;padding:10px;border-radius:12px;background:#2a2119;margin-bottom:8px}
+.gang .mini{width:52px;height:64px;border-radius:8px;overflow:hidden;position:relative;background:#3a2e24}
+.gang .mini>img{width:100%;height:100%;object-fit:cover;display:block}
+.gang .hvor{font-weight:600;font-size:14px}
+.gang .hvem{font-size:12.5px;color:var(--kd)}
+.gang .notat{font-size:13px;margin:4px 0 0;color:var(--kt)}
+.gang .p{font:650 18px Fraunces,Georgia,serif;color:var(--kg)}
+.om{background:#1b1510;border:1px solid var(--kl);border-radius:12px;padding:12px 14px}
+.om p{margin:0 0 10px;font-size:14px}
+.om p:last-child{margin:0}
+.kilde{display:block;font-size:11.5px;color:var(--kd);margin-top:2px}
+.kilde a{color:var(--kg)}
+.kjeller .tom{color:var(--kd);font-size:13.5px;font-style:italic}
+.arkknapper{display:flex;flex-direction:column;gap:8px;padding:18px 18px 0}
+.knapp{display:block;width:100%;border:0;border-radius:12px;background:var(--kg);color:#24180c;font-weight:700;padding:13px;font-size:15px}
+.knapp.sekundær{background:none;border:1px solid var(--kl);color:var(--kd);font-weight:600;padding:10px}
+/* Polaroid på kartet */
+.polaroid{background:#fbf8f2;padding:7px 7px 24px;border-radius:3px;box-shadow:0 10px 25px rgb(0 0 0/.6);transform:rotate(-5deg);width:120px;cursor:pointer;animation:polaroid .6s 1.2s both}
+.polaroid img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;background:#ddd}
+.polaroid i{position:absolute;bottom:5px;left:0;right:0;text-align:center;font:italic 11px Fraunces,Georgia,serif;color:#333}
+@keyframes polaroid{from{opacity:0;translate:0 10px}}
+@media (max-width:760px){
+  .btn.kjellerbtn{height:36px;padding:0 12px}
+  .btn.konto{margin-left:0}
+  .polaroid{width:92px;padding:5px 5px 20px}
+}
+#view:has([data-til-kjeller]) [data-tilbake]{display:none}

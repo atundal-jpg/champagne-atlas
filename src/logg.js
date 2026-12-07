@@ -6,7 +6,7 @@ import {Skjema} from './skjema.js';
 
 const SUPABASE_URL = 'https://okytaguxdopkxiezbpcm.supabase.co';
 const SUPABASE_NOKKEL = 'sb_publishable_vvDEdOvdIqfaN6Q79qHoKg_lvv6zkp0';
-const TABELLER = ['produsenter', 'cuveer', 'viner', 'hendelser', 'bilder'];
+const TABELLER = ['produsenter', 'cuveer', 'viner', 'hendelser', 'bilder', 'fakta'];
 const LOGGTYPER = ['produsent', 'vin'];
 
 const dato = s => { if (!s) return ''; const [y, m, d] = s.split('-'); return `${+d}.${+m}.${y}`; };
@@ -20,7 +20,10 @@ export class Logg {
     this.ui = ui;
     this.db = supabase.createClient(SUPABASE_URL, SUPABASE_NOKKEL, {auth: {persistSession: true, autoRefreshToken: true}});
     this.bruker = null;
-    this.d = {produsenter: [], cuveer: [], viner: [], hendelser: [], bilder: []};
+    this.d = {produsenter: [], cuveer: [], viner: [], hendelser: [], bilder: [], fakta: []};
+    this.klar = false;        // true når vi vet om du er logget inn og loggen er hentet
+    this.kjeller = null;      // settes av app.js
+    this.fraKjeller = null;   // vinen du gikk fra kjelleren til kartet med
     // Visningene sendes til ui.vis og må derfor være faste funksjoner
     this.kontoVisning = this.kontoVisning.bind(this);
     this.vinVisning = this.vinVisning.bind(this);
@@ -29,12 +32,16 @@ export class Logg {
     this.skjema = new Skjema(this);
 
     this.knapp = document.getElementById('kontoBtn');
-    this.knapp.addEventListener('click', () => this.ui.vis(this.kontoVisning));
+    this.knapp.addEventListener('click', () => { this.kjeller?.skjul(); this.ui.vis(this.kontoVisning); });
     document.getElementById('view').addEventListener('submit', e => this.send(e));
     this.db.auth.onAuthStateChange((_hendelse, okt) => {
       const b = okt ? okt.user : null;
-      if ((b && b.id) === (this.bruker && this.bruker.id)) return;
+      if ((b && b.id) === (this.bruker && this.bruker.id)) { if (!this.klar && !b) this.tom(); return; }
+      const ny = !this.bruker && b, ut = this.bruker && !b;
       this.bruker = b;
+      // Kjelleren er hjemmesiden når du er logget inn
+      if (ny && this.kjeller && !this.kjeller.synlig() && !this.ui.toppVisning()?.name?.match(/Skjema/)) setTimeout(() => this.kjeller.vis(), 0);
+      if (ut && this.kjeller) setTimeout(() => this.kjeller.skjul(), 0);
       // Supabase anbefaler å ikke vente på andre kall inne i denne tilbakekallingen
       setTimeout(() => (b ? this.last() : this.tom()), 0);
     });
@@ -46,10 +53,12 @@ export class Logg {
     const feil = svar.find(r => r.error);
     if (feil) { console.error(feil.error); this.melding = 'Kunne ikke hente loggen: ' + feil.error.message; }
     TABELLER.forEach((t, i) => { this.d[t] = svar[i].data || []; });
+    this.klar = true;
     this.oppdater();
   }
   tom() {
     TABELLER.forEach(t => { this.d[t] = []; });
+    this.klar = true;
     this.oppdater();
   }
   P(id) { return this.d.produsenter.find(p => p.id === id); }
@@ -70,9 +79,14 @@ export class Logg {
 
   oppdater() {
     const i = this.d.viner.reduce((s, v) => s + v.kjeller, 0);
-    this.knapp.textContent = this.bruker ? `Min kjeller${i ? ` (${i})` : ''}` : 'Logg inn';
+    this.knapp.textContent = this.bruker ? 'Liste' : 'Logg inn';
+    this.knapp.title = this.bruker ? `Kjellerlisten${i ? `: ${i} flasker` : ''}` : '';
     this.tegnKart();
     this.oppdaterSok();
+    if (this.kjeller) {
+      this.kjeller.tegn();
+      if (this.kjeller.åpen) { const y = this.kjeller.ark.scrollTop; this.kjeller.åpne(this.kjeller.åpen); this.kjeller.ark.scrollTop = y; }
+    }
     const top = this.ui.toppVisning();
     // Skjemaer tegnes ikke på nytt, så det du har skrevet blir stående
     const skjema = [this.skjema.vinSkjema, this.skjema.hendelseSkjema, this.skjema.produsentSkjema].includes(top);
@@ -241,7 +255,9 @@ export class Logg {
     const hs = this.hendelserFor(id);
     const tek = [['Druer', v.druer], ['Basisår', v.basisaar], ['Dosage', v.dosage != null ? `${tall(+v.dosage)} g/l` : ''],
       ['Dosagekategori', v.dosagekategori], ['Degorgert', v.degorgert], ['Vinifisering', v.vinifisering], ['Reservevin', v.reservevin]].filter(r => r[1]);
-    return `<p class="kick">${p ? `<button class="back" style="margin:0;font-size:12px;text-transform:uppercase;letter-spacing:.05em" data-produsent="${p.id}">${esc(p.navn)}</button>` : esc(v.produsent)}</p>
+    const fakta = this.kjeller ? this.kjeller.faktaFor(v) : [];
+    return `${this.fraKjeller === id ? `<button class="back" data-til-kjeller="${v.id}">‹ Tilbake til kjelleren</button>` : ''}
+    <p class="kick">${p ? `<button class="back" style="margin:0;font-size:12px;text-transform:uppercase;letter-spacing:.05em" data-produsent="${p.id}">${esc(p.navn)}</button>` : esc(v.produsent)}</p>
     <h2>${esc(vinTittel(v))}</h2>
     <p>${[lb && this.landsbyLenke(lb), ...(ld ? ld.navner.map(n => `<button class="back" style="margin:0" data-lieu-dit="${esc(n)}" data-insee="${esc(ld.insee || '')}">${esc(n)} ›</button>`) : []), v.stil && esc(v.stil)].filter(Boolean).join(' · ')}</p>
     <div class="handlinger venstre"><button class="btn pri" data-drukket="${v.id}">Drukket en</button><button class="btn" data-kjopt="${v.id}">Kjøpt flere</button><button class="btn" data-rediger-vin="${v.id}">Rediger</button></div>
@@ -249,6 +265,7 @@ export class Logg {
     ${this.skjema.galleri(this.d.bilder.filter(b => b.vin_id === id && !b.hendelse_id))}
     ${tek.length ? `<dl class="tek">${tek.map(([k, x]) => `<dt>${k}</dt><dd>${esc(x)}</dd>`).join('')}</dl>` : ''}
     ${v.notater ? `<p>${esc(v.notater)}</p>` : ''}
+    ${fakta.length ? `<h3>Om champagnen</h3>${this.kjeller.om(v)}` : ''}
     <h3>Historikk</h3>${hs.length ? `<ul class="hist">${hs.map(h => this.hendelseRad(h)).join('')}</ul>` : '<p class="muted">Ingen hendelser.</p>'}
     <p><button class="back slett" data-slett-vin="${v.id}">Slett vinen</button></p>`;
   }
@@ -284,6 +301,7 @@ export class Logg {
     if (this.skjema.klikk(b)) return true;
     const d = b.dataset;
     if (d.produsent) { this.flyTil(this.P(d.produsent)?.landsby_insee); this.ui.vis(this.produsentVisning, d.produsent); return true; }
+    if (d.tilKjeller) { this.kjeller.vis(d.tilKjeller); return true; }
     if (d.vin) { this.flyTil(this.vinLandsby(this.V(d.vin) || {})); this.ui.vis(this.vinVisning, d.vin); return true; }
     if (d.landsbyInsee) { this.ui.velgKommune(d.landsbyInsee); return true; }
     if (d.lieuDit) { this.ui.finnLieuDit(d.insee, d.lieuDit); return true; }
@@ -300,7 +318,6 @@ export class Logg {
     knapp.disabled = false;
     if (error) { svar.textContent = error.message === 'Invalid login credentials' ? 'Feil e-post eller passord.' : error.message; return; }
     this.melding = '';
-    // onAuthStateChange laster loggen; vis kjelleren når den er lastet
-    const vent = setInterval(() => { if (this.bruker) { clearInterval(vent); this.ui.vis(this.kontoVisning); } }, 100);
+    // onAuthStateChange laster loggen og viser kjelleren
   }
 }

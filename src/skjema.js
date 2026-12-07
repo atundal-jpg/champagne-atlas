@@ -360,9 +360,9 @@ export class Skjema {
   galleri(bilder) {
     return bilder.length ? `<div class="galleri">${bilder.map(b => `<a data-sti="${esc(b.sti)}" target="_blank" rel="noopener"><img data-sti="${esc(b.sti)}" alt="${esc(b.type)}"></a>`).join('')}</div>` : '';
   }
-  // Fyll inn midlertidige lenker (bøtta er privat) etter at panelet er tegnet
-  async fyllBilder() {
-    const imgs = [...document.querySelectorAll('#view img[data-sti]')];
+  // Fyll inn midlertidige lenker (bøtta er privat) etter at panelet, kjelleren eller kartet er tegnet
+  async fyllBilder(rot = document.getElementById('view')) {
+    const imgs = [...rot.querySelectorAll('img[data-sti]')];
     if (!imgs.length) return;
     const nå = Date.now();
     const mangler = [...new Set(imgs.map(i => i.dataset.sti))].filter(s => !(this.urler.get(s)?.til > nå + 60000));
@@ -371,9 +371,11 @@ export class Skjema {
       if (error) { console.error(error); return; }
       for (const d of data || []) if (d.signedUrl) this.urler.set(d.path, {url: d.signedUrl, til: nå + 3600 * 1000});
     }
-    for (const i of document.querySelectorAll('#view img[data-sti]')) {
+    for (const i of rot.querySelectorAll('img[data-sti]')) {
       const u = this.urler.get(i.dataset.sti);
-      if (u) { i.src = u.url; i.parentElement.href = u.url; }
+      if (!u) continue;
+      if (i.getAttribute('src') !== u.url) i.src = u.url;
+      if (i.parentElement.tagName === 'A') i.parentElement.href = u.url;
     }
   }
 

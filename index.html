@@ -18,6 +18,7 @@
     <input id="q" type="search" placeholder="Søk landsby, underregion, lieu-dit …" autocomplete="off" spellcheck="false" aria-label="Søk" aria-autocomplete="list" aria-controls="res">
     <div class="results" id="res" role="listbox"></div>
   </div>
+  <button class="btn kjellerbtn" id="kjellerBtn" type="button">Kjeller</button>
   <button class="btn konto" id="kontoBtn" type="button">Logg inn</button>
 </header>
 
@@ -45,6 +46,16 @@
     </form>
     <div class="zoomband" id="band" aria-live="polite"></div>
   </div>
+  <section class="kjeller" id="kjeller" aria-label="Kjelleren" hidden>
+    <div class="kjellertopp">
+      <h2>Kjelleren</h2>
+      <div class="under" id="kjellerSum"></div>
+      <div class="brikker" id="sort"></div>
+    </div>
+    <div id="hyller"></div>
+    <div class="slor" id="slor"></div>
+    <section class="ark" id="ark" role="dialog" aria-modal="true" aria-label="Flasken"></section>
+  </section>
   <aside class="panel" id="panel" aria-label="Detaljer">
     <button class="grip" id="grip" aria-label="Vis eller skjul panelet"></button>
     <div id="view"></div>

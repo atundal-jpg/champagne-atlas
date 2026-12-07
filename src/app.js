@@ -3,6 +3,7 @@ import {lagStil, punkter, ZOOM, REGIONFARGE, CRUFARGE, regionFarge, cruFarge} fr
 import {Sok, kobleSokefelt} from './sok.js';
 import {esc, fiks, tall, norm} from './tekst.js';
 import {Logg} from './logg.js';
+import {Kjeller} from './kjeller.js';
 
 const BASE = new URL('.', location.href).href;
 const $ = s => document.querySelector(s);
@@ -49,6 +50,7 @@ function oppdaterBand() {
 // ---------- Panel ----------
 const view = $('#view'), panel = $('#panel');
 let stabel = [];
+let kjeller = null;   // settes nederst
 function vis(fn, ...args) {
   stabel.push([fn, args]);
   tegn();
@@ -58,6 +60,7 @@ function tegn() {
   view.innerHTML = (stabel.length > 1 ? '<button class="back" data-tilbake>‹ Tilbake</button>' : '') + fn(...args);
   panel.scrollTop = 0;
   if (panel.classList.contains('min')) panel.classList.remove('min');
+  if (kjeller) kjeller.panelTegnet(fn, args);
 }
 function hjem() { stabel = []; velgUt(); vis(hjemVisning); }
 
@@ -211,7 +214,12 @@ function gjenta(fn, args) {
   else if (fn === hjemVisning) hjem();
   else vis(fn, ...args);
 }
-$('#home').addEventListener('click', e => { e.preventDefault(); hjem(); map.fitBounds(CHAMPAGNE, {padding: padding()}); });
+// Logoen går hjem: kjelleren når du er logget inn, ellers oversikten over Champagne
+$('#home').addEventListener('click', e => {
+  e.preventDefault();
+  if (logg.bruker) { kjeller.vis(); return; }
+  hjem(); map.fitBounds(CHAMPAGNE, {padding: padding()});
+});
 
 // Klikk i kartet: nærmeste nivå vinner
 map.on('click', e => {
@@ -278,6 +286,7 @@ sok.legg(landsbyerFc.features.filter(f => !lbNavn.has(f.properties.kommune)).map
 sok.legg(kommuner.filter(r => !r[5] && !lbNavn.has(r[0])).map(r => ({type: 'kommune', navn: r[0],
   under: r[4] ? `Kommune · ${tall(r[4])} ha vin` : 'Kommune · uten vinmark', data: r[1]})));
 const vinSok = (p) => {
+  kjeller.skjul();
   if (logg.velgFraSok(p)) return;
   if (p.type === 'region') velgRegion(p.data);
   else if (p.type === 'landsby') velgLandsby(p.data);
@@ -331,5 +340,16 @@ const erstatt = (fn, ...args) => { stabel.pop(); vis(fn, ...args); };
 const tilbake = () => { if (stabel.length < 2) return; stabel.pop(); const [fn, args] = stabel[stabel.length - 1]; stabel.pop(); gjenta(fn, args); };
 const logg = new Logg({map, vis, tegn, erstatt, tilbake, sok, sted, landsbyNavn, finnLieuDit, ldSted, ldNom, markerLieuDit, padding, velgKommune, landsbyValg, lieuxDits,
   toppVisning: () => stabel.length ? stabel[stabel.length - 1][0] : null});
+
+// ---------- Kjelleren (hjemmesiden når du er logget inn) ----------
+// Landsbyer utenfor de 119 med underregion, men der du har viner fra
+const EKSTRA_REGION = {'10155': 'bar', '10264': 'bar', '51251': 'cdb'};
+const regionAv = id => id && REG[id] ? {id, navn: REG[id].navn, farge: REGIONFARGE[id]} : null;
+kjeller = new Kjeller(logg, {map, sted, landsbyNavn, ldSted,
+  region: insee => insee ? regionAv(LB_INSEE[insee] ? LB[LB_INSEE[insee]].properties.region : EKSTRA_REGION[insee]) : null,
+  regioner: regionerFc.features.map(f => regionAv(f.properties.id))});
+logg.kjeller = kjeller;
+// Med en lagret innlogging vises kjelleren med en gang, før loggen er hentet
+try { if (localStorage.getItem('sb-okytaguxdopkxiezbpcm-auth-token')) kjeller.vis(); } catch {}
 
 vis(hjemVisning);

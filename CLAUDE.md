@@ -29,7 +29,8 @@ Planen ligger som Claude Doc: https://claude.ai/artifact/3G39dXt9aBZRbhodYg9Tx1 
 - **WFS (data.geopf.fr/wfs/ows):** i CQL `BBOX(geom|geometrie, minLon, minLat, maxLon, maxLat, 'EPSG:4326')` er rekkefølgen lon/lat; i `BBOX=`-parameteren med `urn:ogc:def:crs:EPSG::4326` er den lat/lon. RPG bruker `geom`, BD TOPO `geometrie`.
 
 ## Appen
-- Ingen byggesteg: `index.html` + ES-moduler i `src/` (`kart.js` stil/lag, `sok.js`, `tekst.js`, `app.js` panel/valg, `logg.js` Supabase-loggen, `skjema.js` skjemaer og bildeopplasting). MapLibre og pmtiles ligger i `vendor/` (unpkg er blokkert i miljøet).
+- Ingen byggesteg: `index.html` + ES-moduler i `src/` (`kart.js` stil/lag, `sok.js`, `tekst.js`, `app.js` panel/valg, `logg.js` Supabase-loggen, `skjema.js` skjemaer og bildeopplasting, `kjeller.js` kjelleren).
+- **Kjelleren er hjemmesiden når man er logget inn** (valgt utkast «Reolen», uten kapasitetsnivåer eller ledige plasser): én flaske per vin (drukket eller i kjelleren) på reoler per underregion, sortert etter produsent; ark med alle gangene den er drukket og godkjente fakta; «Se vinmarken» flyr kartet til lieu-diten/landsbyen med en polaroid av siste bilde. Flaskebildet er siste bilde med `bilder.utsnitt`, ellers vinens egne, ellers samme cuvée i annen årgang, ellers en tegnet flaske. Landsbyer uten underregion i kartdataene får region fra `EKSTRA_REGION` i `app.js`. MapLibre og pmtiles ligger i `vendor/` (unpkg er blokkert i miljøet).
 - Zoomnivåer: Region < 9,5, Landsby 9,5–13, Nært ≥ 13 (`ZOOM` i `src/kart.js`).
 - Glyphs til kartetiketter: `https://data.geopf.fr/annexes/ressources/vectorTiles/fonts/{fontstack}/{range}.pbf` (Source Sans Pro Regular/Semibold/Bold/Italic). demotiles.maplibre.org er blokkert.
 - Landsbyer og underregioner: rediger `data/kilde/landsbyer.json`, kjør `scripts/build_landsbyer.py work`. Bare 119 av ~322 vinlandsbyer har underregion ennå.
@@ -38,7 +39,8 @@ Planen ligger som Claude Doc: https://claude.ai/artifact/3G39dXt9aBZRbhodYg9Tx1 
 
 ## Supabase
 - Eget prosjekt «Champagne-Atlas», ref `okytaguxdopkxiezbpcm`, eu-central-1 (Frankfurt). Ikke koblet til GitHub: migreringer legges inn med Supabase-MCP (`apply_migration`) **og** lagres som filer i `supabase/migrations/`.
-- Tabeller: `produsenter`, `cuveer`, `viner`, `hendelser` (type `kjopt`/`drukket`), `bilder`. Alle har `eier` (default `auth.uid()`) og RLS-policyen «egne rader». Kun `authenticated` har grants; `anon` har ingen.
+- Tabeller: `produsenter`, `cuveer`, `viner`, `hendelser` (type `kjopt`/`drukket`), `bilder`, `fakta`.
+- `bilder.utsnitt` = flaskens utsnitt i bildet `[x0,y0,x1,y1]` som andeler (alle 41 importerte bilder har det). `fakta` (tekst, kilde, url, `godkjent`) knyttes til produsent, cuvée eller vin; bare `godkjent` vises. Kilder: produsentens nettside og norske importører, aldri gjetting; brukeren godkjenner hver linje. Alle har `eier` (default `auth.uid()`) og RLS-policyen «egne rader». Kun `authenticated` har grants; `anon` har ingen.
 - `hendelser.karakter` er poeng på 100-skala (50–100), ikke stjerner.
 - `viner.kjeller` oppdateres av trigger på `hendelser` (kjøpt +antall, drukket med `kilde='kjeller'` −antall).
 - `viner.lieu_dit`/`cuveer.lieu_dit` (flere skilles med «;») må være lieu-ditens navn nøyaktig som `nom` i kartfila (sammen med landsby_insee = `village_insee`); da fylles den i kartlaget `logg-ld` og markeres når vinen åpnes.

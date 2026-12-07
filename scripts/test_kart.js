@@ -45,14 +45,19 @@ const TESTDATA = {
     areal: '5 ha', dyrking: 'Økologisk', om: 'Oppdiktet produsent for testing.', kilder: [], vis_i_kartet: true}],
   cuveer: [{id: 'c1', produsent_id: 'p1', navn: 'Cuvée Test', stil: 'Blanc de Blancs', druer: 'Chardonnay', landsby_insee: '51196', lieu_dit: 'Les Bionnes'}],
   viner: [{id: 'v1', produsent_id: 'p1', produsent: 'Testprodusent', cuvee: 'Cuvée Test', aargang: '2018', landsby_insee: '51196',
-    lieu_dit: 'Les Bionnes; Les Buzons', stil: 'Blanc de Blancs', druer: 'Chardonnay', dosage: 2, dosagekategori: 'Extra Brut', kjeller: 2}],
+    lieu_dit: 'Les Bionnes; Les Buzons', stil: 'Blanc de Blancs', druer: 'Chardonnay', dosage: 2, dosagekategori: 'Extra Brut', kjeller: 2},
+    {id: 'v2', produsent_id: 'p1', produsent: 'Testprodusent', cuvee: 'Cuvée Test', aargang: '2016', landsby_insee: '51196', kjeller: 0},
+    {id: 'v3', produsent_id: 'p1', produsent: 'Testprodusent', cuvee: 'Barvin', aargang: 'NV', landsby_insee: '10070', kjeller: 3}],
   hendelser: [{id: 'h1', vin_id: 'v1', type: 'kjopt', dato: '2026-01-10', antall: 3, pris: 450, valuta: 'NOK', sted: 'Testbutikk'},
-    {id: 'h2', vin_id: 'v1', type: 'drukket', dato: '2026-05-17', antall: 1, kilde: 'kjeller', personer: 'Testperson', karakter: 91, notater: 'Oppdiktet notat.'}]
+    {id: 'h2', vin_id: 'v1', type: 'drukket', dato: '2026-05-17', antall: 1, kilde: 'kjeller', personer: 'Testperson', karakter: 91, notater: 'Oppdiktet notat.'},
+    {id: 'h3', vin_id: 'v2', type: 'drukket', dato: '2025-12-31', antall: 1, kilde: 'ute', sted: 'Testrestaurant', karakter: 88}],
+  bilder: [{id: 'b1', sti: '00000000-0000-4000-8000-000000000001/a.jpg', vin_id: 'v1', hendelse_id: 'h2', type: 'glass', utsnitt: [0.3, 0.1, 0.7, 0.9]}],
+  fakta: [{id: 'f1', produsent_id: 'p1', tekst: 'Oppdiktet fakta om produsenten.', kilde: 'Testkilde', url: 'https://example.invalid/', godkjent: true, rekkefolge: 0},
+    {id: 'f2', produsent_id: 'p1', tekst: 'Ikke godkjent ennå.', kilde: 'Testkilde', godkjent: false, rekkefolge: 1}]
 };
 const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==', 'base64');
 async function falskSupabase(page) {
   const db = JSON.parse(JSON.stringify(TESTDATA));
-  db.bilder = [];
   let nr = 0;
   // Samme regel som triggeren i databasen
   const kjeller = (h, fortegn) => {
@@ -189,7 +194,29 @@ async function falskSupabase(page) {
     await page.fill('input[name=epost]', 'test@example.invalid');
     await page.fill('input[name=passord]', 'hemmelig');
     await page.click('#loggInn button');
-    await vent(page, () => /Min kjeller/.test(document.getElementById('kontoBtn').textContent), 15000);
+    // Kjelleren er hjemmesiden etter innlogging
+    await vent(page, () => document.querySelectorAll('#kjeller:not([hidden]) .flaske').length > 0, 15000);
+    await page.waitForTimeout(800);
+    console.log('reolen:', (await page.innerText('#kjeller')).replace(/\n+/g, ' | ').slice(0, 300));
+    console.log('utsnitt plassert:', await page.$eval('.flaske[data-kvin="v1"] img', i => i.complete && i.naturalWidth > 0 && i.style.position === 'absolute'));
+    await bilde(page, '9a-kjeller-reolen');
+    await page.click('.flaske[data-kvin="v1"]');
+    await page.waitForTimeout(600);
+    console.log('arket:', (await page.innerText('#ark')).replace(/\n+/g, ' | ').slice(0, 300));
+    await bilde(page, '9b-kjeller-ark');
+    await page.click('[data-vinmark]');
+    await idle(page);
+    await page.waitForTimeout(1500);
+    console.log('vinmarken:', await page.evaluate(() => [document.getElementById('kjeller').hidden, map.getZoom().toFixed(1), !!document.querySelector('.polaroid img[src]'),
+      document.getElementById('view').innerText.split('\n').slice(0, 3).join(' | ')]));
+    await bilde(page, '9c-kjeller-vinmarken');
+    await page.click('[data-til-kjeller]');
+    await page.waitForTimeout(500);
+    console.log('tilbake til kjelleren:', await page.evaluate(() => [!document.getElementById('kjeller').hidden, document.getElementById('ark').classList.contains('åpen'), !document.querySelector('.polaroid')]));
+    await page.click('[data-lukk]');
+    await page.click('[data-sort="kjeller"]');
+    console.log('i kjelleren:', await page.$$eval('#hyller .flaske', b => b.map(x => x.dataset.kvin)));
+    await page.click('#kontoBtn');
     await page.waitForTimeout(500);
     console.log('kjeller:', (await page.innerText('#view')).replace(/\n+/g, ' | ').slice(0, 260));
     await bilde(page, '9-logg-kjeller');
@@ -277,7 +304,17 @@ async function falskSupabase(page) {
     await page.fill('input[name=epost]', 'test@example.invalid');
     await page.fill('input[name=passord]', 'hemmelig');
     await page.click('#loggInn button');
-    await vent(page, () => /Min kjeller/.test(document.getElementById('kontoBtn').textContent), 15000);
+    await vent(page, () => document.querySelectorAll('#kjeller:not([hidden]) .flaske').length > 0, 15000);
+    await page.waitForTimeout(800);
+    await bilde(page, '14a-mobil-kjeller');
+    await page.click('.flaske[data-kvin="v1"]');
+    await page.waitForTimeout(600);
+    await bilde(page, '14b-mobil-ark');
+    await page.click('[data-vinmark]');
+    await idle(page);
+    await page.waitForTimeout(1500);
+    await bilde(page, '14c-mobil-vinmarken');
+    await page.click('#kontoBtn');
     await page.click('[data-ny-vin]');
     await page.check('#vinSkjema [name=type][value=drukket]', {force: true});
     await page.fill('[data-for=drukket] [name=karakter]', '90');
