@@ -257,6 +257,8 @@ async function falskSupabase(page) {
     await page.click('[data-avbryt]');
     // Slett hendelse (to trykk)
     await page.click('[data-slett-hendelse]');
+    await page.click('[data-slett-hendelse]'); // dobbelttrykk skal ikke slette
+    await page.waitForTimeout(900);
     await page.click('[data-slett-hendelse]');
     await page.waitForTimeout(800);
     console.log('etter sletting:', (await page.innerText('#view .facts')).replace(/\n+/g, ' '));

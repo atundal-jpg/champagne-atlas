@@ -297,10 +297,16 @@ export class Skjema {
   }
 
   // ---------- Sletting ----------
-  // To trykk: første gang endres teksten, andre gang slettes det
+  // To trykk: første gang endres teksten, andre gang slettes det.
+  // Det andre trykket må komme etter minst 0,8 s (så et dobbelttrykk ikke sletter)
+  // og innen 5 s; ellers går knappen tilbake til vanlig.
   bekreft(b, tekstNå) {
-    if (b.dataset.sikker) return true;
-    b.dataset.sikker = '1'; b.textContent = tekstNå;
+    const t = Number(b.dataset.sikker || 0), nå = Date.now();
+    if (t && nå - t >= 800) return true;
+    if (t) return false;
+    const før = b.textContent;
+    b.dataset.sikker = String(nå); b.textContent = tekstNå;
+    setTimeout(() => { if (b.isConnected) { delete b.dataset.sikker; b.textContent = før; } }, 5000);
     return false;
   }
   async slettBilderFor(felt, id) {

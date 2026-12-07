@@ -115,6 +115,7 @@ button{cursor:pointer}
 .forhånd img,.galleri img{width:88px;height:88px;object-fit:cover;border-radius:8px;background:var(--bg);display:block}
 .handlinger{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;margin:12px 0}
 .handlinger.venstre{justify-content:flex-start}
+.handlinger.venstre .slett{margin-left:auto}
 .feil{color:var(--rose);font-size:14px;margin:0}
 .feil:empty{display:none}
 .back.slett{color:var(--mute);font-size:13px;font-weight:600}
